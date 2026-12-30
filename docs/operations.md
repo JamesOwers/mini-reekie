@@ -2,6 +2,14 @@
 
 The check workflow installs locked dependencies, generates the contract, validates JSON and runs Python/frontend/browser checks. GitHub Pages source should be GitHub Actions. It deploys web/dist only from main.
 
+## Merging to main
+
+The [active branch ruleset](https://github.com/JamesOwers/mini-reekie/settings/rules/30936992) requires a pull request and the GitHub Actions `checks` job. Keep the branch up to date with main. This can require another CI run after a competing merge, but tests the combination that will land. If the job is renamed, update the rule as part of the migration. Pages deployment runs after merging and is excluded from the gate.
+
+Use squash merge once the required check passes. No separate approving review is required by GitHub. Catalogue review requirements still apply. The bypass list is empty, and force pushes and deletion of the default branch are blocked.
+
+## Source monitoring
+
 The scheduled source monitor retrieves public pages with bounded timeouts, saves fingerprints in the event-data branch, and creates/comments on the rolling source review issue. Unknown, changed, failed and first-observed sources require review. The structured adapters read the public eight-day Portobello and Commonwealth Pool timetables and Baby Sensory Edinburgh term listings via a headless browser, without logging in. Only explicit eligible pool sessions are included, not lane swimming, closures, or opening hours. Courses preserve their stated dates and age bands rather than assuming every week runs. Booking counts are deliberately not collected.
 
 Normalized successful observations are stored in `event-data:schedules.json`. The issue gives new, changed and no-longer-listed rows; failed or incomplete feeds retain the prior observation. For pool review, download that file, inspect the proposed times against the official timetable, then run:
