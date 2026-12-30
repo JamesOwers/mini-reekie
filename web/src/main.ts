@@ -49,6 +49,9 @@ try {
 let exploring = false;
 let shuffle = 0;
 let position: { lat: number; lng: number } | null = null;
+let nearRequested = false;
+// Invalidate callbacks from cancelled requests, including when resetting filters.
+let locationRequest = 0;
 let map: L.Map | null = null;
 let markers: L.LayerGroup | null = null;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -197,6 +200,8 @@ function render() {
   $('status').textContent = items.length
     ? `${shown.length} of ${items.length} matching ideas. Check provider availability before setting off.`
     : 'No matching ideas. Try another date, area, or reset your filters.';
+  if (position) $('status').textContent += ' Places with verified coordinates are sorted by distance.';
+  else if (nearRequested) $('status').textContent += ' Finding your location…';
   $('results-title').textContent = exploring ? 'Explore all activities' : 'Ideas for your next wee adventure';
   $('results-intro').textContent = exploring
     ? 'Browse places, classes and dated events.'
@@ -238,6 +243,8 @@ function render() {
     b.classList.toggle('selected', selected);
     b.setAttribute('aria-pressed', String(selected));
   });
+  $('near').classList.toggle('selected', nearRequested);
+  $('near').setAttribute('aria-pressed', String(nearRequested));
 }
 function view(mode: 'find' | 'explore' | 'about') {
   exploring = mode === 'explore';
@@ -279,6 +286,8 @@ $('shuffle').addEventListener('click', () => {
 $('reset').addEventListener('click', () => {
   filters = { ...defaults };
   position = null;
+  nearRequested = false;
+  locationRequest += 1;
   shuffle = 0;
   render();
 });
@@ -295,18 +304,32 @@ document.querySelectorAll<HTMLButtonElement>('[data-quick]').forEach((b) =>
   }),
 );
 $('near').addEventListener('click', () => {
-  if (!navigator.geolocation) {
-    $('status').textContent = 'Location unavailable. Choose an area instead.';
+  if (nearRequested) {
+    nearRequested = false;
+    position = null;
+    locationRequest += 1;
+    render();
     return;
   }
+  if (!navigator.geolocation) {
+    render();
+    $('status').textContent += ' Location unavailable. Choose an area instead.';
+    return;
+  }
+  nearRequested = true;
+  const request = ++locationRequest;
+  render();
   navigator.geolocation.getCurrentPosition(
     (p) => {
+      if (request !== locationRequest) return;
       position = { lat: p.coords.latitude, lng: p.coords.longitude };
       render();
-      $('status').textContent += ' Places with verified coordinates are sorted by distance.';
     },
     () => {
-      $('status').textContent = 'Location unavailable. Choose an area instead.';
+      if (request !== locationRequest) return;
+      nearRequested = false;
+      render();
+      $('status').textContent += ' Location unavailable. Choose an area instead.';
     },
     { timeout: 8000 },
   );

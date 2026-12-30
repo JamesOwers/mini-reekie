@@ -21,11 +21,38 @@ try {
   });
   try {
     for (const width of [390, 1280]) {
-      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      const mobile = width === 390;
+      const page = await browser.newPage({
+        viewport: { width, height: 900 },
+        hasTouch: mobile,
+        isMobile: mobile,
+        geolocation: { latitude: 55.953, longitude: -3.16 },
+        permissions: ['geolocation'],
+      });
+      const activate = (button) => (mobile ? button.tap() : button.click());
+      const resultIds = () =>
+        page.locator('.activity-card').evaluateAll((cards) => cards.map((card) => card.id));
+      const background = (button) => button.evaluate((node) => getComputedStyle(node).backgroundColor);
+      const assertToggle = async (button, field, value) => {
+        const before = await resultIds();
+        const beforeStatus = await page.locator('#status').textContent();
+        await activate(button);
+        assert.equal(await button.getAttribute('aria-pressed'), 'true');
+        assert.equal(await page.locator(`#${field}`).inputValue(), value);
+        const onBackground = await background(button);
+        assert.notEqual(await page.locator('#status').textContent(), beforeStatus);
+        await activate(button);
+        assert.equal(await button.getAttribute('aria-pressed'), 'false');
+        assert.equal(await page.locator(`#${field}`).inputValue(), '');
+        // A touch tap or mouse hover must not make a deselected chip look selected.
+        assert.notEqual(await background(button), onBackground);
+        assert.deepEqual(await resultIds(), before);
+        assert.equal(await page.locator('#status').textContent(), beforeStatus);
+      };
       await page.goto('http://localhost:4173/mini-reekie/');
       await page.getByRole('button', { name: 'Find something to do' }).click();
       await page.locator('.activity-card').first().waitFor();
-      await page.getByRole('button', { name: 'Spend nothing' }).click();
+      await activate(page.getByRole('button', { name: 'Spend nothing' }));
       const cards = await page.locator('.activity-card').count();
       assert(cards > 0);
       await page.reload();
@@ -41,24 +68,73 @@ try {
       for (const mode of ['Explore', 'Discover']) {
         await page.getByRole('button', { name: mode, exact: true }).click();
         await page.locator('#reset').click();
-        await page.locator('[data-quick="indoor"]').click();
+        await page.locator('#when').selectOption('any');
+        const indoor = page.locator('[data-quick="indoor"]');
+        await assertToggle(indoor, 'setting', 'indoor');
+        await activate(indoor);
         for (const [quick, field, value] of [
           ['free', 'budget', '0'],
           ['active', 'category', 'active'],
           ['music', 'category', 'music'],
         ]) {
           const button = page.locator(`[data-quick="${quick}"]`);
-          await button.click();
+          await assertToggle(button, field, value);
+          assert.equal(await page.locator('#setting').inputValue(), 'indoor');
+          await button.press('Space');
           assert.equal(await button.getAttribute('aria-pressed'), 'true');
-          assert.equal(await page.locator(`#${field}`).inputValue(), value);
           await button.press('Space');
           assert.equal(await button.getAttribute('aria-pressed'), 'false');
-          assert.equal(await page.locator(`#${field}`).inputValue(), '');
-          assert.equal(await page.locator('#setting').inputValue(), 'indoor');
         }
-        await page.locator('[data-quick="indoor"]').click();
+        await activate(indoor);
         assert.equal(await page.locator('#setting').inputValue(), '');
+
+        const near = page.locator('#near');
+        const beforeNear = await resultIds();
+        await activate(near);
+        assert.equal(await near.getAttribute('aria-pressed'), 'true');
+        await page
+          .getByText(/km straight-line distance/)
+          .first()
+          .waitFor();
+        const nearBackground = await background(near);
+        await activate(near);
+        assert.equal(await near.getAttribute('aria-pressed'), 'false');
+        assert.notEqual(await background(near), nearBackground);
+        assert.equal(await page.getByText(/km straight-line distance/).count(), 0);
+        assert.deepEqual(await resultIds(), beforeNear);
       }
+      // Control the geolocation callbacks to verify pending cancellation, reset and denial.
+      // The provider is mocked, not a request for the test runner's actual location.
+      await page.evaluate(() => {
+        window.locationCallbacks = [];
+        Object.defineProperty(navigator, 'geolocation', {
+          value: {
+            getCurrentPosition(success, error) {
+              window.locationCallbacks.push({ success, error });
+            },
+          },
+          configurable: true,
+        });
+      });
+      const near = page.locator('#near');
+      await activate(near);
+      await activate(near);
+      await page.evaluate(() =>
+        window.locationCallbacks[0].success({ coords: { latitude: 55.953, longitude: -3.16 } }),
+      );
+      assert.equal(await near.getAttribute('aria-pressed'), 'false');
+      assert.equal(await page.getByText(/km straight-line distance/).count(), 0);
+      await activate(near);
+      await page.locator('#reset').click();
+      await page.evaluate(() =>
+        window.locationCallbacks[1].success({ coords: { latitude: 55.953, longitude: -3.16 } }),
+      );
+      assert.equal(await near.getAttribute('aria-pressed'), 'false');
+      assert.equal(await page.getByText(/km straight-line distance/).count(), 0);
+      await activate(near);
+      await page.evaluate(() => window.locationCallbacks[2].error({ code: 1 }));
+      assert.equal(await near.getAttribute('aria-pressed'), 'false');
+      assert.match(await page.locator('#status').textContent(), /Location unavailable/);
       await page.close();
     }
   } finally {
