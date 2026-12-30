@@ -335,7 +335,6 @@ function view(mode: 'find' | 'explore' | 'about') {
   for (const id of ['find', 'explore', 'about']) $('nav-' + id).classList.toggle('active', id === mode);
   if (exploring) {
     filters.when = 'any';
-    $('filter-panel').setAttribute('open', '');
   }
   if (mode !== 'about') render();
   else {
@@ -431,4 +430,5 @@ $('near').addEventListener('click', () => {
     { timeout: 8000 },
   );
 });
+$<HTMLDetailsElement>('filter-panel').open = !window.matchMedia('(max-width: 520px)').matches;
 render();
