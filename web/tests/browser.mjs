@@ -50,21 +50,62 @@ try {
         assert.equal(await page.locator('#status').textContent(), beforeStatus);
       };
       await page.goto('http://localhost:4173/mini-reekie/');
-      await page.getByRole('button', { name: 'Find something to do' }).click();
-      await page.locator('.activity-card').first().waitFor();
+      const heading = page.getByRole('heading', {
+        level: 1,
+        name: 'Finding things for wee rascals to do in Edinburgh.',
+      });
+      const shuffle = page.getByRole('button', { name: 'Shuffle Ideas' });
+      const panel = page.locator('#filter-panel');
+      const firstCard = page.locator('.activity-card').first();
+      await firstCard.waitFor();
+      assert(await heading.isVisible());
+      assert.equal(await page.locator('#hero').count(), 0);
+      assert.equal(await page.getByRole('button', { name: 'Find something to do' }).count(), 0);
+      assert(await panel.evaluate((node) => node.open));
+      assert(await page.locator('#age').isVisible());
+      assert(await shuffle.isVisible());
+      assert.equal(await background(shuffle), 'rgb(230, 107, 77)');
+      const shuffleBox = await shuffle.boundingBox();
+      const firstCardBox = await firstCard.boundingBox();
+      const filtersBox = await panel.boundingBox();
+      assert(shuffleBox && shuffleBox.height >= 44);
+      assert(filtersBox && shuffleBox.y + shuffleBox.height < filtersBox.y);
+      assert(firstCardBox && firstCardBox.y < 900);
+      assert(await page.locator('body').evaluate((node) => node.scrollWidth <= innerWidth));
+      await page.locator('#when').selectOption('any');
+      await activate(page.locator('[data-quick="indoor"]'));
+      const beforeShuffle = await resultIds();
+      assert(beforeShuffle.length > 1);
+      await activate(shuffle);
+      assert.notDeepEqual(await resultIds(), beforeShuffle);
+      assert.equal(await page.locator('#setting').inputValue(), 'indoor');
+      const shuffled = await resultIds();
+      await shuffle.press('Space');
+      assert.notDeepEqual(await resultIds(), shuffled);
+      assert.equal(await page.locator('#setting').inputValue(), 'indoor');
+      await activate(page.locator('[data-quick="indoor"]'));
       await activate(page.getByRole('button', { name: 'Spend nothing' }));
       const cards = await page.locator('.activity-card').count();
       assert(cards > 0);
       await page.reload();
+      assert(await panel.evaluate((node) => node.open));
       assert(
         await page.locator('[data-quick="free"]').evaluate((node) => node.classList.contains('selected')),
       );
       await page.getByRole('button', { name: 'Explore', exact: true }).click();
       await page.locator('#map').waitFor();
+      assert(await page.getByRole('heading', { level: 1, name: 'Explore all activities' }).isVisible());
+      assert(await shuffle.isHidden());
       const mapBox = await page.locator('#map-section').boundingBox();
       const resultsBox = await page.locator('#results').boundingBox();
       assert(mapBox && resultsBox && mapBox.y + mapBox.height <= resultsBox.y);
       assert(await page.locator('body').evaluate((node) => node.scrollWidth <= innerWidth));
+      await page.getByRole('button', { name: 'About', exact: true }).click();
+      assert(await page.getByRole('heading', { name: 'About Mini Reekie' }).isVisible());
+      assert(await page.locator('#workspace').isHidden());
+      await page.getByRole('button', { name: 'Discover', exact: true }).click();
+      assert(await heading.isVisible());
+      assert(await shuffle.isVisible());
       for (const mode of ['Explore', 'Discover']) {
         await page.getByRole('button', { name: mode, exact: true }).click();
         await page.locator('#reset').click();
