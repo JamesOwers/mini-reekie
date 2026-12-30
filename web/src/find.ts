@@ -20,6 +20,18 @@ export const defaults: Filters = {
   visited: false,
 };
 
+export function matchesSearch(activity: Activity, venue: Venue | undefined, query: string): boolean {
+  const searchable = [activity.name, venue?.name, venue?.area, venue?.address]
+    .filter(Boolean)
+    .join(' ')
+    .toLocaleLowerCase('en-GB');
+  return query
+    .trim()
+    .toLocaleLowerCase('en-GB')
+    .split(/\s+/)
+    .every((word) => searchable.includes(word));
+}
+
 export function matches(activity: Activity, venue: Venue | undefined, filters: Filters): boolean {
   if (filters.visited && activity.visit_status !== 'visited') return false;
   if (filters.category && activity.category !== filters.category) return false;
