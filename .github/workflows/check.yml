@@ -13,6 +13,9 @@ jobs:
   checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    # The main ruleset requires checks on the up-to-date PR before merging.
+    env:
+      BUILD_ONLY: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.ref_protected && !github.event.forced }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
@@ -31,12 +34,15 @@ jobs:
             uv-${{ runner.os }}-${{ runner.arch }}-
       - run: uv run --locked just setup
       - run: uv run --locked just check
+        if: env.BUILD_ONLY != 'true'
       - name: Restore pinned Chromium headless shell
+        if: env.BUILD_ONLY != 'true'
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: ~/.cache/ms-playwright
           key: playwright-shell-ubuntu-24.04-${{ runner.arch }}-${{ hashFiles('web/package-lock.json') }}
       - name: Install Chromium and verify launch
+        if: env.BUILD_ONLY != 'true'
         run: |
           npx --prefix web playwright install --only-shell chromium
           if ! (cd web && node --input-type=module -e "import { chromium } from 'playwright'; const browser = await chromium.launch(); await browser.close();"); then
@@ -44,6 +50,7 @@ jobs:
             (cd web && node --input-type=module -e "import { chromium } from 'playwright'; const browser = await chromium.launch(); await browser.close();")
           fi
       - run: uv run --locked just test
+        if: env.BUILD_ONLY != 'true'
       - run: uv run --locked just build
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
