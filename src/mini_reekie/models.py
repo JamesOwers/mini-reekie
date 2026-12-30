@@ -1,0 +1,161 @@
+"""Canonical public catalogue contract and cross-record validation."""
+
+from datetime import date, datetime, time
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, model_validator
+
+Category = Literal[
+    "active", "culture", "nature", "creative", "music", "science", "social", "swimming", "sensory"
+]
+VisitStatus = Literal["visited", "not-yet-visited", "partly-visited", "unknown"]
+Booking = Literal["drop-in", "session", "term", "unknown"]
+
+
+class Record(BaseModel):
+    """Reject unrecognised fields in curated data."""
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class Source(Record):
+    """A recurring official or primary source to monitor."""
+
+    id: str
+    url: HttpUrl
+    reviewed: date
+    evidence: str
+    monitor: bool = True
+
+
+class Venue(Record):
+    """A physical location, with unknown coordinates kept explicit."""
+
+    id: str
+    name: str
+    area: str
+    address: str | None = None
+    latitude: float | None = Field(default=None, ge=-90, le=90)
+    longitude: float | None = Field(default=None, ge=-180, le=180)
+    sources: list[str]
+
+
+class Review(Record):
+    """A personal rating, never inferred from general sentiment."""
+
+    stars: int | None = Field(default=None, ge=1, le=5)
+    comment: str | None = None
+
+
+class WeeklySlot(Record):
+    """A recurring local-time slot; term schedules require end dates."""
+
+    weekday: int = Field(ge=0, le=6)
+    start: time
+    end: time | None = None
+    valid_from: date | None = None
+    valid_until: date | None = None
+    source: str
+
+
+class Occurrence(Record):
+    """A dated session, retained even after it has elapsed."""
+
+    id: str
+    start: datetime
+    end: datetime | None = None
+    source: str
+    cancelled: bool = False
+    festival_edition_id: str | None = None
+
+
+class FestivalEdition(Record):
+    """An edition of a festival, not a single event."""
+
+    id: str
+    festival_id: str
+    name: str
+    start: date
+    end: date
+    sources: list[str]
+
+
+class Activity(Record):
+    """An activity or standing attraction with claim-level sources."""
+
+    id: str
+    name: str
+    venue_id: str | None = None
+    organiser: str | None = None
+    category: Category
+    energy: Literal["high", "moderate", "calm", "unknown"] = "unknown"
+    setting: Literal["indoor", "outdoor", "mixed", "unknown"] = "unknown"
+    kind: Literal["place", "recurring", "event", "course"]
+    booking: Booking = "unknown"
+    min_age_months: int | None = Field(default=None, ge=0)
+    max_age_months: int | None = Field(default=None, ge=0)
+    price_from_gbp: float | None = Field(default=None, ge=0)
+    visit_status: VisitStatus
+    review: Review | None = None
+    description: str
+    sources: list[str]
+    weekly: list[WeeklySlot] = Field(default_factory=list)
+    occurrences: list[Occurrence] = Field(default_factory=list)
+    status: Literal["active", "temporarily-closed", "unknown"] = "active"
+    status_note: str | None = None
+
+    @model_validator(mode="after")
+    def validate_age(self) -> "Activity":
+        """Reject inverted age bands and reviews of unvisited activities."""
+        if (
+            self.min_age_months is not None
+            and self.max_age_months is not None
+            and self.min_age_months > self.max_age_months
+        ):
+            raise ValueError("Age interval inverted")
+        if self.review and self.visit_status not in ("visited", "partly-visited"):
+            raise ValueError("Only experienced activities can have a personal review")
+        return self
+
+
+class Catalogue(Record):
+    """Single validated data contract for the website."""
+
+    sources: list[Source]
+    venues: list[Venue]
+    activities: list[Activity]
+    festival_editions: list[FestivalEdition] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def validate_references(self) -> "Catalogue":
+        """Protect identifiers, evidence references and temporal relationships."""
+        for records in (self.sources, self.venues, self.activities, self.festival_editions):
+            if len({record.id for record in records}) != len(records):
+                raise ValueError("Duplicate stable ID")
+        source_ids = {source.id for source in self.sources}
+        venue_ids = {venue.id for venue in self.venues}
+        edition_ids = {edition.id for edition in self.festival_editions}
+        for record in [*self.venues, *self.activities, *self.festival_editions]:
+            if not record.sources or not set(record.sources) <= source_ids:
+                raise ValueError(f"Missing source for {record.id}")
+        for venue in self.venues:
+            if (venue.latitude is None) != (venue.longitude is None):
+                raise ValueError(f"Incomplete coordinates for {venue.id}")
+        for activity in self.activities:
+            if activity.venue_id is not None and activity.venue_id not in venue_ids:
+                raise ValueError(f"Unknown venue for {activity.id}")
+            for slot in activity.weekly:
+                if slot.source not in source_ids or (
+                    slot.valid_from and slot.valid_until and slot.valid_from > slot.valid_until
+                ):
+                    raise ValueError(f"Invalid recurring slot for {activity.id}")
+            for event in activity.occurrences:
+                if event.source not in source_ids or (
+                    event.festival_edition_id and event.festival_edition_id not in edition_ids
+                ):
+                    raise ValueError(f"Invalid occurrence for {activity.id}")
+                if event.start.tzinfo is None or (event.end and event.end.tzinfo is None):
+                    raise ValueError("Occurrences must include a timezone")
+                if event.end and event.end < event.start:
+                    raise ValueError("Occurrence end before start")
+        return self

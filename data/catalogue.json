@@ -1,0 +1,1369 @@
+{
+  "sources": [
+    {
+      "id": "tumbles",
+      "url": "https://www.edinburghleisure.co.uk/venues/tumbles-at-portobello/",
+      "reviewed": "2026-12-30",
+      "evidence": "Soft play with separate age zones and gymnastics coaching."
+    },
+    {
+      "id": "weehailes",
+      "url": "https://www.nts.org.uk/visit/places/newhailes/highlights/weehailes-playpark",
+      "reviewed": "2026-12-30",
+      "evidence": "Outdoor adventure playground, designed for ages 3\u201312."
+    },
+    {
+      "id": "nobles",
+      "url": "https://www.nobleleisure.com/",
+      "reviewed": "2026-12-30",
+      "evidence": "Seaside arcade with games and children's rides."
+    },
+    {
+      "id": "clambers",
+      "url": "https://www.edinburghleisure.co.uk/activities/soft-play/",
+      "reviewed": "2026-12-30",
+      "evidence": "Soft play at the Royal Commonwealth Pool."
+    },
+    {
+      "id": "funparx",
+      "url": "https://funparx.co.uk/edinburgh/plan-your-visit/",
+      "reviewed": "2026-12-30",
+      "evidence": "Soft play, obstacle courses and inflatable slides; check zone-specific age rules."
+    },
+    {
+      "id": "wonderworld",
+      "url": "https://www.wonderworldsoftplay.co.uk/edinburgh/find-wonderworld-edinburgh/",
+      "reviewed": "2026-12-30",
+      "evidence": "Large indoor soft-play centre near the Foot of the Walk."
+    },
+    {
+      "id": "makebelieve",
+      "url": "https://www.babyplayplace.com/",
+      "reviewed": "2026-12-30",
+      "evidence": "Indoor space focused on imaginative, creative play."
+    },
+    {
+      "id": "camera-obscura",
+      "url": "https://www.camera-obscura.co.uk/plan-your-visit/families/",
+      "reviewed": "2026-12-30",
+      "evidence": "Hands-on optical illusions; stairs throughout and no lift."
+    },
+    {
+      "id": "museum-childhood",
+      "url": "https://cultureedinburgh.com/our-venues/museum-of-childhood?lang=en",
+      "reviewed": "2026-12-30",
+      "evidence": "Toys and childhood history. Temporarily closed; reopening expected January 2027."
+    },
+    {
+      "id": "national-museum",
+      "url": "https://www.nms.ac.uk/national-museum-of-scotland/families",
+      "reviewed": "2026-12-30",
+      "evidence": "Free museum with hands-on family galleries, including Imagine."
+    },
+    {
+      "id": "dynamic-earth",
+      "url": "https://dynamicearth.org.uk/",
+      "reviewed": "2026-12-30",
+      "evidence": "Science centre and planetarium. The main attraction has not yet been personally tried."
+    },
+    {
+      "id": "family-art-hub",
+      "url": "https://www.nationalgalleries.org/exhibition/family-art-hub",
+      "reviewed": "2026-12-30",
+      "evidence": "Free art-making, trails and hands-on play in the National."
+    },
+    {
+      "id": "family-fridays",
+      "url": "https://www.nationalgalleries.org/visit/families",
+      "reviewed": "2026-12-30",
+      "evidence": "Term-time Friday play and hands-on art activities."
+    },
+    {
+      "id": "storytelling",
+      "url": "https://www.scottishstorytellingcentre.com/about-us/",
+      "reviewed": "2026-12-30",
+      "evidence": "Interactive Storywall, exhibitions and a programme of performances."
+    },
+    {
+      "id": "botanics",
+      "url": "https://www.rbge.org.uk/edinburgh/",
+      "reviewed": "2026-12-30",
+      "evidence": "Extensive garden with plants, walking routes and seasonal events."
+    },
+    {
+      "id": "figgate",
+      "url": "https://www.edinburghoutdoors.org.uk/directory-record/47/figgate-park",
+      "reviewed": "2026-12-30",
+      "evidence": "Playground, pond, wildlife and paths."
+    },
+    {
+      "id": "towerbank",
+      "url": "https://www.edinburgh.gov.uk/directory-record/1099246/towerbank",
+      "reviewed": "2026-12-30",
+      "evidence": "Playground on the promenade at Figgate Street; local nickname to confirm."
+    },
+    {
+      "id": "straiton-place",
+      "url": "https://www.edinburgh.gov.uk/directory-record/1099243/straiton-place-park",
+      "reviewed": "2026-12-30",
+      "evidence": "Toddler play area; confirm the local playground nickname."
+    },
+    {
+      "id": "holyrood-parkrun",
+      "url": "https://www.historicenvironment.scot/about-us/our-work/looking-after-the-sites-in-our-care/how-we-manage-holyrood-park/external-events-at-holyrood-park/",
+      "reviewed": "2026-12-30",
+      "evidence": "Free weekly 5 km community run; check cancellations."
+    },
+    {
+      "id": "portobello-parkrun",
+      "url": "https://www.parkrun.org.uk/portobello/",
+      "reviewed": "2026-12-30",
+      "evidence": "Weekly community parkrun at Figgate Park; check cancellations."
+    },
+    {
+      "id": "portobello-swim",
+      "url": "https://www.edinburghleisure.co.uk/venues/portobello-swim-centre/",
+      "reviewed": "2026-12-30",
+      "evidence": "Swimming and family pool. Check the live timetable for family-appropriate sessions."
+    },
+    {
+      "id": "family-swim",
+      "url": "https://www.edinburghleisure.co.uk/activities/family-fun/",
+      "reviewed": "2026-12-30",
+      "evidence": "Bookable family swim sessions with floats and toys; check individual pool timetables."
+    },
+    {
+      "id": "bookbug",
+      "url": "https://www.edinburgh.gov.uk/bookbug",
+      "reviewed": "2026-12-30",
+      "evidence": "Free songs, rhymes and stories for babies and children aged 0\u20134."
+    },
+    {
+      "id": "art-stomps",
+      "url": "https://www.nationalgalleries.org/event/art-stomps-2027",
+      "reviewed": "2026-12-30",
+      "evidence": "Free creative workshops exploring sculpture, texture and outdoors; ages 2\u20135."
+    },
+    {
+      "id": "modern-one",
+      "url": "https://www.nationalgalleries.org/visit/modern-one",
+      "reviewed": "2026-12-30",
+      "evidence": "Free contemporary art, sculpture grounds and family programme."
+    },
+    {
+      "id": "merbabies",
+      "url": "https://merbabies.online/",
+      "reviewed": "2026-12-30",
+      "evidence": "Child-led swimming courses at multiple pools; check availability."
+    },
+    {
+      "id": "sing-and-sign",
+      "url": "https://singandsign.co.uk/classes/classes-near-you/edinburgh",
+      "reviewed": "2026-12-30",
+      "evidence": "Baby signing classes incorporating songs and rhymes; term courses with occasional introductory sessions."
+    },
+    {
+      "id": "baby-sensory",
+      "url": "https://www.babysensory.com/edinburgh-city/timetable",
+      "reviewed": "2026-12-30",
+      "evidence": "Sensory play, music and movement for babies aged 0\u201313 months."
+    },
+    {
+      "id": "mainly-music",
+      "url": "https://www.pbc.scot/mainlymusic",
+      "reviewed": "2026-12-30",
+      "evidence": "Term-time songs, movement, rhymes and play for babies and preschoolers."
+    },
+    {
+      "id": "monkey-music",
+      "url": "https://www.monkeymusic.co.uk/area/edinburgh",
+      "reviewed": "2026-12-30",
+      "evidence": "Music and movement classes for babies and preschoolers; check the timetable."
+    },
+    {
+      "id": "jo-jingles",
+      "url": "https://booking.jojingles.com/discover/territory/edinburgh/",
+      "reviewed": "2026-12-30",
+      "evidence": "Music and movement classes; check individual sessions for age and venue."
+    },
+    {
+      "id": "big-ears",
+      "url": "https://www.sco.org.uk/join-in/big-ears-little-ears/",
+      "reviewed": "2026-12-30",
+      "evidence": "Scottish Chamber Orchestra's interactive concerts for children under five and their grown-ups."
+    },
+    {
+      "id": "printmakers-messy",
+      "url": "https://edinburgh-printmakers.odoo.com/event/messy-play-with-carla-smith-4/register",
+      "reviewed": "2026-12-30",
+      "evidence": "Sensory art-making sessions for babies and toddlers aged 0\u20135. Check dates."
+    },
+    {
+      "id": "fish-park-alias",
+      "url": "https://www.portobellocc.org/Minutes/2014/Meeting%20Papers%20240214/20140224_PCC_Agenda_meeting_papers%28Consolidated%29.pdf",
+      "reviewed": "2026-12-30",
+      "evidence": "Community council papers identify the play area in front of Towerbank as Fish Park.",
+      "monitor": false
+    },
+    {
+      "id": "straiton-map",
+      "url": "https://www.edinburghoutdoors.org.uk/directory-record/142/straiton-place-park",
+      "reviewed": "2026-12-30",
+      "evidence": "Council records toddler play area and coordinates."
+    },
+    {
+      "id": "drill-hall",
+      "url": "https://outoftheblue.org.uk/whats-on-classes",
+      "reviewed": "2026-12-30",
+      "evidence": "Lists Creative Moves for children approximately age two to four and Sing & Sign."
+    },
+    {
+      "id": "rosebuds",
+      "url": "https://rosebudsbabymassage.co.uk/",
+      "reviewed": "2026-12-30",
+      "evidence": "Baby massage course at St Mark's Church, Portobello, from six weeks to pre-crawling."
+    },
+    {
+      "id": "imaginate",
+      "url": "https://www.imaginate.org.uk/about/frequently-asked-questions/",
+      "reviewed": "2026-12-30",
+      "evidence": "Annual children's performing arts festival; individual shows cater to different ages."
+    }
+  ],
+  "venues": [
+    {
+      "id": "tumbles-venue",
+      "name": "Tumbles at Portobello",
+      "area": "Portobello",
+      "address": "20 Westbank Street, Edinburgh EH15 1DR",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "tumbles"
+      ]
+    },
+    {
+      "id": "weehailes-venue",
+      "name": "Weehailes at Newhailes",
+      "area": "Musselburgh",
+      "address": "Newhailes Road, Musselburgh",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "weehailes"
+      ]
+    },
+    {
+      "id": "nobles-venue",
+      "name": "Nobles Amusements",
+      "area": "Portobello",
+      "address": "Portobello Promenade, Edinburgh",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "nobles"
+      ]
+    },
+    {
+      "id": "clambers-venue",
+      "name": "Clambers soft play",
+      "area": "Newington",
+      "address": "21 Dalkeith Road, Edinburgh EH16 5BB",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "clambers"
+      ]
+    },
+    {
+      "id": "funparx-venue",
+      "name": "FunParx Edinburgh",
+      "area": "Leith",
+      "address": "126 Salamander Street, Edinburgh EH6 7LA",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "funparx"
+      ]
+    },
+    {
+      "id": "wonderworld-venue",
+      "name": "WonderWorld Edinburgh",
+      "area": "Leith",
+      "address": "377 Easter Road, Edinburgh EH6 8HU",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "wonderworld"
+      ]
+    },
+    {
+      "id": "makebelieve-venue",
+      "name": "MakeBelieve",
+      "area": "West End",
+      "address": "3 Drumsheugh Place, Edinburgh EH3 7PT",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "makebelieve"
+      ]
+    },
+    {
+      "id": "camera-obscura-venue",
+      "name": "Camera Obscura & World of Illusions",
+      "area": "Old Town",
+      "address": "549 Castlehill, Edinburgh EH1 2ND",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "camera-obscura"
+      ]
+    },
+    {
+      "id": "museum-childhood-venue",
+      "name": "Museum of Childhood",
+      "area": "Old Town",
+      "address": "42 High Street, Edinburgh EH1 1TG",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "museum-childhood"
+      ]
+    },
+    {
+      "id": "national-museum-venue",
+      "name": "National Museum of Scotland",
+      "area": "Old Town",
+      "address": "Chambers Street, Edinburgh EH1 1JF",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "national-museum"
+      ]
+    },
+    {
+      "id": "dynamic-earth-venue",
+      "name": "Dynamic Earth",
+      "area": "Holyrood",
+      "address": "Holyrood Road, Edinburgh",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "dynamic-earth"
+      ]
+    },
+    {
+      "id": "family-art-hub-venue",
+      "name": "National Gallery Family Art Hub",
+      "area": "City Centre",
+      "address": "The Mound, Edinburgh",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "family-art-hub"
+      ]
+    },
+    {
+      "id": "family-fridays-venue",
+      "name": "National Gallery Family Fridays",
+      "area": "City Centre",
+      "address": "The Mound, Edinburgh",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "family-fridays"
+      ]
+    },
+    {
+      "id": "storytelling-venue",
+      "name": "Scottish Storytelling Centre",
+      "area": "Old Town",
+      "address": "43\u201345 High Street, Edinburgh",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "storytelling"
+      ]
+    },
+    {
+      "id": "botanics-venue",
+      "name": "Royal Botanic Garden Edinburgh",
+      "area": "Inverleith",
+      "address": "Inverleith Row, Edinburgh",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "botanics"
+      ]
+    },
+    {
+      "id": "figgate-venue",
+      "name": "Figgate Park playground",
+      "area": "Portobello",
+      "address": "Mountcastle Crescent, Edinburgh",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "figgate"
+      ]
+    },
+    {
+      "id": "towerbank-venue",
+      "name": "Fish Park (Towerbank playground)",
+      "area": "Portobello",
+      "address": "Portobello Promenade, Figgate Street",
+      "latitude": 55.9553989,
+      "longitude": -3.1122637,
+      "sources": [
+        "towerbank",
+        "fish-park-alias"
+      ]
+    },
+    {
+      "id": "straiton-place-venue",
+      "name": "Straiton Place Park",
+      "area": "Portobello",
+      "address": "Straiton Place, Edinburgh",
+      "latitude": 55.953859,
+      "longitude": -3.109876,
+      "sources": [
+        "straiton-place",
+        "straiton-map"
+      ]
+    },
+    {
+      "id": "holyrood-parkrun-venue",
+      "name": "Holyrood parkrun",
+      "area": "Holyrood",
+      "address": "Holyrood Park, Edinburgh",
+      "latitude": 55.95217,
+      "longitude": -3.16284,
+      "sources": [
+        "holyrood-parkrun"
+      ]
+    },
+    {
+      "id": "portobello-parkrun-venue",
+      "name": "Portobello parkrun",
+      "area": "Portobello",
+      "address": "Figgate Park, Edinburgh",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "portobello-parkrun"
+      ]
+    },
+    {
+      "id": "portobello-swim-venue",
+      "name": "Portobello Swim Centre",
+      "area": "Portobello",
+      "address": "Portobello Promenade, Edinburgh",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "portobello-swim"
+      ]
+    },
+    {
+      "id": "art-stomps-venue",
+      "name": "Art Stomps at Modern One",
+      "area": "West End",
+      "address": "75 Belford Road, Edinburgh",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "art-stomps"
+      ]
+    },
+    {
+      "id": "modern-one-venue",
+      "name": "Modern One",
+      "area": "West End",
+      "address": "75 Belford Road, Edinburgh",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "modern-one"
+      ]
+    },
+    {
+      "id": "mainly-music-venue",
+      "name": "Mainly Music",
+      "area": "Portobello",
+      "address": "Portobello High Street, Edinburgh",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "mainly-music"
+      ]
+    },
+    {
+      "id": "monkey-music-venue",
+      "name": "Monkey Music at Bellfield",
+      "area": "Portobello",
+      "address": "16A&B Bellfield Street, Edinburgh EH15 2BP",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "monkey-music"
+      ]
+    },
+    {
+      "id": "printmakers-messy-venue",
+      "name": "Edinburgh Printmakers Messy Play",
+      "area": "Fountainbridge",
+      "address": "Edinburgh Printmakers, Fountainbridge",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "printmakers-messy"
+      ]
+    },
+    {
+      "id": "drill-hall",
+      "name": "Out of the Blue Drill Hall",
+      "area": "Leith",
+      "address": "36 Dalmeny Street, Edinburgh EH6 8RG",
+      "sources": [
+        "drill-hall"
+      ]
+    },
+    {
+      "id": "st-marks",
+      "name": "St Mark's Church",
+      "area": "Portobello",
+      "address": "287 Portobello High Street, Edinburgh EH15 2AR",
+      "sources": [
+        "rosebuds"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "tumbles",
+      "name": "Tumbles at Portobello",
+      "venue_id": "tumbles-venue",
+      "organiser": null,
+      "category": "active",
+      "kind": "place",
+      "setting": "indoor",
+      "energy": "high",
+      "booking": "drop-in",
+      "visit_status": "visited",
+      "description": "Soft play with separate age zones and gymnastics coaching.",
+      "sources": [
+        "tumbles"
+      ],
+      "min_age_months": 0,
+      "max_age_months": 120,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "weehailes",
+      "name": "Weehailes at Newhailes",
+      "venue_id": "weehailes-venue",
+      "organiser": null,
+      "category": "active",
+      "kind": "place",
+      "setting": "outdoor",
+      "energy": "high",
+      "booking": "unknown",
+      "visit_status": "visited",
+      "description": "Outdoor adventure playground, designed for ages 3\u201312.",
+      "sources": [
+        "weehailes"
+      ],
+      "min_age_months": 36,
+      "max_age_months": 144,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "nobles",
+      "name": "Nobles Amusements",
+      "venue_id": "nobles-venue",
+      "organiser": null,
+      "category": "active",
+      "kind": "place",
+      "setting": "indoor",
+      "energy": "high",
+      "booking": "unknown",
+      "visit_status": "visited",
+      "description": "Seaside arcade with games and children's rides.",
+      "sources": [
+        "nobles"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "clambers",
+      "name": "Clambers soft play",
+      "venue_id": "clambers-venue",
+      "organiser": null,
+      "category": "active",
+      "kind": "place",
+      "setting": "indoor",
+      "energy": "high",
+      "booking": "drop-in",
+      "visit_status": "visited",
+      "description": "Soft play at the Royal Commonwealth Pool.",
+      "sources": [
+        "clambers"
+      ],
+      "min_age_months": 0,
+      "max_age_months": 120,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "funparx",
+      "name": "FunParx Edinburgh",
+      "venue_id": "funparx-venue",
+      "organiser": null,
+      "category": "active",
+      "kind": "place",
+      "setting": "indoor",
+      "energy": "high",
+      "booking": "unknown",
+      "visit_status": "visited",
+      "description": "Soft play, obstacle courses and inflatable slides; check zone-specific age rules.",
+      "sources": [
+        "funparx"
+      ],
+      "min_age_months": 12,
+      "max_age_months": 144,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "wonderworld",
+      "name": "WonderWorld Edinburgh",
+      "venue_id": "wonderworld-venue",
+      "organiser": null,
+      "category": "active",
+      "kind": "place",
+      "setting": "indoor",
+      "energy": "high",
+      "booking": "unknown",
+      "visit_status": "unknown",
+      "description": "Large indoor soft-play centre near the Foot of the Walk.",
+      "sources": [
+        "wonderworld"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "makebelieve",
+      "name": "MakeBelieve",
+      "venue_id": "makebelieve-venue",
+      "organiser": null,
+      "category": "creative",
+      "kind": "place",
+      "setting": "indoor",
+      "energy": "calm",
+      "booking": "unknown",
+      "visit_status": "visited",
+      "description": "Indoor space focused on imaginative, creative play.",
+      "sources": [
+        "makebelieve"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "camera-obscura",
+      "name": "Camera Obscura & World of Illusions",
+      "venue_id": "camera-obscura-venue",
+      "organiser": null,
+      "category": "science",
+      "kind": "place",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "unknown",
+      "visit_status": "visited",
+      "description": "Hands-on optical illusions; stairs throughout and no lift.",
+      "sources": [
+        "camera-obscura"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null,
+      "review": {
+        "comment": "Quite good.",
+        "stars": null
+      }
+    },
+    {
+      "id": "museum-childhood",
+      "name": "Museum of Childhood",
+      "venue_id": "museum-childhood-venue",
+      "organiser": null,
+      "category": "culture",
+      "kind": "place",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "unknown",
+      "visit_status": "visited",
+      "description": "Toys and childhood history. Temporarily closed; reopening expected January 2027.",
+      "sources": [
+        "museum-childhood"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": null,
+      "status": "temporarily-closed",
+      "status_note": "Official site expects reopening in January 2027. Check before visiting.",
+      "review": {
+        "comment": "Quite good.",
+        "stars": null
+      }
+    },
+    {
+      "id": "national-museum",
+      "name": "National Museum of Scotland",
+      "venue_id": "national-museum-venue",
+      "organiser": null,
+      "category": "culture",
+      "kind": "place",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "unknown",
+      "visit_status": "visited",
+      "description": "Free museum with hands-on family galleries, including Imagine.",
+      "sources": [
+        "national-museum"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 0,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "dynamic-earth",
+      "name": "Dynamic Earth",
+      "venue_id": "dynamic-earth-venue",
+      "organiser": null,
+      "category": "science",
+      "kind": "place",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "unknown",
+      "visit_status": "partly-visited",
+      "description": "Science centre and planetarium. The main attraction has not yet been personally tried.",
+      "sources": [
+        "dynamic-earth"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null,
+      "review": {
+        "comment": "The small soft play was okay; main attraction not yet reviewed.",
+        "stars": null
+      }
+    },
+    {
+      "id": "family-art-hub",
+      "name": "National Gallery Family Art Hub",
+      "venue_id": "family-art-hub-venue",
+      "organiser": null,
+      "category": "creative",
+      "kind": "place",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "unknown",
+      "visit_status": "visited",
+      "description": "Free art-making, trails and hands-on play in the National.",
+      "sources": [
+        "family-art-hub"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 0,
+      "status": "active",
+      "status_note": null,
+      "review": {
+        "comment": "Cool.",
+        "stars": null
+      }
+    },
+    {
+      "id": "family-fridays",
+      "name": "National Gallery Family Fridays",
+      "venue_id": "family-fridays-venue",
+      "organiser": null,
+      "category": "creative",
+      "kind": "recurring",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "drop-in",
+      "visit_status": "unknown",
+      "description": "Term-time Friday play and hands-on art activities.",
+      "sources": [
+        "family-fridays"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 0,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "storytelling",
+      "name": "Scottish Storytelling Centre",
+      "venue_id": "storytelling-venue",
+      "organiser": null,
+      "category": "culture",
+      "kind": "place",
+      "setting": "indoor",
+      "energy": "calm",
+      "booking": "unknown",
+      "visit_status": "visited",
+      "description": "Interactive Storywall, exhibitions and a programme of performances.",
+      "sources": [
+        "storytelling"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null,
+      "review": {
+        "comment": "Very cool.",
+        "stars": null
+      }
+    },
+    {
+      "id": "botanics",
+      "name": "Royal Botanic Garden Edinburgh",
+      "venue_id": "botanics-venue",
+      "organiser": null,
+      "category": "nature",
+      "kind": "place",
+      "setting": "outdoor",
+      "energy": "moderate",
+      "booking": "unknown",
+      "visit_status": "visited",
+      "description": "Extensive garden with plants, walking routes and seasonal events.",
+      "sources": [
+        "botanics"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null,
+      "review": {
+        "comment": "Excellent.",
+        "stars": null
+      }
+    },
+    {
+      "id": "figgate",
+      "name": "Figgate Park playground",
+      "venue_id": "figgate-venue",
+      "organiser": null,
+      "category": "active",
+      "kind": "place",
+      "setting": "outdoor",
+      "energy": "high",
+      "booking": "unknown",
+      "visit_status": "visited",
+      "description": "Playground, pond, wildlife and paths.",
+      "sources": [
+        "figgate"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 0,
+      "status": "active",
+      "status_note": null,
+      "review": {
+        "comment": "Excellent.",
+        "stars": null
+      }
+    },
+    {
+      "id": "towerbank",
+      "name": "Fish Park (Towerbank playground)",
+      "venue_id": "towerbank-venue",
+      "organiser": null,
+      "category": "active",
+      "kind": "place",
+      "setting": "outdoor",
+      "energy": "high",
+      "booking": "unknown",
+      "visit_status": "visited",
+      "description": "Playground on the promenade at Figgate Street, locally known as Fish Park.",
+      "sources": [
+        "towerbank",
+        "fish-park-alias"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 0,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "straiton-place",
+      "name": "Straiton Place Park",
+      "venue_id": "straiton-place-venue",
+      "organiser": null,
+      "category": "active",
+      "kind": "place",
+      "setting": "outdoor",
+      "energy": "high",
+      "booking": "unknown",
+      "visit_status": "unknown",
+      "description": "Toddler play area; confirm the local playground nickname.",
+      "sources": [
+        "straiton-place"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 0,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "holyrood-parkrun",
+      "name": "Holyrood parkrun",
+      "venue_id": "holyrood-parkrun-venue",
+      "organiser": null,
+      "category": "active",
+      "kind": "recurring",
+      "setting": "outdoor",
+      "energy": "high",
+      "booking": "drop-in",
+      "visit_status": "visited",
+      "description": "Free weekly 5 km community run; check cancellations.",
+      "sources": [
+        "holyrood-parkrun"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 0,
+      "status": "active",
+      "status_note": null,
+      "review": {
+        "comment": "Very family friendly with a running buggy.",
+        "stars": null
+      },
+      "weekly": [
+        {
+          "weekday": 5,
+          "start": "09:30",
+          "end": null,
+          "source": "holyrood-parkrun"
+        }
+      ]
+    },
+    {
+      "id": "portobello-parkrun",
+      "name": "Portobello parkrun",
+      "venue_id": "portobello-parkrun-venue",
+      "organiser": null,
+      "category": "active",
+      "kind": "recurring",
+      "setting": "outdoor",
+      "energy": "high",
+      "booking": "drop-in",
+      "visit_status": "visited",
+      "description": "Weekly community parkrun at Figgate Park; check cancellations.",
+      "sources": [
+        "portobello-parkrun"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 0,
+      "status": "active",
+      "status_note": null,
+      "review": {
+        "comment": "Very family friendly with a running buggy.",
+        "stars": null
+      },
+      "weekly": [
+        {
+          "weekday": 5,
+          "start": "09:30",
+          "end": null,
+          "source": "portobello-parkrun"
+        }
+      ]
+    },
+    {
+      "id": "portobello-swim",
+      "name": "Portobello Swim Centre",
+      "venue_id": "portobello-swim-venue",
+      "organiser": null,
+      "category": "swimming",
+      "kind": "recurring",
+      "setting": "indoor",
+      "energy": "high",
+      "booking": "unknown",
+      "visit_status": "unknown",
+      "description": "Swimming and family pool. Check the live timetable for family-appropriate sessions.",
+      "sources": [
+        "portobello-swim"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "family-swim",
+      "name": "Edinburgh Leisure Family Fun Swimming",
+      "venue_id": null,
+      "organiser": "Edinburgh Leisure",
+      "category": "swimming",
+      "kind": "recurring",
+      "setting": "indoor",
+      "energy": "high",
+      "booking": "session",
+      "visit_status": "unknown",
+      "description": "Bookable family swim sessions with floats and toys; check individual pool timetables.",
+      "sources": [
+        "family-swim"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "bookbug",
+      "name": "Bookbug at Edinburgh Libraries",
+      "venue_id": null,
+      "organiser": "Edinburgh Libraries",
+      "category": "music",
+      "kind": "recurring",
+      "setting": "indoor",
+      "energy": "calm",
+      "booking": "unknown",
+      "visit_status": "unknown",
+      "description": "Free songs, rhymes and stories for babies and children aged 0\u20134.",
+      "sources": [
+        "bookbug"
+      ],
+      "min_age_months": 0,
+      "max_age_months": 48,
+      "price_from_gbp": 0,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "art-stomps",
+      "name": "Art Stomps at Modern One",
+      "venue_id": "art-stomps-venue",
+      "organiser": null,
+      "category": "creative",
+      "kind": "event",
+      "setting": "mixed",
+      "energy": "moderate",
+      "booking": "drop-in",
+      "visit_status": "visited",
+      "description": "Free creative workshops exploring sculpture, texture and outdoors; ages 2\u20135.",
+      "sources": [
+        "art-stomps"
+      ],
+      "min_age_months": 24,
+      "max_age_months": 60,
+      "price_from_gbp": 0,
+      "status": "active",
+      "status_note": null,
+      "review": {
+        "comment": "Amazing.",
+        "stars": null
+      },
+      "occurrences": [
+        {
+          "id": "art-stomps-2027-02-20",
+          "start": "2027-02-20T10:30:00+00:00",
+          "end": "2027-02-20T12:00:00+00:00",
+          "source": "art-stomps"
+        },
+        {
+          "id": "art-stomps-2027-03-20",
+          "start": "2027-03-20T10:30:00+00:00",
+          "end": "2027-03-20T12:00:00+00:00",
+          "source": "art-stomps"
+        },
+        {
+          "id": "art-stomps-2027-04-17",
+          "start": "2027-04-17T10:30:00+01:00",
+          "end": "2027-04-17T12:00:00+01:00",
+          "source": "art-stomps"
+        },
+        {
+          "id": "art-stomps-2027-05-15",
+          "start": "2027-05-15T10:30:00+01:00",
+          "end": "2027-05-15T12:00:00+01:00",
+          "source": "art-stomps"
+        },
+        {
+          "id": "art-stomps-2027-06-19",
+          "start": "2027-06-19T10:30:00+01:00",
+          "end": "2027-06-19T12:00:00+01:00",
+          "source": "art-stomps"
+        }
+      ]
+    },
+    {
+      "id": "modern-one",
+      "name": "Modern One",
+      "venue_id": "modern-one-venue",
+      "organiser": null,
+      "category": "culture",
+      "kind": "place",
+      "setting": "mixed",
+      "energy": "moderate",
+      "booking": "unknown",
+      "visit_status": "visited",
+      "description": "Free contemporary art, sculpture grounds and family programme.",
+      "sources": [
+        "modern-one"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 0,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "merbabies",
+      "name": "Merbabies swimming lessons",
+      "venue_id": null,
+      "organiser": "Merbabies",
+      "category": "swimming",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Child-led swimming courses at multiple pools; check availability.",
+      "sources": [
+        "merbabies"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "sing-and-sign",
+      "name": "Sing and Sign Edinburgh",
+      "venue_id": null,
+      "organiser": "Sing and Sign",
+      "category": "music",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Baby signing classes incorporating songs and rhymes; term courses with occasional introductory sessions.",
+      "sources": [
+        "sing-and-sign"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "baby-sensory",
+      "name": "Baby Sensory Edinburgh City",
+      "venue_id": null,
+      "organiser": "Baby Sensory",
+      "category": "sensory",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Sensory play, music and movement for babies aged 0\u201313 months.",
+      "sources": [
+        "baby-sensory"
+      ],
+      "min_age_months": 0,
+      "max_age_months": 13,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "mainly-music",
+      "name": "Mainly Music",
+      "venue_id": "mainly-music-venue",
+      "organiser": null,
+      "category": "music",
+      "kind": "recurring",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "unknown",
+      "visit_status": "not-yet-visited",
+      "description": "Term-time songs, movement, rhymes and play for babies and preschoolers.",
+      "sources": [
+        "mainly-music"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 2,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "monkey-music",
+      "name": "Monkey Music at Bellfield",
+      "venue_id": "monkey-music-venue",
+      "organiser": null,
+      "category": "music",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "not-yet-visited",
+      "description": "Music and movement classes for babies and preschoolers; check the timetable.",
+      "sources": [
+        "monkey-music"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "jo-jingles",
+      "name": "Jo Jingles Edinburgh",
+      "venue_id": null,
+      "organiser": "Jo Jingles",
+      "category": "music",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "session",
+      "visit_status": "not-yet-visited",
+      "description": "Music and movement classes; check individual sessions for age and venue.",
+      "sources": [
+        "jo-jingles"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "big-ears",
+      "name": "Big Ears, Little Ears",
+      "venue_id": null,
+      "organiser": "Scottish Chamber Orchestra",
+      "category": "music",
+      "kind": "event",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "session",
+      "visit_status": "not-yet-visited",
+      "description": "Scottish Chamber Orchestra's interactive concerts for children under five and their grown-ups.",
+      "sources": [
+        "big-ears"
+      ],
+      "min_age_months": 0,
+      "max_age_months": 59,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "printmakers-messy",
+      "name": "Edinburgh Printmakers Messy Play",
+      "venue_id": "printmakers-messy-venue",
+      "organiser": null,
+      "category": "creative",
+      "kind": "recurring",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "session",
+      "visit_status": "not-yet-visited",
+      "description": "Sensory art-making sessions for babies and toddlers aged 0\u20135. Check dates.",
+      "sources": [
+        "printmakers-messy"
+      ],
+      "min_age_months": 0,
+      "max_age_months": 60,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null
+    },
+    {
+      "id": "creative-moves",
+      "name": "Toddler & Pre-School Creative Moves",
+      "venue_id": "drill-hall",
+      "category": "music",
+      "kind": "recurring",
+      "energy": "high",
+      "setting": "indoor",
+      "visit_status": "unknown",
+      "min_age_months": 24,
+      "max_age_months": 48,
+      "description": "Dance and music for walking toddlers and preschoolers with their grown-ups. Check current sessions.",
+      "sources": [
+        "drill-hall"
+      ]
+    },
+    {
+      "id": "rosebuds-baby-massage",
+      "name": "Rosebuds Baby Massage",
+      "venue_id": "st-marks",
+      "category": "sensory",
+      "kind": "course",
+      "booking": "term",
+      "setting": "indoor",
+      "energy": "calm",
+      "visit_status": "not-yet-visited",
+      "description": "Baby massage course from six weeks to pre-crawling; contact the provider for dates.",
+      "sources": [
+        "rosebuds"
+      ]
+    },
+    {
+      "id": "imaginate-festival",
+      "name": "Edinburgh International Children's Festival",
+      "category": "culture",
+      "kind": "event",
+      "organiser": "Imaginate",
+      "visit_status": "unknown",
+      "description": "Annual festival of theatre, dance, circus, music and storytelling; check individual shows for age suitability and venue.",
+      "sources": [
+        "imaginate"
+      ]
+    }
+  ],
+  "festival_editions": []
+}

@@ -1,0 +1,89 @@
+"""Bounded source monitoring; changes are never silently published."""
+
+import hashlib
+import json
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+from mini_reekie.models import Catalogue
+
+
+class PageText(HTMLParser):
+    """Extract page text without scripts or styles."""
+
+    def __init__(self) -> None:
+        """Initialize the text collector."""
+        super().__init__()
+        self.hidden = 0
+        self.parts: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        """Ignore scripts and styles."""
+        if tag in ("script", "style"):
+            self.hidden += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        """Return to visible text after hidden elements."""
+        if tag in ("script", "style") and self.hidden:
+            self.hidden -= 1
+
+    def handle_data(self, data: str) -> None:
+        """Collect visible text."""
+        if not self.hidden:
+            self.parts.append(data)
+
+
+def fingerprint(body: str) -> str:
+    """Make a normalized content fingerprint without storing source text.
+
+    Args:
+        body: Public HTML.
+
+    Returns:
+        SHA-256 hex string.
+    """
+    parser = PageText()
+    parser.feed(body)
+    normalized = re.sub(r"\s+", " ", " ".join(parser.parts)).strip()
+    return hashlib.sha256(normalized.encode()).hexdigest()
+
+
+def refresh_sources(catalogue: Catalogue, state_path: Path) -> list[str]:
+    """Check all enabled sources; preserve their last successful fingerprints.
+
+    Args:
+        catalogue: Validated public catalogue.
+        state_path: JSON state file, overwritten atomically.
+
+    Returns:
+        Review messages for new or changed sources and failed fetches.
+    """
+    state = json.loads(state_path.read_text()) if state_path.exists() else {}
+    messages = []
+    for source in catalogue.sources:
+        if not source.monitor:
+            continue
+        url = str(source.url)
+        try:
+            request = Request(
+                url, headers={"User-Agent": "MiniReekie/0.1 (public activity catalogue)"}
+            )
+            with urlopen(request, timeout=12) as response:
+                payload = response.read(2_000_001)
+                if len(payload) > 2_000_000:
+                    raise ValueError("Page exceeds monitoring limit")
+                new = fingerprint(payload.decode("utf-8", errors="replace"))
+            old = state.get(source.id)
+            if old != new:
+                label = "First observation" if old is None else "Changed"
+                messages.append(f"- **{label}:** [{source.id}]({url}) — review dates and details.")
+            state[source.id] = new
+        except (OSError, ValueError) as error:
+            messages.append(f"- **Fetch failed:** [{source.id}]({url}) — {type(error).__name__}.")
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = state_path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n")
+    temporary.replace(state_path)
+    return messages
