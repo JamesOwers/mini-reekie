@@ -125,9 +125,39 @@ function makeCard(activity: Activity, featured = false) {
     ),
   );
   body.append(meta);
+  const expanded = el('div', '', 'card-details');
+  expanded.id = activity.id + '-details';
+  expanded.hidden = true;
+  const toggle = el('button', 'More details', 'secondary card-toggle');
+  toggle.type = 'button';
+  toggle.setAttribute('aria-controls', expanded.id);
+  toggle.setAttribute('aria-expanded', 'false');
+  const setExpanded = (open: boolean) => {
+    expanded.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Less detail' : 'More details';
+  };
+  toggle.addEventListener('click', () => setExpanded(expanded.hidden));
+  card.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('a, button, summary, details'))
+      return;
+    if (window.getSelection()?.toString()) return;
+    setExpanded(expanded.hidden);
+  });
+  expanded.append(el('p', 'Listed age range: ' + ageText(activity)));
+  expanded.append(el('p', 'Practical age recommendation: not separately recorded.'));
+  if (venue) expanded.append(el('p', [venue.name, venue.address].filter(Boolean).join(' · ')));
+  if (activity.organiser) expanded.append(el('p', 'Organiser: ' + activity.organiser));
+  const booking = {
+    'drop-in': 'Drop-in',
+    session: 'Session booking',
+    term: 'Term enrolment',
+    unknown: 'Check provider',
+  };
+  expanded.append(el('p', 'Booking: ' + booking[activity.booking]));
   const t = timing(activity, filters.when);
   const sessions = listedSessions(activity, filters.when);
-  body.append(
+  expanded.append(
     el(
       'p',
       activity.status_note ??
@@ -145,20 +175,24 @@ function makeCard(activity: Activity, featured = false) {
     const details = el('details');
     details.append(el('summary', sessionLabel(sessions[0]!) + (sessions.length > 1 ? ' · more times' : '')));
     for (const event of sessions) details.append(el('p', sessionLabel(event), 'time-note'));
-    body.append(details);
+    expanded.append(details);
   } else if (activity.weekly?.length) {
-    for (const slot of activity.weekly) body.append(el('p', weeklyLabel(slot), 'time-note'));
+    for (const slot of activity.weekly) expanded.append(el('p', weeklyLabel(slot), 'time-note'));
   }
-  if (activity.review?.comment) body.append(el('p', '“' + activity.review.comment + '”', 'review'));
-  if (activity.review?.stars) body.append(el('p', '★'.repeat(activity.review.stars), 'stars'));
+  if (activity.review?.comment) expanded.append(el('p', '“' + activity.review.comment + '”', 'review'));
+  if (activity.review?.stars) expanded.append(el('p', '★'.repeat(activity.review.stars), 'stars'));
   const links = el('div', '', 'card-links');
-  const source = sources.get(activity.sources[0] ?? '');
-  if (source) {
-    const a = el('a', 'Official details ↗');
+  for (const id of new Set([...activity.sources, ...(venue?.sources ?? [])])) {
+    const source = sources.get(id);
+    if (!source) continue;
+    const a = el('a', 'Source: ' + new URL(source.url).hostname + ' ↗');
     a.href = source.url;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
     links.append(a);
+    expanded.append(
+      el('p', source.evidence + ' (checked ' + source.reviewed + ')', 'time-note'),
+    );
   }
   if (venue?.address) {
     const a = el('a', 'Public transport ↗');
@@ -178,7 +212,8 @@ function makeCard(activity: Activity, featured = false) {
           ' km straight-line distance',
       ),
     );
-  body.append(links);
+  expanded.append(links);
+  body.append(toggle, expanded);
   card.append(art, body);
   return card;
 }
