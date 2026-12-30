@@ -258,6 +258,78 @@
       "url": "https://www.edinburgh.gov.uk/directory-record/1812922/piershill-library",
       "reviewed": "2026-12-30",
       "evidence": "Council library directory confirms street address and postcode."
+    },
+    {
+      "id": "tumbles-venue-location",
+      "url": "https://mapcarta.com/W29323493",
+      "reviewed": "2026-12-30",
+      "evidence": "Published coordinates for the named venue or shared site; venue-level pin, not necessarily the activity entrance."
+    },
+    {
+      "id": "funparx-venue-location",
+      "url": "https://mapcarta.com/N4256713169",
+      "reviewed": "2026-12-30",
+      "evidence": "Published coordinates for the named venue or shared site; venue-level pin, not necessarily the activity entrance."
+    },
+    {
+      "id": "portobello-swim-venue-location",
+      "url": "https://mapcarta.com/W30618221",
+      "reviewed": "2026-12-30",
+      "evidence": "Published coordinates for the named venue or shared site; venue-level pin, not necessarily the activity entrance."
+    },
+    {
+      "id": "art-stomps-venue-location",
+      "url": "https://mapcarta.com/W22938984",
+      "reviewed": "2026-12-30",
+      "evidence": "Published coordinates for the named venue or shared site; venue-level pin, not necessarily the activity entrance."
+    },
+    {
+      "id": "figgate-venue-location",
+      "url": "https://www.edinburghoutdoors.org.uk/directory-record/47/figgate-park",
+      "reviewed": "2026-12-30",
+      "evidence": "Published coordinates for the named venue or shared site; venue-level pin, not necessarily the activity entrance."
+    },
+    {
+      "id": "family-art-hub-venue-location",
+      "url": "https://mapcarta.com/34488814",
+      "reviewed": "2026-12-30",
+      "evidence": "Published coordinates for the named venue or shared site; venue-level pin, not necessarily the activity entrance."
+    },
+    {
+      "id": "baby-sensory-ocean-terminal-venue-location",
+      "url": "https://en.wikipedia.org/wiki/Ocean_Terminal%2C_Edinburgh",
+      "reviewed": "2026-12-30",
+      "evidence": "Published coordinates for the named venue or shared site; venue-level pin, not necessarily the activity entrance."
+    },
+    {
+      "id": "commonwealth-swim-venue-location",
+      "url": "https://mapcarta.com/W4943952",
+      "reviewed": "2026-12-30",
+      "evidence": "Published coordinates for the named venue or shared site; venue-level pin, not necessarily the activity entrance."
+    },
+    {
+      "id": "museum-childhood-venue-location",
+      "url": "https://mapcarta.com/N2955931322",
+      "reviewed": "2026-12-30",
+      "evidence": "Published coordinates for the named venue or shared site; venue-level pin, not necessarily the activity entrance."
+    },
+    {
+      "id": "national-museum-venue-location",
+      "url": "https://mapcarta.com/35967588",
+      "reviewed": "2026-12-30",
+      "evidence": "Published coordinates for the named venue or shared site; venue-level pin, not necessarily the activity entrance."
+    },
+    {
+      "id": "monkey-music-venue-location",
+      "url": "https://mapcarta.com/W617436410",
+      "reviewed": "2026-12-30",
+      "evidence": "Published coordinates for the named venue or shared site; venue-level pin, not necessarily the activity entrance."
+    },
+    {
+      "id": "drill-hall-location",
+      "url": "https://mapcarta.com/W287051326",
+      "reviewed": "2026-12-30",
+      "evidence": "Published coordinates for the named venue or shared site; venue-level pin, not necessarily the activity entrance."
     }
   ],
   "venues": [
@@ -266,10 +338,11 @@
       "name": "Tumbles at Portobello",
       "area": "Portobello",
       "address": "20 Westbank Street, Edinburgh EH15 1DR",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 55.9569,
+      "longitude": -3.11735,
       "sources": [
-        "tumbles"
+        "tumbles",
+        "tumbles-venue-location"
       ]
     },
     {
@@ -299,10 +372,11 @@
       "name": "Clambers soft play",
       "area": "Newington",
       "address": "21 Dalkeith Road, Edinburgh EH16 5BB",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 55.93903,
+      "longitude": -3.1728,
       "sources": [
-        "clambers"
+        "clambers",
+        "commonwealth-swim-venue-location"
       ]
     },
     {
@@ -310,10 +384,11 @@
       "name": "FunParx Edinburgh",
       "area": "Leith",
       "address": "126 Salamander Street, Edinburgh EH6 7LA",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 55.9715,
+      "longitude": -3.15262,
       "sources": [
-        "funparx"
+        "funparx",
+        "funparx-venue-location"
       ]
     },
     {
@@ -355,10 +430,11 @@
       "name": "Museum of Childhood",
       "area": "Old Town",
       "address": "42 High Street, Edinburgh EH1 1TG",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 55.95033,
+      "longitude": -3.18551,
       "sources": [
-        "museum-childhood"
+        "museum-childhood",
+        "museum-childhood-venue-location"
       ]
     },
     {
@@ -366,10 +442,11 @@
       "name": "National Museum of Scotland",
       "area": "Old Town",
       "address": "Chambers Street, Edinburgh EH1 1JF",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 55.94706,
+      "longitude": -3.18953,
       "sources": [
-        "national-museum"
+        "national-museum",
+        "national-museum-venue-location"
       ]
     },
     {
@@ -389,10 +466,11 @@
       "name": "National Gallery Family Art Hub",
       "area": "City Centre",
       "address": "The Mound, Edinburgh",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 55.95105,
+      "longitude": -3.19636,
       "sources": [
-        "family-art-hub"
+        "family-art-hub",
+        "family-art-hub-venue-location"
       ]
     },
     {
@@ -400,10 +478,11 @@
       "name": "National Gallery Family Fridays",
       "area": "City Centre",
       "address": "The Mound, Edinburgh",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 55.95105,
+      "longitude": -3.19636,
       "sources": [
-        "family-fridays"
+        "family-fridays",
+        "family-art-hub-venue-location"
       ]
     },
     {
@@ -433,10 +512,11 @@
       "name": "Figgate Park playground",
       "area": "Portobello",
       "address": "Mountcastle Crescent, Edinburgh",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 55.95049739416244,
+      "longitude": -3.12286376953125,
       "sources": [
-        "figgate"
+        "figgate",
+        "figgate-venue-location"
       ]
     },
     {
@@ -479,10 +559,11 @@
       "name": "Portobello parkrun",
       "area": "Portobello",
       "address": "Figgate Park, Edinburgh",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 55.95049739416244,
+      "longitude": -3.12286376953125,
       "sources": [
-        "portobello-parkrun"
+        "portobello-parkrun",
+        "figgate-venue-location"
       ]
     },
     {
@@ -490,10 +571,11 @@
       "name": "Portobello Swim Centre",
       "area": "Portobello",
       "address": "57 The Promenade, Edinburgh EH15 2BS",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 55.95302,
+      "longitude": -3.10692,
       "sources": [
-        "portobello-swim"
+        "portobello-swim",
+        "portobello-swim-venue-location"
       ]
     },
     {
@@ -501,10 +583,11 @@
       "name": "Art Stomps at Modern One",
       "area": "West End",
       "address": "75 Belford Road, Edinburgh",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 55.95082,
+      "longitude": -3.22776,
       "sources": [
-        "art-stomps"
+        "art-stomps",
+        "art-stomps-venue-location"
       ]
     },
     {
@@ -512,10 +595,11 @@
       "name": "Modern One",
       "area": "West End",
       "address": "75 Belford Road, Edinburgh",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 55.95082,
+      "longitude": -3.22776,
       "sources": [
-        "modern-one"
+        "modern-one",
+        "art-stomps-venue-location"
       ]
     },
     {
@@ -534,10 +618,11 @@
       "name": "Monkey Music at Bellfield",
       "area": "Portobello",
       "address": "16A&B Bellfield Street, Edinburgh EH15 2BP",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 55.9522,
+      "longitude": -3.10859,
       "sources": [
-        "monkey-music"
+        "monkey-music",
+        "monkey-music-venue-location"
       ]
     },
     {
@@ -557,8 +642,11 @@
       "area": "Leith",
       "address": "36 Dalmeny Street, Edinburgh EH6 8RG",
       "sources": [
-        "drill-hall"
-      ]
+        "drill-hall",
+        "drill-hall-location"
+      ],
+      "latitude": 55.96445,
+      "longitude": -3.17436
     },
     {
       "id": "st-marks",
@@ -575,8 +663,11 @@
       "area": "Newington",
       "address": "Dalkeith Road, Edinburgh EH16 5BB",
       "sources": [
-        "commonwealth-swim"
-      ]
+        "commonwealth-swim",
+        "commonwealth-swim-venue-location"
+      ],
+      "latitude": 55.93903,
+      "longitude": -3.1728
     },
     {
       "id": "baby-sensory-ocean-terminal-venue",
@@ -584,8 +675,11 @@
       "area": "Leith",
       "address": "Ocean Drive, Edinburgh EH6 6JJ",
       "sources": [
-        "baby-sensory"
-      ]
+        "baby-sensory",
+        "baby-sensory-ocean-terminal-venue-location"
+      ],
+      "latitude": 55.98139,
+      "longitude": -3.17694
     },
     {
       "id": "baby-sensory-myreside-venue",
