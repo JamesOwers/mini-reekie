@@ -8,6 +8,7 @@ import {
   distanceKm,
   listedSessions,
   matches,
+  matchesSearch,
   recommendationBatchSize,
   recommendationOrder,
   sessionLabel,
@@ -48,6 +49,7 @@ try {
   /* browser storage unavailable */
 }
 let exploring = false;
+let mapSearch = '';
 let shuffle = 0;
 let nearShuffle = 0;
 let position: { lat: number; lng: number } | null = null;
@@ -195,7 +197,7 @@ function distanceTo(activity: Activity): number {
 function updateResultsStatus() {
   $('status').textContent = resultItems.length
     ? `${shownCount} of ${resultItems.length} matching ideas. Check provider availability before setting off.`
-    : 'No matching ideas. Try another date, area, or reset your filters.';
+    : 'No matching ideas. Try another search, date, area, or reset your filters.';
   if (position && resultItems.length) {
     const knownLocations = resultItems.filter((activity) => Number.isFinite(distanceTo(activity))).length;
     if (!knownLocations) {
@@ -257,7 +259,10 @@ function appendMore(moveFocus: boolean) {
 function render() {
   sync();
   const items = catalogue.activities.filter(
-    (a) => matches(a, venueFor(a), filters) && timing(a, filters.when) !== 'exclude',
+    (a) =>
+      matches(a, venueFor(a), filters) &&
+      (!exploring || matchesSearch(a, venueFor(a), mapSearch)) &&
+      timing(a, filters.when) !== 'exclude',
   );
   const priority = (a: Activity) =>
     timing(a, filters.when) === 'scheduled' ? 0 : a.visit_status === 'visited' ? 1 : 2;
@@ -360,7 +365,20 @@ $('shuffle').addEventListener('click', () => {
   render();
 });
 $('load-more').addEventListener('click', () => appendMore(true));
+const searchInput = $<HTMLInputElement>('map-search');
+searchInput.addEventListener('input', () => {
+  mapSearch = searchInput.value;
+  render();
+});
+$('clear-map-search').addEventListener('click', () => {
+  mapSearch = '';
+  searchInput.value = '';
+  render();
+  searchInput.focus();
+});
 $('reset').addEventListener('click', () => {
+  mapSearch = '';
+  searchInput.value = '';
   filters = { ...defaults };
   position = null;
   nearRequested = false;
