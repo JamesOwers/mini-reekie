@@ -82,8 +82,8 @@ try {
       assert(await heading.isVisible());
       assert.equal(await page.locator('#hero').count(), 0);
       assert.equal(await page.getByRole('button', { name: 'Find something to do' }).count(), 0);
-      assert(await panel.evaluate((node) => node.open));
-      assert(await page.locator('#age').isVisible());
+      assert.equal(await panel.evaluate((node) => node.open), !mobile);
+      assert.equal(await page.locator('#age').isVisible(), !mobile);
       assert(await shuffle.isVisible());
       assert.equal(await background(shuffle), 'rgb(230, 107, 77)');
       const shuffleBox = await shuffle.boundingBox();
@@ -99,7 +99,15 @@ try {
       assert(featuredBox && alternativeBox && featuredBox.y + featuredBox.height <= alternativeBox.y);
       if (!mobile) assert(featuredBox.width > alternativeBox.width);
       assert(await page.locator('body').evaluate((node) => node.scrollWidth <= innerWidth));
+      if (mobile) await activate(panel.locator('summary'));
+      assert(await page.locator('#age').isVisible());
       await page.locator('#when').selectOption('any');
+      const beforeCollapse = await resultIds();
+      await activate(panel.locator('summary'));
+      assert(await page.locator('#age').isHidden());
+      assert.deepEqual(await resultIds(), beforeCollapse);
+      await activate(panel.locator('summary'));
+      assert.equal(await page.locator('#when').inputValue(), 'any');
       await activate(page.locator('[data-quick="indoor"]'));
       const beforeShuffle = await resultIds();
       assert(beforeShuffle.length > 1);
@@ -120,12 +128,14 @@ try {
       const cards = await page.locator('.activity-card').count();
       assert(cards > 0);
       await page.reload();
-      assert(await panel.evaluate((node) => node.open));
+      assert.equal(await panel.evaluate((node) => node.open), !mobile);
       assert(
         await page.locator('[data-quick="free"]').evaluate((node) => node.classList.contains('selected')),
       );
       await page.getByRole('button', { name: 'Explore', exact: true }).click();
       await page.locator('#map').waitFor();
+      assert.equal(await panel.evaluate((node) => node.open), !mobile);
+      if (mobile) await activate(panel.locator('summary'));
       assert(await page.getByRole('heading', { level: 1, name: 'Explore all activities' }).isVisible());
       assert(await shuffle.isHidden());
       assert.equal(await page.locator('.featured-card').count(), 0);
