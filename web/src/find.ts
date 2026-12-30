@@ -25,7 +25,11 @@ export function matchesSearch(activity: Activity, venue: Venue | undefined, quer
     .filter(Boolean)
     .join(' ')
     .toLocaleLowerCase('en-GB');
-  return query.trim().toLocaleLowerCase('en-GB').split(/\s+/).every((word) => searchable.includes(word));
+  return query
+    .trim()
+    .toLocaleLowerCase('en-GB')
+    .split(/\s+/)
+    .every((word) => searchable.includes(word));
 }
 
 export function matches(activity: Activity, venue: Venue | undefined, filters: Filters): boolean {
