@@ -35,6 +35,27 @@ try {
       await page.getByRole('button', { name: 'Explore', exact: true }).click();
       await page.locator('#map').waitFor();
       assert(await page.locator('body').evaluate((node) => node.scrollWidth <= innerWidth));
+      for (const mode of ['Explore', 'Discover']) {
+        await page.getByRole('button', { name: mode, exact: true }).click();
+        await page.locator('#reset').click();
+        await page.locator('[data-quick="indoor"]').click();
+        for (const [quick, field, value] of [
+          ['free', 'budget', '0'],
+          ['active', 'category', 'active'],
+          ['music', 'category', 'music'],
+        ]) {
+          const button = page.locator(`[data-quick="${quick}"]`);
+          await button.click();
+          assert.equal(await button.getAttribute('aria-pressed'), 'true');
+          assert.equal(await page.locator(`#${field}`).inputValue(), value);
+          await button.press('Space');
+          assert.equal(await button.getAttribute('aria-pressed'), 'false');
+          assert.equal(await page.locator(`#${field}`).inputValue(), '');
+          assert.equal(await page.locator('#setting').inputValue(), 'indoor');
+        }
+        await page.locator('[data-quick="indoor"]').click();
+        assert.equal(await page.locator('#setting').inputValue(), '');
+      }
       await page.close();
     }
   } finally {
