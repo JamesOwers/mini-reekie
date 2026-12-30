@@ -54,6 +54,9 @@ let shuffle = 0;
 let nearShuffle = 0;
 let position: { lat: number; lng: number } | null = null;
 let nearRequested = false;
+let mapPosition: { lat: number; lng: number } | null = null;
+let mapLocationRequested = false;
+let mapLocationRequest = 0;
 // Invalidate callbacks from cancelled requests, including when resetting filters.
 let locationRequest = 0;
 let map: L.Map | null = null;
@@ -291,7 +294,7 @@ function render() {
     (position !== null &&
       resultItems.filter((activity) => Number.isFinite(distanceTo(activity))).length === 1);
   $('map-section').hidden = !exploring;
-  if (!position) {
+  if (!mapPosition) {
     locationMarker?.remove();
     locationMarker = null;
     centredPosition = null;
@@ -322,9 +325,9 @@ function render() {
       }
     }
     map.invalidateSize();
-    if (position && centredPosition !== position) {
+    if (mapPosition && centredPosition !== mapPosition) {
       locationMarker?.remove();
-      locationMarker = L.circleMarker([position.lat, position.lng], {
+      locationMarker = L.circleMarker([mapPosition.lat, mapPosition.lng], {
         radius: 9,
         color: '#fff',
         weight: 3,
@@ -334,8 +337,8 @@ function render() {
       })
         .bindTooltip('Your location')
         .addTo(map);
-      map.setView([position.lat, position.lng], Math.max(map.getZoom(), 14));
-      centredPosition = position;
+      map.setView([mapPosition.lat, mapPosition.lng], Math.max(map.getZoom(), 14));
+      centredPosition = mapPosition;
     }
     locationMarker?.bringToFront();
   }
@@ -348,7 +351,9 @@ function render() {
     b.classList.toggle('selected', selected);
     b.setAttribute('aria-pressed', String(selected));
   });
-  $('location-legend').hidden = !position;
+  $('location-legend').hidden = !mapPosition;
+  $('show-location').setAttribute('aria-pressed', String(mapLocationRequested));
+  $('show-location').textContent = mapLocationRequested ? 'Hide my location' : 'Show my location';
   $('near').classList.toggle('selected', nearRequested);
   $('near').setAttribute('aria-pressed', String(nearRequested));
 }
@@ -450,6 +455,39 @@ $('near').addEventListener('click', () => {
       nearRequested = false;
       render();
       $('status').textContent += ' Location unavailable. Choose an area instead.';
+    },
+    { timeout: 8000 },
+  );
+});
+$('show-location').addEventListener('click', () => {
+  if (mapLocationRequested) {
+    mapLocationRequested = false;
+    mapPosition = null;
+    mapLocationRequest += 1;
+    $('location-message').textContent = '';
+    render();
+    return;
+  }
+  if (!navigator.geolocation) {
+    $('location-message').textContent = 'Location unavailable.';
+    return;
+  }
+  mapLocationRequested = true;
+  const request = ++mapLocationRequest;
+  $('location-message').textContent = 'Finding your location…';
+  render();
+  navigator.geolocation.getCurrentPosition(
+    (p) => {
+      if (request !== mapLocationRequest) return;
+      mapPosition = { lat: p.coords.latitude, lng: p.coords.longitude };
+      $('location-message').textContent = '';
+      render();
+    },
+    () => {
+      if (request !== mapLocationRequest) return;
+      mapLocationRequested = false;
+      $('location-message').textContent = 'Location unavailable.';
+      render();
     },
     { timeout: 8000 },
   );
