@@ -39,7 +39,7 @@ try {
     args: ['--no-sandbox'],
   });
   try {
-    for (const width of [390, 1280]) {
+    async function checkViewport(width) {
       const mobile = width === 390;
       const page = await browser.newPage({
         viewport: { width, height: 900 },
@@ -336,6 +336,7 @@ try {
       assert.match(await page.locator('#status').textContent(), /Location unavailable/);
       await page.close();
     }
+    await Promise.all([checkViewport(390), checkViewport(1280)]);
     const manual = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     await manual.addInitScript(() =>
       Object.defineProperty(window, 'IntersectionObserver', { value: undefined, configurable: true }),
