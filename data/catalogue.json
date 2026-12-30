@@ -985,7 +985,7 @@
     },
     {
       "id": "straiton-place",
-      "name": "Straiton Place Park",
+      "name": "Straiton Place Park (Pirate Park)",
       "venue_id": "straiton-place-venue",
       "organiser": null,
       "category": "active",
@@ -993,8 +993,8 @@
       "setting": "outdoor",
       "energy": "high",
       "booking": "unknown",
-      "visit_status": "unknown",
-      "description": "Toddler play area; confirm the local playground nickname.",
+      "visit_status": "visited",
+      "description": "Toddler play area. Pirate Park is the nickname confirmed by the curator.",
       "sources": [
         "straiton-place"
       ],
