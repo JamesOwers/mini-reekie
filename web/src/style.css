@@ -85,45 +85,6 @@ main {
   padding: 0 32px 50px;
   margin: auto;
 }
-.hero {
-  background: #dce6d5;
-  min-height: 400px;
-  position: relative;
-  border-radius: 26px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  padding: 50px 58px;
-}
-.hero-inner {
-  position: relative;
-  z-index: 1;
-  width: 65%;
-}
-.eyebrow {
-  font-size: 11px;
-  font-weight: 850;
-  letter-spacing: 1.5px;
-}
-.eyebrow span {
-  color: var(--coral);
-}
-h1 {
-  font-size: clamp(3.2rem, 6vw, 5.9rem);
-  line-height: 0.98;
-  margin: 22px 0;
-  letter-spacing: -0.08em;
-  font-weight: 900;
-}
-h1 em {
-  color: #547b55;
-  font-style: normal;
-}
-.hero p {
-  font-size: 18px;
-  max-width: 480px;
-  line-height: 1.4;
-}
 .primary {
   background: var(--coral);
   color: #142f2b;
@@ -133,65 +94,18 @@ h1 em {
   box-shadow: 0 3px 0 #bc4b34;
   display: inline-flex;
   align-items: center;
-  gap: 30px;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 9px;
+  white-space: nowrap;
   font-size: 17px;
 }
 .primary:hover {
   transform: translateY(-1px);
 }
-.hero-note {
-  font-size: 13px !important;
-  color: #486158;
-  margin-top: 18px;
+.workspace {
+  padding-top: 12px;
 }
-.hero-art {
-  width: 38%;
-  height: 100%;
-  position: absolute;
-  right: 0;
-  top: 0;
-  display: grid;
-  place-items: center;
-}
-.hero-art > span {
-  font-size: 320px;
-  color: #f6c96f;
-  line-height: 1;
-  position: absolute;
-  right: -20px;
-  top: -40px;
-  transform: rotate(-15deg);
-}
-.art-card {
-  position: absolute;
-  top: 45px;
-  left: 15px;
-  background: #fffdf7;
-  border: 2px solid var(--ink);
-  box-shadow: 5px 5px 0 var(--ink);
-  border-radius: 18px;
-  width: 175px;
-  padding: 16px;
-  text-align: center;
-  transform: rotate(-12deg);
-}
-.art-icon {
-  font-size: 74px;
-  line-height: 1.2;
-}
-.art-card.second {
-  top: 160px;
-  left: 150px;
-  background: #f9d1bb;
-  transform: rotate(13deg);
-}
-.art-card.third {
-  top: 250px;
-  left: 15px;
-  background: #fbe3a8;
-  transform: rotate(-6deg);
-}
-.workspace,
 #about {
   padding-top: 38px;
 }
@@ -199,19 +113,20 @@ h1 em {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
+  gap: 16px;
+  margin-bottom: 18px;
 }
-.heading h2,
+.heading h1,
 #about h2,
 #map-section h2 {
   font-size: clamp(1.6rem, 3vw, 2.5rem);
   letter-spacing: -0.05em;
-  line-height: 1.05;
+  line-height: 1.12;
   margin: 0;
 }
 .heading p {
   color: #58635a;
-  margin: 10px 0 20px;
+  margin: 10px 0 0;
 }
 .secondary,
 .quick button {
@@ -410,28 +325,6 @@ footer {
   font-size: 13px;
 }
 @media (max-width: 800px) {
-  .hero {
-    padding: 34px;
-    min-height: 360px;
-  }
-  .hero-inner {
-    width: 72%;
-  }
-  .hero-art {
-    opacity: 0.6;
-    width: 30%;
-    pointer-events: none;
-  }
-  .art-card {
-    left: -20px;
-    width: 135px;
-  }
-  .art-card.second {
-    left: 35px;
-  }
-  .art-icon {
-    font-size: 50px;
-  }
   .results {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -460,31 +353,21 @@ footer {
   main {
     padding: 0 15px 30px;
   }
-  .hero {
-    min-height: 350px;
-    padding: 25px;
-  }
-  .hero-inner {
-    width: 100%;
-  }
-  .hero-art {
-    display: none;
-  }
-  h1 {
-    font-size: 49px;
-  }
-  .hero p {
-    font-size: 16px;
-  }
-  .primary {
-    padding: 15px 20px;
+  .workspace {
+    padding-top: 8px;
   }
   .heading {
-    align-items: flex-start;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 14px;
   }
-  .heading .secondary {
-    font-size: 11px;
-    white-space: nowrap;
+  .heading h1 {
+    font-size: 1.65rem;
+  }
+  .heading .primary {
+    padding: 12px 18px;
+    min-height: 44px;
   }
   .results {
     grid-template-columns: 1fr;
@@ -492,9 +375,23 @@ footer {
   .card-art {
     height: 115px;
   }
+  .quick {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
   .quick button {
     font-size: 12px;
     padding: 9px 11px;
+  }
+  #filter-panel {
+    padding-bottom: 12px;
+  }
+  .filters {
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .status {
+    margin: 14px 0 10px;
   }
   footer {
     padding: 18px 15px;
