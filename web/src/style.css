@@ -228,10 +228,15 @@ h1 em {
   gap: 9px;
   margin: 0 0 18px;
 }
-.quick button:hover,
 .quick .selected {
   background: #183f39;
   color: white;
+}
+/* Hover must not look selected, especially after a second tap on touch screens. */
+@media (hover: hover) and (pointer: fine) {
+  .quick button:not(.selected):hover {
+    background: #dce6d5;
+  }
 }
 .secondary:hover {
   background: #dce6d5;
