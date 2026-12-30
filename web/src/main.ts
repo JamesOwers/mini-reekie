@@ -341,20 +341,32 @@ function render() {
       markers = L.layerGroup().addTo(map);
     }
     markers?.clearLayers();
+    const sites = new Map<string, { lat: number; lon: number; popup: HTMLElement }>();
     for (const a of items) {
       const v = venueFor(a);
-      if (v?.latitude != null && v.longitude != null && markers) {
-        const label = el('a', a.name);
-        label.href = '#' + a.id;
-        L.circleMarker([v.latitude, v.longitude], {
-          radius: 8,
-          fillColor: '#e76b4b',
-          fillOpacity: 0.9,
-          color: '#fff',
-        })
-          .bindPopup(label)
-          .addTo(markers);
+      if (v?.latitude == null || v.longitude == null) continue;
+      const key = v.latitude + ',' + v.longitude;
+      let site = sites.get(key);
+      if (!site) {
+        site = { lat: v.latitude, lon: v.longitude, popup: el('div') };
+        sites.set(key, site);
       }
+      const label = el('a', a.name);
+      label.href = '#' + a.id;
+      const line = el('div');
+      line.append(label);
+      site.popup.append(line);
+    }
+    for (const site of sites.values()) {
+      if (!markers) continue;
+      L.circleMarker([site.lat, site.lon], {
+        radius: 8,
+        fillColor: '#e76b4b',
+        fillOpacity: 0.9,
+        color: '#fff',
+      })
+        .bindPopup(site.popup)
+        .addTo(markers);
     }
     map.invalidateSize();
     if (mapPosition && centredPosition !== mapPosition) {
