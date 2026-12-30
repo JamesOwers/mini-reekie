@@ -139,8 +139,7 @@ function makeCard(activity: Activity, featured = false) {
   };
   toggle.addEventListener('click', () => setExpanded(expanded.hidden));
   card.addEventListener('click', (event) => {
-    if (event.target instanceof Element && event.target.closest('a, button, summary, details'))
-      return;
+    if (event.target instanceof Element && event.target.closest('a, button, summary, details')) return;
     if (window.getSelection()?.toString()) return;
     setExpanded(expanded.hidden);
   });
