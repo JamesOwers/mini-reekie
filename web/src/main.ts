@@ -58,6 +58,8 @@ let nearRequested = false;
 let locationRequest = 0;
 let map: L.Map | null = null;
 let markers: L.LayerGroup | null = null;
+let locationMarker: L.CircleMarker | null = null;
+let centredPosition: { lat: number; lng: number } | null = null;
 let resultItems: Activity[] = [];
 let shownCount = 0;
 let scrollObserver: IntersectionObserver | null = null;
@@ -289,6 +291,11 @@ function render() {
     (position !== null &&
       resultItems.filter((activity) => Number.isFinite(distanceTo(activity))).length === 1);
   $('map-section').hidden = !exploring;
+  if (!position) {
+    locationMarker?.remove();
+    locationMarker = null;
+    centredPosition = null;
+  }
   if (exploring) {
     if (!map) {
       map = L.map('map').setView([55.953, -3.16], 12);
@@ -315,6 +322,22 @@ function render() {
       }
     }
     map.invalidateSize();
+    if (position && centredPosition !== position) {
+      locationMarker?.remove();
+      locationMarker = L.circleMarker([position.lat, position.lng], {
+        radius: 9,
+        color: '#fff',
+        weight: 3,
+        fillColor: '#2563eb',
+        fillOpacity: 1,
+        className: 'visitor-location',
+      })
+        .bindTooltip('Your location')
+        .addTo(map);
+      map.setView([position.lat, position.lng], Math.max(map.getZoom(), 14));
+      centredPosition = position;
+    }
+    locationMarker?.bringToFront();
   }
   document.querySelectorAll<HTMLButtonElement>('[data-quick]').forEach((b) => {
     const quick = b.dataset.quick;
@@ -325,6 +348,7 @@ function render() {
     b.classList.toggle('selected', selected);
     b.setAttribute('aria-pressed', String(selected));
   });
+  $('location-legend').hidden = !position;
   $('near').classList.toggle('selected', nearRequested);
   $('near').setAttribute('aria-pressed', String(nearRequested));
 }
