@@ -1,0 +1,571 @@
+{
+  "$defs": {
+    "Activity": {
+      "additionalProperties": false,
+      "description": "An activity or standing attraction with claim-level sources.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "venue_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Venue Id"
+        },
+        "organiser": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Organiser"
+        },
+        "category": {
+          "enum": [
+            "active",
+            "culture",
+            "nature",
+            "creative",
+            "music",
+            "science",
+            "social",
+            "swimming",
+            "sensory"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "energy": {
+          "default": "unknown",
+          "enum": [
+            "high",
+            "moderate",
+            "calm",
+            "unknown"
+          ],
+          "title": "Energy",
+          "type": "string"
+        },
+        "setting": {
+          "default": "unknown",
+          "enum": [
+            "indoor",
+            "outdoor",
+            "mixed",
+            "unknown"
+          ],
+          "title": "Setting",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "place",
+            "recurring",
+            "event",
+            "course"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "booking": {
+          "default": "unknown",
+          "enum": [
+            "drop-in",
+            "session",
+            "term",
+            "unknown"
+          ],
+          "title": "Booking",
+          "type": "string"
+        },
+        "min_age_months": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Age Months"
+        },
+        "max_age_months": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Age Months"
+        },
+        "price_from_gbp": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Price From Gbp"
+        },
+        "visit_status": {
+          "enum": [
+            "visited",
+            "not-yet-visited",
+            "partly-visited",
+            "unknown"
+          ],
+          "title": "Visit Status",
+          "type": "string"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Review"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "weekly": {
+          "items": {
+            "$ref": "#/$defs/WeeklySlot"
+          },
+          "title": "Weekly",
+          "type": "array"
+        },
+        "occurrences": {
+          "items": {
+            "$ref": "#/$defs/Occurrence"
+          },
+          "title": "Occurrences",
+          "type": "array"
+        },
+        "status": {
+          "default": "active",
+          "enum": [
+            "active",
+            "temporarily-closed",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "status_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status Note"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "kind",
+        "visit_status",
+        "description",
+        "sources"
+      ],
+      "title": "Activity",
+      "type": "object"
+    },
+    "FestivalEdition": {
+      "additionalProperties": false,
+      "description": "An edition of a festival, not a single event.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "festival_id": {
+          "title": "Festival Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "start": {
+          "format": "date",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "format": "date",
+          "title": "End",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "festival_id",
+        "name",
+        "start",
+        "end",
+        "sources"
+      ],
+      "title": "FestivalEdition",
+      "type": "object"
+    },
+    "Occurrence": {
+      "additionalProperties": false,
+      "description": "A dated session, retained even after it has elapsed.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "start": {
+          "format": "date-time",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "cancelled": {
+          "default": false,
+          "title": "Cancelled",
+          "type": "boolean"
+        },
+        "festival_edition_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Festival Edition Id"
+        }
+      },
+      "required": [
+        "id",
+        "start",
+        "source"
+      ],
+      "title": "Occurrence",
+      "type": "object"
+    },
+    "Review": {
+      "additionalProperties": false,
+      "description": "A personal rating, never inferred from general sentiment.",
+      "properties": {
+        "stars": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stars"
+        },
+        "comment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Comment"
+        }
+      },
+      "title": "Review",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "description": "A recurring official or primary source to monitor.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        },
+        "reviewed": {
+          "format": "date",
+          "title": "Reviewed",
+          "type": "string"
+        },
+        "evidence": {
+          "title": "Evidence",
+          "type": "string"
+        },
+        "monitor": {
+          "default": true,
+          "title": "Monitor",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "url",
+        "reviewed",
+        "evidence"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Venue": {
+      "additionalProperties": false,
+      "description": "A physical location, with unknown coordinates kept explicit.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "area": {
+          "title": "Area",
+          "type": "string"
+        },
+        "address": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Address"
+        },
+        "latitude": {
+          "anyOf": [
+            {
+              "maximum": 90,
+              "minimum": -90,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Latitude"
+        },
+        "longitude": {
+          "anyOf": [
+            {
+              "maximum": 180,
+              "minimum": -180,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Longitude"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "area",
+        "sources"
+      ],
+      "title": "Venue",
+      "type": "object"
+    },
+    "WeeklySlot": {
+      "additionalProperties": false,
+      "description": "A recurring local-time slot; term schedules require end dates.",
+      "properties": {
+        "weekday": {
+          "maximum": 6,
+          "minimum": 0,
+          "title": "Weekday",
+          "type": "integer"
+        },
+        "start": {
+          "format": "time",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "format": "time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid Until"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "weekday",
+        "start",
+        "source"
+      ],
+      "title": "WeeklySlot",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Single validated data contract for the website.",
+  "properties": {
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "venues": {
+      "items": {
+        "$ref": "#/$defs/Venue"
+      },
+      "title": "Venues",
+      "type": "array"
+    },
+    "activities": {
+      "items": {
+        "$ref": "#/$defs/Activity"
+      },
+      "title": "Activities",
+      "type": "array"
+    },
+    "festival_editions": {
+      "items": {
+        "$ref": "#/$defs/FestivalEdition"
+      },
+      "title": "Festival Editions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "sources",
+    "venues",
+    "activities"
+  ],
+  "title": "Catalogue",
+  "type": "object"
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Find fun things to do with young children in Edinburgh." />
+    <meta name="theme-color" content="#f7f3e9" />
+    <title>Mini Reekie — Finding things for wee rascals to do in Edinburgh</title>
+  </head>
+  <body>
+    <header class="nav"><a class="wordmark" href="./"><span class="mark">✳</span> mini<span>reekie</span></a><nav><button id="nav-find" class="nav-link active">Discover</button><button id="nav-explore" class="nav-link">Explore</button><button id="nav-about" class="nav-link">About</button></nav></header>
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero-inner"><div class="eyebrow"><span>●</span> MADE FOR EDINBURGH FAMILIES</div><h1>Little days.<br/><em>Big discoveries.</em></h1><p>Finding things for wee rascals to do in Edinburgh.</p><button id="discover" class="primary">Find something to do <span>↗</span></button><p class="hero-note">Ideas for babies to six-year-olds, close to home.</p></div>
+        <div class="hero-art" aria-hidden="true"><span>✸</span><div class="art-card"><div class="art-icon">🪁</div><strong>Out and about</strong></div><div class="art-card second"><div class="art-icon">🧩</div><strong>Play & discover</strong></div><div class="art-card third"><div class="art-icon">🎵</div><strong>Make some noise</strong></div></div>
+      </section>
+      <section class="workspace" id="workspace">
+        <div class="heading"><div><h2 id="results-title">Ideas for your next wee adventure</h2><p id="results-intro">Pick a filter, or let us surprise you.</p></div><button class="secondary" id="shuffle">↻ Shuffle ideas</button></div>
+        <div class="quick" aria-label="Quick filters"><button data-quick="active">⚡ Burn off energy</button><button data-quick="indoor">☂ Stay indoors</button><button data-quick="free">✦ Spend nothing</button><button data-quick="music">♫ Make music</button><button id="near">⌖ Near me</button></div>
+        <details id="filter-panel"><summary>Refine your search</summary><div class="filters">
+          <label>Child's age<select id="age"><option value="">Any age</option><option value="6">Under 1</option><option value="18">1 year</option><option value="30">2 years</option><option value="42">3 years</option><option value="54">4 years</option><option value="66">5 years</option><option value="78">6 years</option></select></label>
+          <label>When<select id="when"><option value="today">Today</option><option value="tomorrow">Tomorrow</option><option value="weekend">This weekend</option><option value="any">Any time</option></select></label>
+          <label>Activity<select id="category"><option value="">All activities</option><option value="active">Active play</option><option value="culture">Culture & stories</option><option value="nature">Nature</option><option value="creative">Arts & crafts</option><option value="music">Music</option><option value="science">Science</option><option value="social">Social</option><option value="swimming">Swimming</option><option value="sensory">Sensory play</option></select></label>
+          <label>Where<select id="setting"><option value="">Anywhere</option><option value="indoor">Indoors</option><option value="outdoor">Outdoors</option></select></label>
+          <label>Budget<select id="budget"><option value="">Any cost</option><option value="0">Free</option><option value="5">Up to £5</option><option value="10">Up to £10</option></select></label>
+          <label>Area<select id="area"><option value="">All areas</option></select></label>
+          <label class="check"><input type="checkbox" id="visited"/> Personally tried only</label><button id="reset" class="secondary">Reset filters</button>
+        </div></details>
+        <p class="status" id="status" role="status"></p>
+        <div class="results" id="results" aria-live="polite"></div>
+        <section id="map-section" hidden><h2>Explore the map</h2><p>Only places with verified coordinates appear on the map. All listings are available in the list.</p><div id="map"></div></section>
+      </section>
+      <section id="about" hidden><h2>About Mini Reekie</h2><p>A parent-curated guide to Edinburgh and nearby places reachable by public transport, with an initial focus on children aged 0–6.</p><p>Personal comments describe actual experience; an unrated listing is not an endorsement. Dates, age ranges and prices come from the linked providers; unknowns are marked explicitly. Check with the provider before setting off.</p><p>Last-used filters are stored locally. Location is requested only when you select Near me, used in memory and never sent to Mini Reekie.</p><a href="https://github.com/JamesOwers/mini-reekie">View source and suggest corrections</a></section>
+    </main>
+    <footer><strong>mini reekie</strong><span>Finding things for wee rascals to do in Edinburgh.</span></footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

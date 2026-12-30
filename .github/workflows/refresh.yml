@@ -1,0 +1,53 @@
+name: Monitor activity sources
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency: activity-monitor
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: ./.github/actions/setup-python
+      - name: Restore monitoring state
+        run: |
+          if git ls-remote --exit-code origin refs/heads/event-data; then
+            git fetch --depth=1 origin event-data
+            git show FETCH_HEAD:watch.json > "$RUNNER_TEMP/watch.json"
+          fi
+      - name: Check official sources
+        run: |
+          uv run --locked --no-dev mini-reekie refresh --state "$RUNNER_TEMP/watch.json" --summary "$RUNNER_TEMP/review.md"
+          cat "$RUNNER_TEMP/review.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Queue proposed review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s "$RUNNER_TEMP/review.md" ]; then exit 0; fi
+          number=$(gh issue list --state open --search '"Rolling source review" in:title' --json number,title --jq '.[] | select(.title=="Rolling source review") | .number' | head -1)
+          if [ -z "$number" ]; then
+            gh issue create --title 'Rolling source review' --body-file "$RUNNER_TEMP/review.md"
+          else
+            gh issue comment "$number" --body-file "$RUNNER_TEMP/review.md"
+          fi
+      - name: Save fingerprints separately from curated data
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code origin refs/heads/event-data; then
+            git worktree add --detach "$RUNNER_TEMP/event-data" FETCH_HEAD
+          else
+            git worktree add --detach "$RUNNER_TEMP/event-data" HEAD
+            git -C "$RUNNER_TEMP/event-data" switch --orphan event-data
+          fi
+          cp "$RUNNER_TEMP/watch.json" "$RUNNER_TEMP/event-data/watch.json"
+          cd "$RUNNER_TEMP/event-data"
+          git add watch.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Update public-source fingerprints'
+          git push origin HEAD:refs/heads/event-data
