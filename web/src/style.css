@@ -207,6 +207,47 @@ summary {
   display: flex;
   flex-direction: column;
 }
+.featured-card {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  border: 2px solid #527c6d;
+}
+.featured-card .card-art {
+  height: auto;
+  min-height: 240px;
+  font-size: 92px;
+}
+.featured-card .card-body {
+  padding: 24px;
+}
+.featured-label {
+  color: #355f4f;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+.featured-card .card-body h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.activity-card:focus {
+  outline: 3px solid #ad4a33;
+  outline-offset: 3px;
+}
+.more-results {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+.more-results button {
+  min-height: 44px;
+}
+.end-results {
+  margin: 24px 0 0;
+  text-align: center;
+  color: #54685c;
+  font-size: 13px;
+}
 .card-art {
   height: 136px;
   display: grid;
@@ -374,6 +415,21 @@ footer {
   }
   .card-art {
     height: 115px;
+  }
+  .featured-card {
+    display: flex;
+  }
+  .featured-card .card-body {
+    order: -1;
+    padding: 18px;
+  }
+  .featured-card .card-art {
+    height: 160px;
+    min-height: 160px;
+    font-size: 76px;
+  }
+  .more-results button {
+    width: 100%;
   }
   .quick {
     gap: 8px;

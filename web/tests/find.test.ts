@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { defaults, diverse, matches, timing } from '../src/find';
+import { defaults, diverse, matches, recommendationOrder, timing } from '../src/find';
 import type { Activity } from '../src/generated/catalogue';
 const activity: Activity = {
   id: 'a',
@@ -25,6 +25,29 @@ describe('discovery', () => {
     expect(
       diverse([{ category: 'a' }, { category: 'a' }, { category: 'b' }], 2).map((a) => a.category),
     ).toEqual(['a', 'b']);
+  });
+  it('orders every match once and cycles the featured idea', () => {
+    const ideas = ['a', 'a', 'b', 'c', 'b', 'c', 'a', 'd'].map((category, id) => ({ category, id }));
+    const first = recommendationOrder(ideas, 0);
+    expect(first.slice(0, 4).map((idea) => idea.category)).toEqual(['a', 'b', 'c', 'd']);
+    for (let offset = 0; offset < ideas.length; offset++) {
+      const ordered = recommendationOrder(ideas, offset);
+      expect(ordered[0]).toBe(ideas[offset]);
+      expect(new Set(ordered)).toEqual(new Set(ideas));
+      expect(ordered).toHaveLength(ideas.length);
+    }
+    expect(recommendationOrder([], 5)).toEqual([]);
+    expect(recommendationOrder(ideas.slice(0, 1), 5)).toEqual(ideas.slice(0, 1));
+  });
+  it('shuffles only the nearest mapped batch and keeps nearby alternatives distance-ordered', () => {
+    const ideas = [7, 1, 5, Infinity, 2, 6, 4, 3].map((km) => ({ category: 'a', km }));
+    const distance = (idea: (typeof ideas)[number]) => idea.km;
+    const first = recommendationOrder(ideas, 0, distance);
+    expect(first.map(distance)).toEqual([1, 2, 3, 4, 5, 6, 7, Infinity]);
+    const shuffled = recommendationOrder(ideas, 1, distance);
+    expect(shuffled.map(distance)).toEqual([2, 1, 3, 4, 5, 6, 7, Infinity]);
+    expect(recommendationOrder(ideas, 6, distance)).toEqual(first);
+    expect(recommendationOrder(ideas, 3, () => Infinity)).toEqual(recommendationOrder(ideas, 3));
   });
 });
 

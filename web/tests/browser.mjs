@@ -1,6 +1,25 @@
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const catalogue = JSON.parse(readFileSync(new URL('../src/generated/data.json', import.meta.url), 'utf8'));
+const areas = new Map(catalogue.venues.map((venue) => [venue.id, venue.area]));
+const combinations = [...new Set(catalogue.activities.map((activity) => activity.category))].flatMap(
+  (category) =>
+    [...new Set(areas.values())].map((area) => ({
+      category,
+      area,
+      count: catalogue.activities.filter(
+        (activity) => activity.category === category && areas.get(activity.venue_id) === area,
+      ).length,
+    })),
+);
+const singleMatch = combinations.find((combo) => combo.count === 1);
+const emptyMatch = combinations.find(
+  (combo) => combo.category === singleMatch?.category && combo.count === 0,
+);
+assert(singleMatch && emptyMatch);
+
 const server = spawn(
   process.execPath,
   ['node_modules/vite/bin/vite.js', 'preview', '--outDir', 'test-dist', '--port', '4173', '--strictPort'],
@@ -29,6 +48,8 @@ try {
         geolocation: { latitude: 55.953, longitude: -3.16 },
         permissions: ['geolocation'],
       });
+      // The map geometry is local; avoid external tile loading during this regression.
+      await page.route('https://tile.openstreetmap.org/**', (route) => route.abort());
       const activate = (button) => (mobile ? button.tap() : button.click());
       const resultIds = () =>
         page.locator('.activity-card').evaluateAll((cards) => cards.map((card) => card.id));
@@ -71,6 +92,12 @@ try {
       assert(shuffleBox && shuffleBox.height >= 44);
       assert(filtersBox && shuffleBox.y + shuffleBox.height < filtersBox.y);
       assert(firstCardBox && firstCardBox.y < 900);
+      assert.equal(await page.locator('.featured-card').count(), 1);
+      assert.equal(await firstCard.evaluate((card) => card.classList.contains('featured-card')), true);
+      const featuredBox = await page.locator('.featured-card').boundingBox();
+      const alternativeBox = await page.locator('.activity-card').nth(1).boundingBox();
+      assert(featuredBox && alternativeBox && featuredBox.y + featuredBox.height <= alternativeBox.y);
+      if (!mobile) assert(featuredBox.width > alternativeBox.width);
       assert(await page.locator('body').evaluate((node) => node.scrollWidth <= innerWidth));
       await page.locator('#when').selectOption('any');
       await activate(page.locator('[data-quick="indoor"]'));
@@ -80,7 +107,12 @@ try {
       assert.notDeepEqual(await resultIds(), beforeShuffle);
       assert.equal(await page.locator('#setting').inputValue(), 'indoor');
       const shuffled = await resultIds();
+      await shuffle.focus();
       await shuffle.press('Space');
+      await page.waitForFunction(
+        (previous) => document.querySelector('.featured-card')?.id !== previous,
+        shuffled[0],
+      );
       assert.notDeepEqual(await resultIds(), shuffled);
       assert.equal(await page.locator('#setting').inputValue(), 'indoor');
       await activate(page.locator('[data-quick="indoor"]'));
@@ -96,6 +128,8 @@ try {
       await page.locator('#map').waitFor();
       assert(await page.getByRole('heading', { level: 1, name: 'Explore all activities' }).isVisible());
       assert(await shuffle.isHidden());
+      assert.equal(await page.locator('.featured-card').count(), 0);
+      assert(await page.locator('#load-more').isHidden());
       const mapBox = await page.locator('#map-section').boundingBox();
       const resultsBox = await page.locator('#results').boundingBox();
       assert(mapBox && resultsBox && mapBox.y + mapBox.height <= resultsBox.y);
@@ -121,10 +155,11 @@ try {
           const button = page.locator(`[data-quick="${quick}"]`);
           await assertToggle(button, field, value);
           assert.equal(await page.locator('#setting').inputValue(), 'indoor');
+          await button.focus();
           await button.press('Space');
-          assert.equal(await button.getAttribute('aria-pressed'), 'true');
+          await page.locator(`[data-quick="${quick}"][aria-pressed="true"]`).waitFor({ state: 'attached' });
           await button.press('Space');
-          assert.equal(await button.getAttribute('aria-pressed'), 'false');
+          await page.locator(`[data-quick="${quick}"][aria-pressed="false"]`).waitFor({ state: 'attached' });
         }
         await activate(indoor);
         assert.equal(await page.locator('#setting').inputValue(), '');
@@ -144,6 +179,67 @@ try {
         assert.equal(await page.getByText(/km straight-line distance/).count(), 0);
         assert.deepEqual(await resultIds(), beforeNear);
       }
+      // Scroll through every eligible record; existing cards must not be replaced
+      // and the only featured card must remain the first one.
+      await page.locator('#reset').click();
+      await page.locator('#when').selectOption('any');
+      const total = catalogue.activities.length;
+      const initial = await resultIds();
+      assert.equal(initial.length, 6);
+      const existingFirst = await page.locator('.featured-card').elementHandle();
+      while ((await resultIds()).length < total) {
+        const previousCount = (await resultIds()).length;
+        await page.locator('#load-more').scrollIntoViewIfNeeded();
+        await page.waitForFunction(
+          (before) => document.querySelectorAll('.activity-card').length > before,
+          previousCount,
+        );
+        const ids = await resultIds();
+        assert.equal(new Set(ids).size, ids.length);
+        assert.equal(await page.locator('.featured-card').count(), 1);
+      }
+      assert.equal((await resultIds()).length, total);
+      assert.equal(await existingFirst.evaluate((node) => node.isConnected), true);
+      assert.match(await page.locator('#status').textContent(), new RegExp(`^${total} of ${total}`));
+      assert(await page.locator('#load-more').isHidden());
+      assert(await page.locator('#end-results').isVisible());
+      await activate(shuffle);
+      assert.equal((await resultIds()).length, 6);
+      assert.notEqual((await resultIds())[0], initial[0]);
+      assert.equal(await page.locator('#when').inputValue(), 'any');
+
+      // Location ranking still allows a new featured idea from nearby matches.
+      const beforeNearby = await resultIds();
+      await activate(page.locator('#near'));
+      await page
+        .getByText(/km straight-line distance/)
+        .first()
+        .waitFor();
+      const nearbyFirst = (await resultIds())[0];
+      await activate(shuffle);
+      assert.notEqual((await resultIds())[0], nearbyFirst);
+      assert.equal(await page.locator('#near').getAttribute('aria-pressed'), 'true');
+      await activate(page.locator('#near'));
+      assert.equal(await page.getByText(/km straight-line distance/).count(), 0);
+
+      assert.deepEqual(await resultIds(), beforeNearby);
+
+      // Locate single-match and empty combinations from the current catalogue, so
+      // adding activities later cannot invalidate a hard-coded empty category.
+      await page.locator('#category').selectOption(singleMatch.category);
+      await page.locator('#area').selectOption(singleMatch.area);
+      assert.equal((await resultIds()).length, 1);
+      assert.equal(await page.locator('.featured-card').count(), 1);
+      assert(await shuffle.isDisabled());
+      assert(await page.locator('#load-more').isHidden());
+      await page.locator('#area').selectOption(emptyMatch.area);
+      assert.equal((await resultIds()).length, 0);
+      assert.equal(await page.locator('.featured-card').count(), 0);
+      assert(await shuffle.isDisabled());
+      assert(await page.locator('#load-more').isHidden());
+      assert.match(await page.locator('#status').textContent(), /No matching ideas/);
+      await page.locator('#reset').click();
+
       // Control the geolocation callbacks to verify pending cancellation, reset and denial.
       // The provider is mocked, not a request for the test runner's actual location.
       await page.evaluate(() => {
@@ -178,6 +274,22 @@ try {
       assert.match(await page.locator('#status').textContent(), /Location unavailable/);
       await page.close();
     }
+    const manual = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await manual.addInitScript(() =>
+      Object.defineProperty(window, 'IntersectionObserver', { value: undefined, configurable: true }),
+    );
+    await manual.goto('http://localhost:4173/mini-reekie/');
+    await manual.locator('#when').selectOption('any');
+    assert.equal(await manual.locator('.activity-card').count(), 6);
+    const load = manual.getByRole('button', { name: 'Load more ideas' });
+    await load.focus();
+    await manual.keyboard.press('Enter');
+    await manual.waitForFunction(() => document.querySelectorAll('.activity-card').length === 12);
+    assert.equal(
+      await manual.evaluate(() => document.activeElement?.id),
+      await manual.locator('.activity-card').nth(6).getAttribute('id'),
+    );
+    await manual.close();
   } finally {
     await browser.close();
   }
