@@ -480,3 +480,24 @@ footer {
     flex-direction: column;
   }
 }
+
+.activity-card {
+  cursor: pointer;
+  align-self: start;
+}
+.card-toggle {
+  min-height: 44px;
+  align-self: flex-start;
+}
+.card-details:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  border-top: 1px solid #e3ddd0;
+  padding-top: 12px;
+  cursor: auto;
+}
+.card-toggle:focus-visible {
+  outline: 3px solid #ad4a33;
+  outline-offset: 3px;
+}
