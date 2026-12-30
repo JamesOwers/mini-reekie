@@ -34,9 +34,9 @@ try {
       );
       await page.getByRole('button', { name: 'Explore', exact: true }).click();
       await page.locator('#map').waitFor();
-      assert(await page.locator('#map-section').evaluate((node) =>
-        Boolean(node.compareDocumentPosition(document.getElementById('results')) & Node.DOCUMENT_POSITION_FOLLOWING),
-      ));
+      const mapBox = await page.locator('#map-section').boundingBox();
+      const resultsBox = await page.locator('#results').boundingBox();
+      assert(mapBox && resultsBox && mapBox.y + mapBox.height <= resultsBox.y);
       assert(await page.locator('body').evaluate((node) => node.scrollWidth <= innerWidth));
       await page.close();
     }
