@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { defaults, diverse, matches, recommendationOrder, timing } from '../src/find';
+import { defaults, diverse, matches, matchesSearch, recommendationOrder, timing } from '../src/find';
 import type { Activity } from '../src/generated/catalogue';
 const activity: Activity = {
   id: 'a',
@@ -12,6 +12,13 @@ const activity: Activity = {
   price_from_gbp: null,
 };
 describe('discovery', () => {
+  it('matches partial names and nicknames regardless of case and whitespace', () => {
+    const park = { ...activity, name: 'Straiton Place Park (Pirate Park)' };
+    expect(matchesSearch(park, undefined, '  PIRate  pa ')).toBe(true);
+    expect(matchesSearch(park, undefined, 'straiton')).toBe(true);
+    expect(matchesSearch(park, undefined, '   ')).toBe(true);
+    expect(matchesSearch(park, undefined, 'swimming')).toBe(false);
+  });
   it('never treats unknown price as free', () => {
     expect(matches(activity, undefined, { ...defaults, budget: '0' })).toBe(false);
   });
