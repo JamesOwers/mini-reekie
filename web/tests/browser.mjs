@@ -198,9 +198,20 @@ try {
           .getByText(/km straight-line distance/)
           .first()
           .waitFor();
+        if (mode === 'Explore') {
+          const marker = page.locator('#map .visitor-location');
+          assert.equal(await marker.count(), 1);
+          assert(await page.locator('#location-legend').isVisible());
+          await page.locator('#map-search').fill('zzzzzz');
+          assert.equal(await marker.count(), 1);
+          await page.getByRole('button', { name: 'Clear search' }).click();
+          assert.equal(await marker.count(), 1);
+        }
         const nearBackground = await background(near);
         await activate(near);
         assert.equal(await near.getAttribute('aria-pressed'), 'false');
+        assert.equal(await page.locator('#map .visitor-location').count(), 0);
+        assert(await page.locator('#location-legend').isHidden());
         assert.notEqual(await background(near), nearBackground);
         assert.equal(await page.getByText(/km straight-line distance/).count(), 0);
         assert.deepEqual(await resultIds(), beforeNear);
