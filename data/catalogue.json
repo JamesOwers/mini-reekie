@@ -234,6 +234,30 @@
       "url": "https://www.edinburghleisure.co.uk/venues/royal-commonwealth-pool/?tab=pool",
       "reviewed": "2026-12-30",
       "evidence": "Official dated pool timetable distinguishes teaching-pool family swims, shallow 25-metre casual swims, lanes and closures."
+    },
+    {
+      "id": "camera-obscura-venue-location",
+      "url": "https://www.latlong.net/place/camera-obscura-world-of-illusions-edinburgh-uk-33035.html",
+      "reviewed": "2026-12-30",
+      "evidence": "Coordinates for Camera Obscura at 549 Castlehill."
+    },
+    {
+      "id": "dynamic-earth-venue-location",
+      "url": "https://mapcarta.com/W25946269",
+      "reviewed": "2026-12-30",
+      "evidence": "OpenStreetMap building 25946269 coordinates for Dynamic Earth."
+    },
+    {
+      "id": "bookbug-venue-location",
+      "url": "https://mapcarta.com/es/W373007360",
+      "reviewed": "2026-12-30",
+      "evidence": "OpenStreetMap building 373007360 coordinates for Portobello Library, 14 Rosefield Avenue."
+    },
+    {
+      "id": "piershill-library-address",
+      "url": "https://www.edinburgh.gov.uk/directory-record/1812922/piershill-library",
+      "reviewed": "2026-12-30",
+      "evidence": "Council library directory confirms street address and postcode."
     }
   ],
   "venues": [
@@ -319,10 +343,11 @@
       "name": "Camera Obscura & World of Illusions",
       "area": "Old Town",
       "address": "549 Castlehill, Edinburgh EH1 2ND",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 55.948933,
+      "longitude": -3.19577,
       "sources": [
-        "camera-obscura"
+        "camera-obscura",
+        "camera-obscura-venue-location"
       ]
     },
     {
@@ -352,10 +377,11 @@
       "name": "Dynamic Earth",
       "area": "Holyrood",
       "address": "Holyrood Road, Edinburgh",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 55.95053,
+      "longitude": -3.17441,
       "sources": [
-        "dynamic-earth"
+        "dynamic-earth",
+        "dynamic-earth-venue-location"
       ]
     },
     {
@@ -584,16 +610,22 @@
       "name": "Portobello Library",
       "area": "Portobello",
       "sources": [
-        "bookbug"
-      ]
+        "bookbug",
+        "bookbug-venue-location"
+      ],
+      "latitude": 55.95337,
+      "longitude": -3.11676,
+      "address": "14 Rosefield Avenue, Edinburgh EH15 1AU"
     },
     {
       "id": "bookbug-piershill-venue",
       "name": "Piershill Library",
       "area": "Piershill",
       "sources": [
-        "bookbug"
-      ]
+        "bookbug",
+        "piershill-library-address"
+      ],
+      "address": "30 Piersfield Terrace, Edinburgh EH8 7BQ"
     }
   ],
   "activities": [
