@@ -330,6 +330,78 @@
       "url": "https://mapcarta.com/W287051326",
       "reviewed": "2026-12-30",
       "evidence": "Published coordinates for the named venue or shared site; venue-level pin, not necessarily the activity entrance."
+    },
+    {
+      "id": "weehailes-venue-location",
+      "url": "https://mapcarta.com/W31281650",
+      "reviewed": "2026-12-30",
+      "evidence": "OSM playground coordinates."
+    },
+    {
+      "id": "nobles-venue-location",
+      "url": "https://www.doogal.co.uk/ShowMap?postcode=EH15+1HJ",
+      "reviewed": "2026-12-30",
+      "evidence": "Postcode-level coordinates; operator confirms 49 Figgate Lane."
+    },
+    {
+      "id": "wonderworld-venue-location",
+      "url": "https://www.doogal.co.uk/ShowMap?postcode=EH6+8HU",
+      "reviewed": "2026-12-30",
+      "evidence": "Postcode-level coordinates for published address."
+    },
+    {
+      "id": "makebelieve-venue-location",
+      "url": "https://gb.checkmypostcode.uk/eh37pt",
+      "reviewed": "2026-12-30",
+      "evidence": "Postcode-level coordinates for published address."
+    },
+    {
+      "id": "storytelling-venue-location",
+      "url": "https://www.getthedata.com/postcode/EH1-1SR",
+      "reviewed": "2026-12-30",
+      "evidence": "Open Postcode Geo coordinates for provider's published postcode."
+    },
+    {
+      "id": "botanics-venue-location",
+      "url": "https://mapcarta.com/34488826",
+      "reviewed": "2026-12-30",
+      "evidence": "Garden site centre, not entrance."
+    },
+    {
+      "id": "mainly-music-venue-location",
+      "url": "https://britishlistedbuildings.co.uk/200364564-portobello-baptist-church-185-portobello-high-street-portobello-edinburgh-edinburgh",
+      "reviewed": "2026-12-30",
+      "evidence": "Listed building coordinates for Portobello Baptist Church."
+    },
+    {
+      "id": "printmakers-messy-venue-location",
+      "url": "https://www.doogal.co.uk/ShowMap?postcode=EH3+9FP",
+      "reviewed": "2026-12-30",
+      "evidence": "Postcode-level coordinates for current Castle Mills address."
+    },
+    {
+      "id": "st-marks-location",
+      "url": "https://www.doogal.co.uk/ShowMap?postcode=EH15+2AR",
+      "reviewed": "2026-12-30",
+      "evidence": "Postcode-level coordinates for church address."
+    },
+    {
+      "id": "baby-sensory-myreside-venue-location",
+      "url": "https://mapcarta.com/N11914114348",
+      "reviewed": "2026-12-30",
+      "evidence": "OSM pavilion site coordinates."
+    },
+    {
+      "id": "baby-sensory-marchmont-venue-location",
+      "url": "https://www.doogal.co.uk/ShowMap?postcode=EH9+2DW",
+      "reviewed": "2026-12-30",
+      "evidence": "Postcode-level coordinates for church address."
+    },
+    {
+      "id": "bookbug-piershill-venue-location",
+      "url": "https://www.doogal.co.uk/ShowMap?postcode=EH8+7BQ",
+      "reviewed": "2026-12-30",
+      "evidence": "Postcode-level coordinates for recorded library address."
     }
   ],
   "venues": [
@@ -350,21 +422,23 @@
       "name": "Weehailes at Newhailes",
       "area": "Musselburgh",
       "address": "Newhailes Road, Musselburgh",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 55.94086,
+      "longitude": -3.08131,
       "sources": [
-        "weehailes"
+        "weehailes",
+        "weehailes-venue-location"
       ]
     },
     {
       "id": "nobles-venue",
       "name": "Nobles Amusements",
       "area": "Portobello",
-      "address": "Portobello Promenade, Edinburgh",
-      "latitude": null,
-      "longitude": null,
+      "address": "49 Figgate Lane, Edinburgh EH15 1HJ",
+      "latitude": 55.955652,
+      "longitude": -3.11275,
       "sources": [
-        "nobles"
+        "nobles",
+        "nobles-venue-location"
       ]
     },
     {
@@ -396,10 +470,11 @@
       "name": "WonderWorld Edinburgh",
       "area": "Leith",
       "address": "377 Easter Road, Edinburgh EH6 8HU",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 55.968781,
+      "longitude": -3.167936,
       "sources": [
-        "wonderworld"
+        "wonderworld",
+        "wonderworld-venue-location"
       ]
     },
     {
@@ -407,10 +482,11 @@
       "name": "MakeBelieve",
       "area": "West End",
       "address": "3 Drumsheugh Place, Edinburgh EH3 7PT",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 55.9514,
+      "longitude": -3.2121,
       "sources": [
-        "makebelieve"
+        "makebelieve",
+        "makebelieve-venue-location"
       ]
     },
     {
@@ -489,11 +565,12 @@
       "id": "storytelling-venue",
       "name": "Scottish Storytelling Centre",
       "area": "Old Town",
-      "address": "43–45 High Street, Edinburgh",
-      "latitude": null,
-      "longitude": null,
+      "address": "43–45 High Street, Edinburgh EH1 1SR",
+      "latitude": 55.95078,
+      "longitude": -3.184799,
       "sources": [
-        "storytelling"
+        "storytelling",
+        "storytelling-venue-location"
       ]
     },
     {
@@ -501,10 +578,11 @@
       "name": "Royal Botanic Garden Edinburgh",
       "area": "Inverleith",
       "address": "Inverleith Row, Edinburgh",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 55.96532,
+      "longitude": -3.20845,
       "sources": [
-        "botanics"
+        "botanics",
+        "botanics-venue-location"
       ]
     },
     {
@@ -606,11 +684,12 @@
       "id": "mainly-music-venue",
       "name": "Mainly Music",
       "area": "Portobello",
-      "address": "Portobello High Street, Edinburgh",
-      "latitude": null,
-      "longitude": null,
+      "address": "185 Portobello High Street, Edinburgh",
+      "latitude": 55.9524,
+      "longitude": -3.1138,
       "sources": [
-        "mainly-music"
+        "mainly-music",
+        "mainly-music-venue-location"
       ]
     },
     {
@@ -629,11 +708,12 @@
       "id": "printmakers-messy-venue",
       "name": "Edinburgh Printmakers Messy Play",
       "area": "Fountainbridge",
-      "address": "Edinburgh Printmakers, Fountainbridge",
-      "latitude": null,
-      "longitude": null,
+      "address": "Castle Mills, 1 Dundee Street, Edinburgh EH3 9FP",
+      "latitude": 55.942128,
+      "longitude": -3.212875,
       "sources": [
-        "printmakers-messy"
+        "printmakers-messy",
+        "printmakers-messy-venue-location"
       ]
     },
     {
@@ -654,8 +734,11 @@
       "area": "Portobello",
       "address": "287 Portobello High Street, Edinburgh EH15 2AR",
       "sources": [
-        "rosebuds"
-      ]
+        "rosebuds",
+        "st-marks-location"
+      ],
+      "latitude": 55.950849,
+      "longitude": -3.109266
     },
     {
       "id": "commonwealth-swim-venue",
@@ -687,8 +770,11 @@
       "area": "Merchiston",
       "address": "79 Myreside Road, Edinburgh EH10 5DB",
       "sources": [
-        "baby-sensory"
-      ]
+        "baby-sensory",
+        "baby-sensory-myreside-venue-location"
+      ],
+      "latitude": 55.9266,
+      "longitude": -3.22465
     },
     {
       "id": "baby-sensory-marchmont-venue",
@@ -696,8 +782,11 @@
       "area": "Marchmont",
       "address": "1a Kilgraston Road, Edinburgh EH9 2DW",
       "sources": [
-        "baby-sensory"
-      ]
+        "baby-sensory",
+        "baby-sensory-marchmont-venue-location"
+      ],
+      "latitude": 55.934482,
+      "longitude": -3.193443
     },
     {
       "id": "bookbug-venue",
@@ -717,9 +806,12 @@
       "area": "Piershill",
       "sources": [
         "bookbug",
-        "piershill-library-address"
+        "piershill-library-address",
+        "bookbug-piershill-venue-location"
       ],
-      "address": "30 Piersfield Terrace, Edinburgh EH8 7BQ"
+      "address": "30 Piersfield Terrace, Edinburgh EH8 7BQ",
+      "latitude": 55.955074,
+      "longitude": -3.142555
     }
   ],
   "activities": [
