@@ -202,10 +202,11 @@ function render() {
     : 'No matching ideas. Try another date, area, or reset your filters.';
   if (position) $('status').textContent += ' Places with verified coordinates are sorted by distance.';
   else if (nearRequested) $('status').textContent += ' Finding your location…';
-  $('results-title').textContent = exploring ? 'Explore all activities' : 'Ideas for your next wee adventure';
-  $('results-intro').textContent = exploring
-    ? 'Browse places, classes and dated events.'
-    : 'Pick a filter, or let us surprise you.';
+  $('results-title').textContent = exploring
+    ? 'Explore all activities'
+    : 'Finding things for wee rascals to do in Edinburgh.';
+  $('results-intro').hidden = !exploring;
+  $('shuffle').hidden = exploring;
   $('map-section').hidden = !exploring;
   if (exploring) {
     if (!map) {
@@ -248,7 +249,6 @@ function render() {
 }
 function view(mode: 'find' | 'explore' | 'about') {
   exploring = mode === 'explore';
-  $('hero').hidden = mode !== 'find';
   $('workspace').hidden = mode === 'about';
   $('about').hidden = mode !== 'about';
   for (const id of ['find', 'explore', 'about']) $('nav-' + id).classList.toggle('active', id === mode);
@@ -273,14 +273,8 @@ $('visited').addEventListener('change', () => {
   filters.visited = $<HTMLInputElement>('visited').checked;
   render();
 });
-$('discover').addEventListener('click', () => {
-  exploring = false;
-  shuffle += 1;
-  render();
-  $('workspace').scrollIntoView({ behavior: 'smooth' });
-});
 $('shuffle').addEventListener('click', () => {
-  shuffle += 3;
+  shuffle += 1;
   render();
 });
 $('reset').addEventListener('click', () => {
