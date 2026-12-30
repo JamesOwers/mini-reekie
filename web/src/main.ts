@@ -154,7 +154,7 @@ function makeCard(activity: Activity, featured = false) {
     term: 'Term enrolment',
     unknown: 'Check provider',
   };
-  expanded.append(el('p', 'Booking: ' + booking[activity.booking]));
+  expanded.append(el('p', 'Booking: ' + booking[activity.booking ?? 'unknown']));
   const t = timing(activity, filters.when);
   const sessions = listedSessions(activity, filters.when);
   expanded.append(
@@ -190,9 +190,7 @@ function makeCard(activity: Activity, featured = false) {
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
     links.append(a);
-    expanded.append(
-      el('p', source.evidence + ' (checked ' + source.reviewed + ')', 'time-note'),
-    );
+    expanded.append(el('p', source.evidence + ' (checked ' + source.reviewed + ')', 'time-note'));
   }
   if (venue?.address) {
     const a = el('a', 'Public transport ↗');
