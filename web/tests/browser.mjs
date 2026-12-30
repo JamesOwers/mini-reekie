@@ -99,6 +99,18 @@ try {
       assert(featuredBox && alternativeBox && featuredBox.y + featuredBox.height <= alternativeBox.y);
       if (!mobile) assert(featuredBox.width > alternativeBox.width);
       assert(await page.locator('body').evaluate((node) => node.scrollWidth <= innerWidth));
+      const cardToggle = firstCard.getByRole('button', { name: 'More details' });
+      assert(await firstCard.locator('.card-details').isHidden());
+      await activate(cardToggle);
+      assert(await firstCard.locator('.card-details').isVisible());
+      assert.equal(await firstCard.locator('.card-toggle').getAttribute('aria-expanded'), 'true');
+      await firstCard.locator('.card-toggle').press('Space');
+      assert(await firstCard.locator('.card-details').isHidden());
+      const alternative = page.locator('.activity-card').nth(1);
+      await activate(alternative.locator('h3'));
+      assert(await alternative.locator('.card-details').isVisible());
+      await activate(alternative.locator('.card-toggle'));
+      assert(await alternative.locator('.card-details').isHidden());
       if (mobile) await activate(panel.locator('summary'));
       assert(await page.locator('#age').isVisible());
       await page.locator('#when').selectOption('any');
