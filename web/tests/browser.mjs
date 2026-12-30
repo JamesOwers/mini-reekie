@@ -34,6 +34,9 @@ try {
       );
       await page.getByRole('button', { name: 'Explore', exact: true }).click();
       await page.locator('#map').waitFor();
+      const mapBox = await page.locator('#map-section').boundingBox();
+      const resultsBox = await page.locator('#results').boundingBox();
+      assert(mapBox && resultsBox && mapBox.y + mapBox.height <= resultsBox.y);
       assert(await page.locator('body').evaluate((node) => node.scrollWidth <= innerWidth));
       for (const mode of ['Explore', 'Discover']) {
         await page.getByRole('button', { name: mode, exact: true }).click();
