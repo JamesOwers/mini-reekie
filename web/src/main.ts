@@ -3,7 +3,16 @@ import 'leaflet/dist/leaflet.css';
 import './style.css';
 import raw from './generated/data.json';
 import type { Activity, Catalogue, Venue } from './generated/catalogue';
-import { defaults, diverse, distanceKm, matches, timing } from './find';
+import {
+  defaults,
+  diverse,
+  distanceKm,
+  listedSessions,
+  matches,
+  sessionLabel,
+  timing,
+  weeklyLabel,
+} from './find';
 
 const catalogue = raw as Catalogue;
 const venues = new Map(catalogue.venues.map((venue) => [venue.id, venue]));
@@ -96,18 +105,29 @@ function makeCard(activity: Activity) {
   );
   body.append(meta);
   const t = timing(activity, filters.when);
+  const sessions = listedSessions(activity, filters.when);
   body.append(
     el(
       'p',
       activity.status_note ??
-        (t === 'scheduled'
-          ? 'Dated session listed — check availability'
-          : activity.booking === 'term'
-            ? 'Term course — check enrolment'
+        (activity.booking === 'term'
+          ? 'Term course — check enrolment and holiday breaks'
+          : t === 'scheduled'
+            ? activity.booking === 'session'
+              ? 'Dated session listed — pre-book and check availability'
+              : 'Dated session listed — check before travelling'
             : 'Check opening times / session availability'),
       'time-note',
     ),
   );
+  if (sessions.length && activity.kind !== 'course' && activity.booking !== 'term') {
+    const details = el('details');
+    details.append(el('summary', sessionLabel(sessions[0]!) + (sessions.length > 1 ? ' · more times' : '')));
+    for (const event of sessions) details.append(el('p', sessionLabel(event), 'time-note'));
+    body.append(details);
+  } else if (activity.weekly?.length) {
+    for (const slot of activity.weekly) body.append(el('p', weeklyLabel(slot), 'time-note'));
+  }
   if (activity.review?.comment) body.append(el('p', '“' + activity.review.comment + '”', 'review'));
   if (activity.review?.stars) body.append(el('p', '★'.repeat(activity.review.stars), 'stars'));
   const links = el('div', '', 'card-links');

@@ -66,7 +66,23 @@ class Occurrence(Record):
     end: datetime | None = None
     source: str
     cancelled: bool = False
+    location: str | None = None
     festival_edition_id: str | None = None
+
+
+class ScheduleCoverage(Record):
+    """Dates for which an approved timetable explicitly covers the activity."""
+
+    valid_from: date
+    valid_until: date
+    source: str
+
+    @model_validator(mode="after")
+    def validate_dates(self) -> "ScheduleCoverage":
+        """Reject inverted coverage intervals."""
+        if self.valid_from > self.valid_until:
+            raise ValueError("Schedule coverage inverted")
+        return self
 
 
 class FestivalEdition(Record):
@@ -101,6 +117,7 @@ class Activity(Record):
     sources: list[str]
     weekly: list[WeeklySlot] = Field(default_factory=list)
     occurrences: list[Occurrence] = Field(default_factory=list)
+    schedule_coverage: ScheduleCoverage | None = None
     status: Literal["active", "temporarily-closed", "unknown"] = "active"
     status_note: str | None = None
 
@@ -144,6 +161,13 @@ class Catalogue(Record):
         for activity in self.activities:
             if activity.venue_id is not None and activity.venue_id not in venue_ids:
                 raise ValueError(f"Unknown venue for {activity.id}")
+            if (
+                activity.schedule_coverage
+                and activity.schedule_coverage.source not in activity.sources
+            ):
+                raise ValueError(f"Missing coverage source for {activity.id}")
+            if len({event.id for event in activity.occurrences}) != len(activity.occurrences):
+                raise ValueError(f"Duplicate occurrence for {activity.id}")
             for slot in activity.weekly:
                 if slot.source not in source_ids or (
                     slot.valid_from and slot.valid_until and slot.valid_from > slot.valid_until

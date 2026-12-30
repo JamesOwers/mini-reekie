@@ -40,20 +40,46 @@ function londonDate(date: Date): string {
 }
 
 export function dateOptions(when: string, today = new Date()): string[] {
-  const date = new Date(today);
-  const day = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short' }).format(date);
-  const offset = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(day);
+  // Shift calendar days rather than instants, including around the DST transitions.
+  const date = new Date(londonDate(today) + 'T12:00:00Z');
+  const offset = (date.getUTCDay() + 6) % 7;
+  const iso = () => date.toISOString().slice(0, 10);
   if (when === 'tomorrow') date.setUTCDate(date.getUTCDate() + 1);
   if (when === 'weekend') {
     date.setUTCDate(date.getUTCDate() + Math.max(0, 5 - offset));
-    const result = [londonDate(date)];
+    const result = [iso()];
     if (offset !== 6) {
       date.setUTCDate(date.getUTCDate() + 1);
-      result.push(londonDate(date));
+      result.push(iso());
     }
     return result;
   }
-  return [londonDate(date)];
+  return [iso()];
+}
+
+export function listedSessions(activity: Activity, when: string, now = new Date()) {
+  const dates = dateOptions(when, now);
+  const coverage = activity.schedule_coverage;
+  return (activity.occurrences ?? [])
+    .filter((event) => {
+      const date = londonDate(new Date(event.start));
+      return (
+        !event.cancelled &&
+        (when === 'any' || dates.includes(date)) &&
+        (!coverage || (date >= coverage.valid_from && date <= coverage.valid_until)) &&
+        new Date(event.end ?? event.start) >= now
+      );
+    })
+    .sort((a, b) => a.start.localeCompare(b.start));
+}
+
+function londonTime(date: Date): string {
+  return new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/London',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).format(date);
 }
 
 export function timing(
@@ -63,27 +89,55 @@ export function timing(
 ): 'scheduled' | 'check' | 'exclude' {
   if (activity.status === 'temporarily-closed') return when === 'any' ? 'check' : 'exclude';
   if (when === 'any') return 'check';
-  const dates = dateOptions(when, now);
-  const occurrences = activity.occurrences ?? [];
-  if (
-    occurrences.some(
-      (event) =>
-        !event.cancelled &&
-        dates.includes(londonDate(new Date(event.start))) &&
-        new Date(event.end ?? event.start) >= now,
-    )
-  )
-    return 'scheduled';
-  if (activity.kind === 'event' && occurrences.length) return 'exclude';
+  // A term course is never a spontaneous drop-in, even if it has dated meetings.
   if (activity.kind === 'course' || activity.booking === 'term') return 'exclude';
-  // Recurring slots need provider confirmation (closures, holidays, cancellations).
+  const dates = dateOptions(when, now);
+  if (listedSessions(activity, when, now).length) return 'scheduled';
+  const coverage = activity.schedule_coverage;
+  if (coverage && dates.every((date) => date >= coverage.valid_from && date <= coverage.valid_until))
+    return 'exclude';
+  if (activity.kind === 'event' && activity.occurrences?.length) return 'exclude';
+  // Weekly patterns are indicative and cannot confirm holiday exceptions.
   if (activity.kind === 'recurring' && activity.weekly?.length) {
     const matching = activity.weekly.some((slot) =>
-      dates.some((d) => new Date(d + 'T12:00:00Z').getUTCDay() === slot.weekday),
+      dates.some(
+        (date) =>
+          (new Date(date + 'T12:00:00Z').getUTCDay() + 6) % 7 === slot.weekday &&
+          (!slot.valid_from || date >= slot.valid_from) &&
+          (!slot.valid_until || date <= slot.valid_until) &&
+          (date !== londonDate(now) || (slot.end ?? slot.start).slice(0, 5) >= londonTime(now)),
+      ),
     );
     if (!matching) return 'exclude';
   }
   return 'check';
+}
+
+export function sessionLabel(event: NonNullable<Activity['occurrences']>[number]): string {
+  const start = new Date(event.start);
+  const day = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/London',
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+  }).format(start);
+  return (
+    day +
+    ' · ' +
+    londonTime(start) +
+    (event.end ? '–' + londonTime(new Date(event.end)) : '') +
+    (event.location ? ' · ' + event.location : '')
+  );
+}
+
+export function weeklyLabel(slot: NonNullable<Activity['weekly']>[number]): string {
+  return (
+    ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][slot.weekday] +
+    ' ' +
+    slot.start.slice(0, 5) +
+    (slot.end ? '–' + slot.end.slice(0, 5) : '') +
+    (slot.valid_from && slot.valid_until ? ' (' + slot.valid_from + ' to ' + slot.valid_until + ')' : '')
+  );
 }
 
 export function diverse<T extends { category: string }>(items: T[], max: number): T[] {
