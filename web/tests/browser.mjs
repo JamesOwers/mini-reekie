@@ -160,6 +160,27 @@ try {
       assert.equal(await page.locator('#category').inputValue(), 'music');
       await page.locator('#category').selectOption('');
       assert.deepEqual(await resultIds(), allExploreIds);
+      const location = page.locator('#show-location');
+      const marker = page.locator('#map .visitor-location');
+      const beforeLocation = await resultIds();
+      await activate(location);
+      await marker.waitFor({ state: 'attached' });
+      assert.equal(await page.locator('#near').getAttribute('aria-pressed'), 'false');
+      assert.deepEqual(await resultIds(), beforeLocation);
+      await search.fill('zzzzzz');
+      assert.equal(await marker.count(), 1);
+      await page.getByRole('button', { name: 'Clear search' }).click();
+      await activate(page.locator('#near'));
+      await page
+        .getByText(/km straight-line distance/)
+        .first()
+        .waitFor();
+      await activate(page.locator('#near'));
+      assert.equal(await marker.count(), 1);
+      await page.locator('#reset').click();
+      assert.equal(await marker.count(), 1);
+      await activate(location);
+      assert.equal(await marker.count(), 0);
       await page.getByRole('button', { name: 'About', exact: true }).click();
       assert(await page.getByRole('heading', { name: 'About Mini Reekie' }).isVisible());
       assert(await page.locator('#workspace').isHidden());
@@ -198,15 +219,7 @@ try {
           .getByText(/km straight-line distance/)
           .first()
           .waitFor();
-        if (mode === 'Explore') {
-          const marker = page.locator('#map .visitor-location');
-          assert.equal(await marker.count(), 1);
-          assert(await page.locator('#location-legend').isVisible());
-          await page.locator('#map-search').fill('zzzzzz');
-          assert.equal(await marker.count(), 1);
-          await page.getByRole('button', { name: 'Clear search' }).click();
-          assert.equal(await marker.count(), 1);
-        }
+        assert.equal(await page.locator('#map .visitor-location').count(), 0);
         const nearBackground = await background(near);
         await activate(near);
         assert.equal(await near.getAttribute('aria-pressed'), 'false');
