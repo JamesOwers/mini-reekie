@@ -5,10 +5,11 @@ import raw from './generated/data.json';
 import type { Activity, Catalogue, Venue } from './generated/catalogue';
 import {
   defaults,
-  diverse,
   distanceKm,
   listedSessions,
   matches,
+  recommendationBatchSize,
+  recommendationOrder,
   sessionLabel,
   timing,
   weeklyLabel,
@@ -48,12 +49,16 @@ try {
 }
 let exploring = false;
 let shuffle = 0;
+let nearShuffle = 0;
 let position: { lat: number; lng: number } | null = null;
 let nearRequested = false;
 // Invalidate callbacks from cancelled requests, including when resetting filters.
 let locationRequest = 0;
 let map: L.Map | null = null;
 let markers: L.LayerGroup | null = null;
+let resultItems: Activity[] = [];
+let shownCount = 0;
+let scrollObserver: IntersectionObserver | null = null;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const fields = ['age', 'when', 'category', 'setting', 'budget', 'area'] as const;
 
@@ -77,10 +82,14 @@ function ageText(activity: Activity): string {
     (activity.max_age_months == null ? 'check upper age' : fmt(activity.max_age_months))
   );
 }
-function makeCard(activity: Activity) {
+function makeCard(activity: Activity, featured = false) {
   const venue = venueFor(activity);
   const card = el('article', '', 'activity-card');
   card.id = activity.id;
+  if (featured) card.classList.add('featured-card');
+  const title = el('h3', activity.name);
+  title.id = activity.id + '-title';
+  card.setAttribute('aria-labelledby', title.id);
   const art = el('div', symbols[activity.category] ?? '✳', 'card-art ' + activity.category);
   const category = el('span', labels[activity.category], 'category');
   art.append(category);
@@ -91,8 +100,10 @@ function makeCard(activity: Activity) {
       : activity.visit_status === 'partly-visited'
         ? 'Partly tried'
         : 'Not personally reviewed';
+  if (featured) body.append(el('span', 'Featured idea', 'featured-label'), title);
   body.append(el('span', state, activity.visit_status === 'visited' ? 'reviewed' : 'unreviewed'));
-  body.append(el('h3', activity.name), el('p', activity.description, 'description'));
+  if (!featured) body.append(title);
+  body.append(el('p', activity.description, 'description'));
   const meta = el('div', '', 'meta');
   meta.append(
     el('span', venue?.area ?? activity.organiser ?? 'Multiple locations'),
@@ -174,39 +185,104 @@ function sync() {
     /* optional storage */
   }
 }
+function distanceTo(activity: Activity): number {
+  const venue = venueFor(activity);
+  return position && venue?.latitude != null && venue.longitude != null
+    ? distanceKm(position, { lat: venue.latitude, lng: venue.longitude })
+    : Infinity;
+}
+
+function updateResultsStatus() {
+  $('status').textContent = resultItems.length
+    ? `${shownCount} of ${resultItems.length} matching ideas. Check provider availability before setting off.`
+    : 'No matching ideas. Try another date, area, or reset your filters.';
+  if (position && resultItems.length) {
+    const knownLocations = resultItems.filter((activity) => Number.isFinite(distanceTo(activity))).length;
+    if (!knownLocations) {
+      $('status').textContent += ' None of these matches has verified coordinates.';
+    } else if (exploring) {
+      $('status').textContent += ' Places with verified coordinates are sorted by distance.';
+    } else if (knownLocations === 1) {
+      $('status').textContent +=
+        ' Only one match has verified coordinates. Turn off Near me to shuffle other ideas.';
+    } else {
+      $('status').textContent += ' Featured from nearby matches; other mapped places are sorted by distance.';
+    }
+  } else if (nearRequested && !position) $('status').textContent += ' Finding your location…';
+}
+
+function syncLoadMore() {
+  scrollObserver?.disconnect();
+  scrollObserver = null;
+  const canLoad = !exploring && shownCount < resultItems.length && !$('workspace').hidden;
+  $('more-results').hidden = !canLoad;
+  $('end-results').hidden =
+    exploring || shownCount < resultItems.length || resultItems.length <= recommendationBatchSize;
+  const button = $<HTMLButtonElement>('load-more');
+  if (canLoad && typeof IntersectionObserver === 'function') {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (
+          scrollObserver === observer &&
+          entries.some((entry) => entry.isIntersecting) &&
+          document.activeElement !== button
+        ) {
+          appendMore(false);
+        }
+      },
+      { rootMargin: '0px 0px 200px 0px' },
+    );
+    scrollObserver = observer;
+    observer.observe(button);
+  }
+}
+
+function appendMore(moveFocus: boolean) {
+  if (exploring || $('workspace').hidden || shownCount >= resultItems.length) return;
+  const cards = resultItems
+    .slice(shownCount, shownCount + recommendationBatchSize)
+    .map((activity) => makeCard(activity));
+  $('results').append(...cards);
+  shownCount += cards.length;
+  updateResultsStatus();
+  // Automatic loading must not steal focus. An explicit activation should
+  // place keyboard users at the start of the newly inserted cards.
+  if (moveFocus && cards[0]) {
+    cards[0].tabIndex = -1;
+    cards[0].focus();
+  }
+  syncLoadMore();
+}
+
 function render() {
   sync();
-  let items = catalogue.activities.filter(
+  const items = catalogue.activities.filter(
     (a) => matches(a, venueFor(a), filters) && timing(a, filters.when) !== 'exclude',
   );
   const priority = (a: Activity) =>
     timing(a, filters.when) === 'scheduled' ? 0 : a.visit_status === 'visited' ? 1 : 2;
   items.sort((a, b) => priority(a) - priority(b));
-  if (shuffle && !exploring) {
-    const rotated = items.slice(shuffle % Math.max(items.length, 1));
-    items = [...rotated, ...items.slice(0, shuffle % Math.max(items.length, 1))];
-  }
-  if (position) {
-    const distance = (a: Activity) => {
-      const v = venueFor(a);
-      return v?.latitude != null && v.longitude != null && position
-        ? distanceKm(position, { lat: v.latitude, lng: v.longitude })
-        : Infinity;
-    };
-    items.sort((a, b) => distance(a) - distance(b));
-  }
-  const shown = exploring ? items : diverse(items, 6);
-  $('results').replaceChildren(...shown.map(makeCard));
-  $('status').textContent = items.length
-    ? `${shown.length} of ${items.length} matching ideas. Check provider availability before setting off.`
-    : 'No matching ideas. Try another date, area, or reset your filters.';
-  if (position) $('status').textContent += ' Places with verified coordinates are sorted by distance.';
-  else if (nearRequested) $('status').textContent += ' Finding your location…';
+  if (exploring && position) items.sort((a, b) => distanceTo(a) - distanceTo(b));
+  resultItems = exploring
+    ? items
+    : recommendationOrder(items, position ? nearShuffle : shuffle, position ? distanceTo : undefined);
+  shownCount = exploring ? resultItems.length : Math.min(resultItems.length, recommendationBatchSize);
+  $('results').replaceChildren(
+    ...resultItems
+      .slice(0, shownCount)
+      .map((activity, index) => makeCard(activity, !exploring && index === 0)),
+  );
+  updateResultsStatus();
+  syncLoadMore();
   $('results-title').textContent = exploring
     ? 'Explore all activities'
     : 'Finding things for wee rascals to do in Edinburgh.';
   $('results-intro').hidden = !exploring;
   $('shuffle').hidden = exploring;
+  $<HTMLButtonElement>('shuffle').disabled =
+    resultItems.length < 2 ||
+    (position !== null &&
+      resultItems.filter((activity) => Number.isFinite(distanceTo(activity))).length === 1);
   $('map-section').hidden = !exploring;
   if (exploring) {
     if (!map) {
@@ -257,6 +333,10 @@ function view(mode: 'find' | 'explore' | 'about') {
     $('filter-panel').setAttribute('open', '');
   }
   if (mode !== 'about') render();
+  else {
+    scrollObserver?.disconnect();
+    scrollObserver = null;
+  }
 }
 for (const area of [...new Set(catalogue.venues.map((v) => v.area))].sort()) {
   const option = el('option', area);
@@ -267,6 +347,7 @@ for (const field of fields)
   $<HTMLSelectElement>(field).addEventListener('change', (e) => {
     filters[field] = (e.target as HTMLSelectElement).value;
     shuffle = 0;
+    nearShuffle = 0;
     render();
   });
 $('visited').addEventListener('change', () => {
@@ -274,15 +355,18 @@ $('visited').addEventListener('change', () => {
   render();
 });
 $('shuffle').addEventListener('click', () => {
-  shuffle += 1;
+  if (position) nearShuffle += 1;
+  else shuffle += 1;
   render();
 });
+$('load-more').addEventListener('click', () => appendMore(true));
 $('reset').addEventListener('click', () => {
   filters = { ...defaults };
   position = null;
   nearRequested = false;
   locationRequest += 1;
   shuffle = 0;
+  nearShuffle = 0;
   render();
 });
 $('nav-find').addEventListener('click', () => view('find'));
@@ -311,6 +395,7 @@ $('near').addEventListener('click', () => {
     return;
   }
   nearRequested = true;
+  nearShuffle = 0;
   const request = ++locationRequest;
   render();
   navigator.geolocation.getCurrentPosition(
