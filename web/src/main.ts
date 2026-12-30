@@ -231,12 +231,12 @@ function render() {
   }
   document.querySelectorAll<HTMLButtonElement>('[data-quick]').forEach((b) => {
     const quick = b.dataset.quick;
-    b.classList.toggle(
-      'selected',
+    const selected =
       quick === filters.category ||
-        (quick === 'indoor' && filters.setting === 'indoor') ||
-        (quick === 'free' && filters.budget === '0'),
-    );
+      (quick === 'indoor' && filters.setting === 'indoor') ||
+      (quick === 'free' && filters.budget === '0');
+    b.classList.toggle('selected', selected);
+    b.setAttribute('aria-pressed', String(selected));
   });
 }
 function view(mode: 'find' | 'explore' | 'about') {
