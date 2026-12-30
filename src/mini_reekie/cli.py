@@ -6,6 +6,7 @@ from cyclopts import App
 
 from mini_reekie.catalogue import generate as generate_catalogue
 from mini_reekie.catalogue import load_catalogue
+from mini_reekie.schedules import approve_pool_schedule, review_observations
 from mini_reekie.watch import refresh_sources
 
 app = App(name="mini-reekie")
@@ -34,6 +35,20 @@ def refresh(*, state: Path, summary: Path) -> None:
     """
     changes = refresh_sources(load_catalogue(), state)
     summary.write_text("\n".join(changes) + "\n" if changes else "")
+
+
+@app.command
+def review_schedules(*, observations: Path, state: Path, summary: Path) -> None:
+    """Validate public schedule observations and queue proposed changes."""
+    review_observations(observations, state, summary)
+
+
+@app.command
+def approve_pool(
+    *, source: str, state: Path, catalogue: Path = Path("data/catalogue.json")
+) -> None:
+    """Apply one explicitly reviewed swimming timetable to the curated catalogue."""
+    approve_pool_schedule(source, state, catalogue)
 
 
 if __name__ == "__main__":

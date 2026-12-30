@@ -29,6 +29,7 @@ test: generate
     uv run --locked pytest
     npm --prefix web test
     npm --prefix web run browser
+    node web/tests/schedule-browser.mjs
 
 build: generate
     npm --prefix web run build

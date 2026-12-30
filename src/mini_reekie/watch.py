@@ -71,8 +71,8 @@ def refresh_sources(catalogue: Catalogue, state_path: Path) -> list[str]:
                 url, headers={"User-Agent": "MiniReekie/0.1 (public activity catalogue)"}
             )
             with urlopen(request, timeout=12) as response:
-                payload = response.read(2_000_001)
-                if len(payload) > 2_000_000:
+                payload = response.read(8_000_001)
+                if len(payload) > 8_000_000:
                     raise ValueError("Page exceeds monitoring limit")
                 new = fingerprint(payload.decode("utf-8", errors="replace"))
             old = state.get(source.id)

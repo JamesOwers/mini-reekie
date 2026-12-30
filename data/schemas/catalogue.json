@@ -179,6 +179,17 @@
           "title": "Occurrences",
           "type": "array"
         },
+        "schedule_coverage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScheduleCoverage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "status": {
           "default": "active",
           "enum": [
@@ -294,6 +305,18 @@
           "title": "Cancelled",
           "type": "boolean"
         },
+        "location": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location"
+        },
         "festival_edition_id": {
           "anyOf": [
             {
@@ -347,6 +370,33 @@
         }
       },
       "title": "Review",
+      "type": "object"
+    },
+    "ScheduleCoverage": {
+      "additionalProperties": false,
+      "description": "Dates for which an approved timetable explicitly covers the activity.",
+      "properties": {
+        "valid_from": {
+          "format": "date",
+          "title": "Valid From",
+          "type": "string"
+        },
+        "valid_until": {
+          "format": "date",
+          "title": "Valid Until",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "valid_from",
+        "valid_until",
+        "source"
+      ],
+      "title": "ScheduleCoverage",
       "type": "object"
     },
     "Source": {

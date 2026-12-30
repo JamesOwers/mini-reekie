@@ -10,7 +10,7 @@
       "id": "weehailes",
       "url": "https://www.nts.org.uk/visit/places/newhailes/highlights/weehailes-playpark",
       "reviewed": "2026-12-30",
-      "evidence": "Outdoor adventure playground, designed for ages 3\u201312."
+      "evidence": "Outdoor adventure playground, designed for ages 3–12."
     },
     {
       "id": "nobles",
@@ -122,27 +122,27 @@
     },
     {
       "id": "portobello-swim",
-      "url": "https://www.edinburghleisure.co.uk/venues/portobello-swim-centre/",
+      "url": "https://www.edinburghleisure.co.uk/venues/portobello-swim-centre/?tab=pool",
       "reviewed": "2026-12-30",
-      "evidence": "Swimming and family pool. Check the live timetable for family-appropriate sessions."
+      "evidence": "Official rolling pool timetable: dated casual small-pool and Family Fun Swim sessions; holiday closure through 2 January 2027."
     },
     {
       "id": "family-swim",
       "url": "https://www.edinburghleisure.co.uk/activities/family-fun/",
       "reviewed": "2026-12-30",
-      "evidence": "Bookable family swim sessions with floats and toys; check individual pool timetables."
+      "evidence": "Provider lists Family Fun Swimming as a pre-booked 55-minute session; check live availability before attending."
     },
     {
       "id": "bookbug",
       "url": "https://www.edinburgh.gov.uk/bookbug",
       "reviewed": "2026-12-30",
-      "evidence": "Free songs, rhymes and stories for babies and children aged 0\u20134."
+      "evidence": "Edinburgh Council weekly Bookbug timetable; Portobello Wednesdays and Saturdays, Piershill Wednesdays; no booking required. Check holiday exceptions."
     },
     {
       "id": "art-stomps",
       "url": "https://www.nationalgalleries.org/event/art-stomps-2027",
       "reviewed": "2026-12-30",
-      "evidence": "Free creative workshops exploring sculpture, texture and outdoors; ages 2\u20135."
+      "evidence": "Free creative workshops exploring sculpture, texture and outdoors; ages 2–5."
     },
     {
       "id": "modern-one",
@@ -166,7 +166,7 @@
       "id": "baby-sensory",
       "url": "https://www.babysensory.com/edinburgh-city/timetable",
       "reviewed": "2026-12-30",
-      "evidence": "Sensory play, music and movement for babies aged 0\u201313 months."
+      "evidence": "Sensory play, music and movement for babies aged 0–13 months."
     },
     {
       "id": "mainly-music",
@@ -196,7 +196,7 @@
       "id": "printmakers-messy",
       "url": "https://edinburgh-printmakers.odoo.com/event/messy-play-with-carla-smith-4/register",
       "reviewed": "2026-12-30",
-      "evidence": "Sensory art-making sessions for babies and toddlers aged 0\u20135. Check dates."
+      "evidence": "Sensory art-making sessions for babies and toddlers aged 0–5. Check dates."
     },
     {
       "id": "fish-park-alias",
@@ -228,6 +228,12 @@
       "url": "https://www.imaginate.org.uk/about/frequently-asked-questions/",
       "reviewed": "2026-12-30",
       "evidence": "Annual children's performing arts festival; individual shows cater to different ages."
+    },
+    {
+      "id": "commonwealth-swim",
+      "url": "https://www.edinburghleisure.co.uk/venues/royal-commonwealth-pool/?tab=pool",
+      "reviewed": "2026-12-30",
+      "evidence": "Official dated pool timetable distinguishes teaching-pool family swims, shallow 25-metre casual swims, lanes and closures."
     }
   ],
   "venues": [
@@ -378,7 +384,7 @@
       "id": "storytelling-venue",
       "name": "Scottish Storytelling Centre",
       "area": "Old Town",
-      "address": "43\u201345 High Street, Edinburgh",
+      "address": "43–45 High Street, Edinburgh",
       "latitude": null,
       "longitude": null,
       "sources": [
@@ -457,7 +463,7 @@
       "id": "portobello-swim-venue",
       "name": "Portobello Swim Centre",
       "area": "Portobello",
-      "address": "Portobello Promenade, Edinburgh",
+      "address": "57 The Promenade, Edinburgh EH15 2BS",
       "latitude": null,
       "longitude": null,
       "sources": [
@@ -536,6 +542,58 @@
       "sources": [
         "rosebuds"
       ]
+    },
+    {
+      "id": "commonwealth-swim-venue",
+      "name": "Royal Commonwealth Pool",
+      "area": "Newington",
+      "address": "Dalkeith Road, Edinburgh EH16 5BB",
+      "sources": [
+        "commonwealth-swim"
+      ]
+    },
+    {
+      "id": "baby-sensory-ocean-terminal-venue",
+      "name": "Ocean Terminal",
+      "area": "Leith",
+      "address": "Ocean Drive, Edinburgh EH6 6JJ",
+      "sources": [
+        "baby-sensory"
+      ]
+    },
+    {
+      "id": "baby-sensory-myreside-venue",
+      "name": "Myreside Pavilion",
+      "area": "Merchiston",
+      "address": "79 Myreside Road, Edinburgh EH10 5DB",
+      "sources": [
+        "baby-sensory"
+      ]
+    },
+    {
+      "id": "baby-sensory-marchmont-venue",
+      "name": "Marchmont St Giles Parish Church",
+      "area": "Marchmont",
+      "address": "1a Kilgraston Road, Edinburgh EH9 2DW",
+      "sources": [
+        "baby-sensory"
+      ]
+    },
+    {
+      "id": "bookbug-venue",
+      "name": "Portobello Library",
+      "area": "Portobello",
+      "sources": [
+        "bookbug"
+      ]
+    },
+    {
+      "id": "bookbug-piershill-venue",
+      "name": "Piershill Library",
+      "area": "Piershill",
+      "sources": [
+        "bookbug"
+      ]
     }
   ],
   "activities": [
@@ -571,7 +629,7 @@
       "energy": "high",
       "booking": "unknown",
       "visit_status": "visited",
-      "description": "Outdoor adventure playground, designed for ages 3\u201312.",
+      "description": "Outdoor adventure playground, designed for ages 3–12.",
       "sources": [
         "weehailes"
       ],
@@ -1014,16 +1072,16 @@
     },
     {
       "id": "portobello-swim",
-      "name": "Portobello Swim Centre",
+      "name": "Casual swimming at Portobello",
       "venue_id": "portobello-swim-venue",
       "organiser": null,
       "category": "swimming",
       "kind": "recurring",
       "setting": "indoor",
       "energy": "high",
-      "booking": "unknown",
+      "booking": "drop-in",
       "visit_status": "unknown",
-      "description": "Swimming and family pool. Check the live timetable for family-appropriate sessions.",
+      "description": "Small-pool casual swimming. Check the pool timetable and admission rules before travelling.",
       "sources": [
         "portobello-swim"
       ],
@@ -1031,12 +1089,115 @@
       "max_age_months": null,
       "price_from_gbp": null,
       "status": "active",
-      "status_note": null
+      "status_note": null,
+      "occurrences": [
+        {
+          "id": "portobello-swim-2027-01-03-8fd045278412",
+          "start": "2027-01-03T09:00:00Z",
+          "end": "2027-01-03T09:45:00Z",
+          "source": "portobello-swim",
+          "cancelled": false,
+          "location": "Small Pool"
+        },
+        {
+          "id": "portobello-swim-2027-01-03-23fa2d2527e8",
+          "start": "2027-01-03T15:00:00Z",
+          "end": "2027-01-03T16:45:00Z",
+          "source": "portobello-swim",
+          "cancelled": false,
+          "location": "Small Pool"
+        },
+        {
+          "id": "portobello-swim-2027-01-04-9b65e9ed7aa7",
+          "start": "2027-01-04T07:00:00Z",
+          "end": "2027-01-04T10:00:00Z",
+          "source": "portobello-swim",
+          "cancelled": false,
+          "location": "Small Pool"
+        },
+        {
+          "id": "portobello-swim-2027-01-04-a3f81db1e313",
+          "start": "2027-01-04T13:00:00Z",
+          "end": "2027-01-04T13:55:00Z",
+          "source": "portobello-swim",
+          "cancelled": false,
+          "location": "Small Pool"
+        },
+        {
+          "id": "portobello-swim-2027-01-04-2a292ba00f92",
+          "start": "2027-01-04T15:30:00Z",
+          "end": "2027-01-04T18:00:00Z",
+          "source": "portobello-swim",
+          "cancelled": false,
+          "location": "Small Pool"
+        },
+        {
+          "id": "portobello-swim-2027-01-04-0370570c0bbe",
+          "start": "2027-01-04T19:00:00Z",
+          "end": "2027-01-04T20:45:00Z",
+          "source": "portobello-swim",
+          "cancelled": false,
+          "location": "Small Pool"
+        },
+        {
+          "id": "portobello-swim-2027-01-05-01af55b0c1cc",
+          "start": "2027-01-05T07:00:00Z",
+          "end": "2027-01-05T08:00:00Z",
+          "source": "portobello-swim",
+          "cancelled": false,
+          "location": "Small Pool"
+        },
+        {
+          "id": "portobello-swim-2027-01-05-b3689c816d2f",
+          "start": "2027-01-05T12:00:00Z",
+          "end": "2027-01-05T12:50:00Z",
+          "source": "portobello-swim",
+          "cancelled": false,
+          "location": "Small Pool"
+        },
+        {
+          "id": "portobello-swim-2027-01-05-55f88e729b03",
+          "start": "2027-01-05T17:00:00Z",
+          "end": "2027-01-05T20:45:00Z",
+          "source": "portobello-swim",
+          "cancelled": false,
+          "location": "Small Pool"
+        },
+        {
+          "id": "portobello-swim-2027-01-06-41656b54a552",
+          "start": "2027-01-06T07:00:00Z",
+          "end": "2027-01-06T08:00:00Z",
+          "source": "portobello-swim",
+          "cancelled": false,
+          "location": "Small Pool"
+        },
+        {
+          "id": "portobello-swim-2027-01-06-bc698675d948",
+          "start": "2027-01-06T16:00:00Z",
+          "end": "2027-01-06T18:00:00Z",
+          "source": "portobello-swim",
+          "cancelled": false,
+          "location": "Small Pool"
+        },
+        {
+          "id": "portobello-swim-2027-01-06-169292e57dd0",
+          "start": "2027-01-06T19:00:00Z",
+          "end": "2027-01-06T20:45:00Z",
+          "source": "portobello-swim",
+          "cancelled": false,
+          "location": "Small Pool"
+        }
+      ],
+      "schedule_coverage": {
+        "valid_from": "2026-12-30",
+        "valid_until": "2027-01-06",
+        "source": "portobello-swim"
+      }
     },
     {
       "id": "family-swim",
-      "name": "Edinburgh Leisure Family Fun Swimming",
-      "venue_id": null,
+      "name": "Family Fun Swimming at Portobello",
+      "venue_id": "portobello-swim-venue",
       "organiser": "Edinburgh Leisure",
       "category": "swimming",
       "kind": "recurring",
@@ -1044,28 +1205,44 @@
       "energy": "high",
       "booking": "session",
       "visit_status": "unknown",
-      "description": "Bookable family swim sessions with floats and toys; check individual pool timetables.",
+      "description": "Pre-book a family swimming session at Portobello's small pool; check current availability.",
       "sources": [
+        "portobello-swim",
         "family-swim"
       ],
       "min_age_months": null,
       "max_age_months": null,
       "price_from_gbp": null,
       "status": "active",
-      "status_note": null
+      "status_note": null,
+      "occurrences": [
+        {
+          "id": "family-swim-2027-01-03-b9041c2a2644",
+          "start": "2027-01-03T14:00:00Z",
+          "end": "2027-01-03T14:54:00Z",
+          "source": "portobello-swim",
+          "cancelled": false,
+          "location": "Small Pool - Area 1"
+        }
+      ],
+      "schedule_coverage": {
+        "valid_from": "2026-12-30",
+        "valid_until": "2027-01-06",
+        "source": "portobello-swim"
+      }
     },
     {
       "id": "bookbug",
-      "name": "Bookbug at Edinburgh Libraries",
-      "venue_id": null,
+      "name": "Bookbug at Portobello Library",
+      "venue_id": "bookbug-venue",
       "organiser": "Edinburgh Libraries",
       "category": "music",
       "kind": "recurring",
       "setting": "indoor",
       "energy": "calm",
-      "booking": "unknown",
+      "booking": "drop-in",
       "visit_status": "unknown",
-      "description": "Free songs, rhymes and stories for babies and children aged 0\u20134.",
+      "description": "Free songs, rhymes and stories for babies and children aged 0–4.",
       "sources": [
         "bookbug"
       ],
@@ -1073,7 +1250,21 @@
       "max_age_months": 48,
       "price_from_gbp": 0,
       "status": "active",
-      "status_note": null
+      "status_note": null,
+      "weekly": [
+        {
+          "weekday": 2,
+          "start": "10:30",
+          "end": "11:00",
+          "source": "bookbug"
+        },
+        {
+          "weekday": 5,
+          "start": "11:00",
+          "end": "11:30",
+          "source": "bookbug"
+        }
+      ]
     },
     {
       "id": "art-stomps",
@@ -1086,7 +1277,7 @@
       "energy": "moderate",
       "booking": "drop-in",
       "visit_status": "visited",
-      "description": "Free creative workshops exploring sculpture, texture and outdoors; ages 2\u20135.",
+      "description": "Free creative workshops exploring sculpture, texture and outdoors; ages 2–5.",
       "sources": [
         "art-stomps"
       ],
@@ -1197,8 +1388,8 @@
     },
     {
       "id": "baby-sensory",
-      "name": "Baby Sensory Edinburgh City",
-      "venue_id": null,
+      "name": "Baby Sensory at Ocean Terminal",
+      "venue_id": "baby-sensory-ocean-terminal-venue",
       "organiser": "Baby Sensory",
       "category": "sensory",
       "kind": "course",
@@ -1206,15 +1397,25 @@
       "energy": "moderate",
       "booking": "term",
       "visit_status": "unknown",
-      "description": "Sensory play, music and movement for babies aged 0\u201313 months.",
+      "description": "Spring term baby sensory course; check enrolment and holiday breaks.",
       "sources": [
         "baby-sensory"
       ],
-      "min_age_months": 0,
+      "min_age_months": 6,
       "max_age_months": 13,
       "price_from_gbp": null,
       "status": "active",
-      "status_note": null
+      "status_note": "Provider listed a waitlist on 30 December; check enrolment.",
+      "weekly": [
+        {
+          "weekday": 0,
+          "start": "11:15",
+          "end": "12:15",
+          "valid_from": "2027-01-11",
+          "valid_until": "2027-03-29",
+          "source": "baby-sensory"
+        }
+      ]
     },
     {
       "id": "mainly-music",
@@ -1311,7 +1512,7 @@
       "energy": "moderate",
       "booking": "session",
       "visit_status": "not-yet-visited",
-      "description": "Sensory art-making sessions for babies and toddlers aged 0\u20135. Check dates.",
+      "description": "Sensory art-making sessions for babies and toddlers aged 0–5. Check dates.",
       "sources": [
         "printmakers-messy"
       ],
@@ -1362,6 +1563,737 @@
       "description": "Annual festival of theatre, dance, circus, music and storytelling; check individual shows for age suitability and venue.",
       "sources": [
         "imaginate"
+      ]
+    },
+    {
+      "id": "commonwealth-casual-swim",
+      "name": "Casual swimming at Royal Commonwealth Pool",
+      "venue_id": "commonwealth-swim-venue",
+      "organiser": "Edinburgh Leisure",
+      "category": "swimming",
+      "kind": "recurring",
+      "setting": "indoor",
+      "energy": "high",
+      "booking": "drop-in",
+      "visit_status": "unknown",
+      "description": "Teaching pool or explicitly listed 1.25-metre shallow-water casual sessions; check admission rules and suitability.",
+      "sources": [
+        "commonwealth-swim"
+      ],
+      "occurrences": [
+        {
+          "id": "commonwealth-casual-swim-2026-12-30-26b6a339ba4e",
+          "start": "2026-12-30T10:30:00Z",
+          "end": "2026-12-30T15:00:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Main Pool"
+        },
+        {
+          "id": "commonwealth-casual-swim-2027-01-03-4f4188c0a525",
+          "start": "2027-01-03T08:30:00Z",
+          "end": "2027-01-03T14:30:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Main Pool"
+        },
+        {
+          "id": "commonwealth-casual-swim-2027-01-04-ac9e81859d89",
+          "start": "2027-01-04T10:30:00Z",
+          "end": "2027-01-04T14:30:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Main Pool"
+        },
+        {
+          "id": "commonwealth-casual-swim-2027-01-05-cd2745ea15ad",
+          "start": "2027-01-05T10:30:00Z",
+          "end": "2027-01-05T15:00:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Main Pool"
+        }
+      ],
+      "schedule_coverage": {
+        "valid_from": "2026-12-30",
+        "valid_until": "2027-01-06",
+        "source": "commonwealth-swim"
+      }
+    },
+    {
+      "id": "commonwealth-family-swim",
+      "name": "Family Fun Swimming at Royal Commonwealth Pool",
+      "venue_id": "commonwealth-swim-venue",
+      "organiser": "Edinburgh Leisure",
+      "category": "swimming",
+      "kind": "recurring",
+      "setting": "indoor",
+      "energy": "high",
+      "booking": "session",
+      "visit_status": "unknown",
+      "description": "Pre-book a family swimming session in the teaching pool; check current availability.",
+      "sources": [
+        "commonwealth-swim",
+        "family-swim"
+      ],
+      "occurrences": [
+        {
+          "id": "commonwealth-family-swim-2026-12-30-a3f8f4ed97e7",
+          "start": "2026-12-30T09:00:00Z",
+          "end": "2026-12-30T09:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2026-12-30-502872cf3795",
+          "start": "2026-12-30T10:00:00Z",
+          "end": "2026-12-30T10:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2026-12-30-3469f020099c",
+          "start": "2026-12-30T11:00:00Z",
+          "end": "2026-12-30T11:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2026-12-30-77f24fd7c70c",
+          "start": "2026-12-30T12:00:00Z",
+          "end": "2026-12-30T12:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2026-12-30-b2f260b914bc",
+          "start": "2026-12-30T13:00:00Z",
+          "end": "2026-12-30T13:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2026-12-30-418aa4c496be",
+          "start": "2026-12-30T14:00:00Z",
+          "end": "2026-12-30T14:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2026-12-30-b2bb92075024",
+          "start": "2026-12-30T15:00:00Z",
+          "end": "2026-12-30T15:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2026-12-30-9c47fbe04c49",
+          "start": "2026-12-30T16:00:00Z",
+          "end": "2026-12-30T16:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2026-12-30-31780edb57bf",
+          "start": "2026-12-30T17:00:00Z",
+          "end": "2026-12-30T17:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2026-12-30-36dfa29e0159",
+          "start": "2026-12-30T18:00:00Z",
+          "end": "2026-12-30T18:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2026-12-31-f89a3d332792",
+          "start": "2026-12-31T09:00:00Z",
+          "end": "2026-12-31T09:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2026-12-31-28ed24ecc908",
+          "start": "2026-12-31T10:00:00Z",
+          "end": "2026-12-31T10:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2026-12-31-f70b19289540",
+          "start": "2026-12-31T11:00:00Z",
+          "end": "2026-12-31T11:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2026-12-31-792df98cba02",
+          "start": "2026-12-31T12:00:00Z",
+          "end": "2026-12-31T12:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2026-12-31-06267006cf13",
+          "start": "2026-12-31T13:00:00Z",
+          "end": "2026-12-31T13:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-02-042f49154190",
+          "start": "2027-01-02T09:00:00Z",
+          "end": "2027-01-02T09:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-02-77c34c5417aa",
+          "start": "2027-01-02T10:00:00Z",
+          "end": "2027-01-02T10:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-02-f2f568a25631",
+          "start": "2027-01-02T11:00:00Z",
+          "end": "2027-01-02T11:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-02-68f2afe6be93",
+          "start": "2027-01-02T12:00:00Z",
+          "end": "2027-01-02T12:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-02-d6e9151f7093",
+          "start": "2027-01-02T13:00:00Z",
+          "end": "2027-01-02T13:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-02-5c6b65417f13",
+          "start": "2027-01-02T14:00:00Z",
+          "end": "2027-01-02T14:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-02-d1050ff58937",
+          "start": "2027-01-02T15:00:00Z",
+          "end": "2027-01-02T15:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-03-4225a5e67555",
+          "start": "2027-01-03T09:00:00Z",
+          "end": "2027-01-03T09:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-03-100d6ca15dbe",
+          "start": "2027-01-03T10:00:00Z",
+          "end": "2027-01-03T10:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-03-181fc6fb6052",
+          "start": "2027-01-03T11:00:00Z",
+          "end": "2027-01-03T11:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-03-0b0777930b2c",
+          "start": "2027-01-03T12:00:00Z",
+          "end": "2027-01-03T12:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-03-cf471f2a7319",
+          "start": "2027-01-03T13:00:00Z",
+          "end": "2027-01-03T13:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-03-02f5af57b645",
+          "start": "2027-01-03T14:00:00Z",
+          "end": "2027-01-03T14:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-03-e82dbb2cd84f",
+          "start": "2027-01-03T15:00:00Z",
+          "end": "2027-01-03T15:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-03-1f45b0626a9d",
+          "start": "2027-01-03T16:00:00Z",
+          "end": "2027-01-03T16:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-04-abb99b17f5db",
+          "start": "2027-01-04T09:00:00Z",
+          "end": "2027-01-04T09:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-04-64dd366d2649",
+          "start": "2027-01-04T11:00:00Z",
+          "end": "2027-01-04T11:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-04-1bbd65c41c8a",
+          "start": "2027-01-04T12:00:00Z",
+          "end": "2027-01-04T12:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-04-95a79588478b",
+          "start": "2027-01-04T13:00:00Z",
+          "end": "2027-01-04T13:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-04-fc144e0c6bcf",
+          "start": "2027-01-04T14:00:00Z",
+          "end": "2027-01-04T14:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-04-3d1cee9b903e",
+          "start": "2027-01-04T15:00:00Z",
+          "end": "2027-01-04T15:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-04-753f8990ccd6",
+          "start": "2027-01-04T16:00:00Z",
+          "end": "2027-01-04T16:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-04-c391060504d6",
+          "start": "2027-01-04T17:00:00Z",
+          "end": "2027-01-04T17:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-06-99e08eb02e31",
+          "start": "2027-01-06T10:00:00Z",
+          "end": "2027-01-06T10:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-06-22b1a7d92a04",
+          "start": "2027-01-06T11:00:00Z",
+          "end": "2027-01-06T11:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-06-f74dd5d70523",
+          "start": "2027-01-06T12:00:00Z",
+          "end": "2027-01-06T12:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-06-96c9d90139f1",
+          "start": "2027-01-06T13:00:00Z",
+          "end": "2027-01-06T13:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        },
+        {
+          "id": "commonwealth-family-swim-2027-01-06-049f107ddfac",
+          "start": "2027-01-06T14:00:00Z",
+          "end": "2027-01-06T14:54:00Z",
+          "source": "commonwealth-swim",
+          "cancelled": false,
+          "location": "Teaching Pool - Area 1"
+        }
+      ],
+      "schedule_coverage": {
+        "valid_from": "2026-12-30",
+        "valid_until": "2027-01-06",
+        "source": "commonwealth-swim"
+      }
+    },
+    {
+      "id": "baby-sensory-ocean-terminal-0-1230",
+      "name": "Baby Sensory at Ocean Terminal",
+      "venue_id": "baby-sensory-ocean-terminal-venue",
+      "organiser": "Baby Sensory",
+      "category": "sensory",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Spring term baby sensory course; check enrolment and holiday breaks.",
+      "sources": [
+        "baby-sensory"
+      ],
+      "min_age_months": 0,
+      "max_age_months": 6,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null,
+      "weekly": [
+        {
+          "weekday": 0,
+          "start": "12:30",
+          "end": "13:30",
+          "valid_from": "2027-01-11",
+          "valid_until": "2027-03-29",
+          "source": "baby-sensory"
+        }
+      ]
+    },
+    {
+      "id": "baby-sensory-myreside-1-1000",
+      "name": "Baby Sensory at Myreside Pavilion",
+      "venue_id": "baby-sensory-myreside-venue",
+      "organiser": "Baby Sensory",
+      "category": "sensory",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Spring term baby sensory course; check enrolment and holiday breaks.",
+      "sources": [
+        "baby-sensory"
+      ],
+      "min_age_months": 6,
+      "max_age_months": 13,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": "Provider listed a waitlist on 30 December; check enrolment.",
+      "weekly": [
+        {
+          "weekday": 1,
+          "start": "10:00",
+          "end": "11:00",
+          "valid_from": "2027-01-12",
+          "valid_until": "2027-03-30",
+          "source": "baby-sensory"
+        }
+      ]
+    },
+    {
+      "id": "baby-sensory-myreside-1-1115",
+      "name": "Baby Sensory at Myreside Pavilion",
+      "venue_id": "baby-sensory-myreside-venue",
+      "organiser": "Baby Sensory",
+      "category": "sensory",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Spring term baby sensory course; check enrolment and holiday breaks.",
+      "sources": [
+        "baby-sensory"
+      ],
+      "min_age_months": 0,
+      "max_age_months": 6,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null,
+      "weekly": [
+        {
+          "weekday": 1,
+          "start": "11:15",
+          "end": "12:15",
+          "valid_from": "2027-01-12",
+          "valid_until": "2027-03-30",
+          "source": "baby-sensory"
+        }
+      ]
+    },
+    {
+      "id": "baby-sensory-myreside-1-1230",
+      "name": "Baby Sensory at Myreside Pavilion",
+      "venue_id": "baby-sensory-myreside-venue",
+      "organiser": "Baby Sensory",
+      "category": "sensory",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Spring term baby sensory course; check enrolment and holiday breaks.",
+      "sources": [
+        "baby-sensory"
+      ],
+      "min_age_months": 0,
+      "max_age_months": 13,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null,
+      "weekly": [
+        {
+          "weekday": 1,
+          "start": "12:30",
+          "end": "13:30",
+          "valid_from": "2027-01-12",
+          "valid_until": "2027-03-30",
+          "source": "baby-sensory"
+        }
+      ]
+    },
+    {
+      "id": "baby-sensory-marchmont-2-1000",
+      "name": "Baby Sensory at Marchmont St Giles Parish Church",
+      "venue_id": "baby-sensory-marchmont-venue",
+      "organiser": "Baby Sensory",
+      "category": "sensory",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Spring term baby sensory course; check enrolment and holiday breaks.",
+      "sources": [
+        "baby-sensory"
+      ],
+      "min_age_months": 6,
+      "max_age_months": 13,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null,
+      "weekly": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "11:00",
+          "valid_from": "2027-01-13",
+          "valid_until": "2027-03-31",
+          "source": "baby-sensory"
+        }
+      ]
+    },
+    {
+      "id": "baby-sensory-marchmont-2-1115",
+      "name": "Baby Sensory at Marchmont St Giles Parish Church",
+      "venue_id": "baby-sensory-marchmont-venue",
+      "organiser": "Baby Sensory",
+      "category": "sensory",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Spring term baby sensory course; check enrolment and holiday breaks.",
+      "sources": [
+        "baby-sensory"
+      ],
+      "min_age_months": 0,
+      "max_age_months": 6,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null,
+      "weekly": [
+        {
+          "weekday": 2,
+          "start": "11:15",
+          "end": "12:15",
+          "valid_from": "2027-01-13",
+          "valid_until": "2027-03-31",
+          "source": "baby-sensory"
+        }
+      ]
+    },
+    {
+      "id": "baby-sensory-ocean-terminal-2-1415",
+      "name": "Baby Sensory at Ocean Terminal",
+      "venue_id": "baby-sensory-ocean-terminal-venue",
+      "organiser": "Baby Sensory",
+      "category": "sensory",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Spring term baby sensory course; check enrolment and holiday breaks.",
+      "sources": [
+        "baby-sensory"
+      ],
+      "min_age_months": 0,
+      "max_age_months": 13,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null,
+      "weekly": [
+        {
+          "weekday": 2,
+          "start": "14:15",
+          "end": "15:15",
+          "valid_from": "2027-01-13",
+          "valid_until": "2027-03-31",
+          "source": "baby-sensory"
+        }
+      ]
+    },
+    {
+      "id": "baby-sensory-ocean-terminal-3-1000",
+      "name": "Baby Sensory at Ocean Terminal",
+      "venue_id": "baby-sensory-ocean-terminal-venue",
+      "organiser": "Baby Sensory",
+      "category": "sensory",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Spring term baby sensory course; check enrolment and holiday breaks.",
+      "sources": [
+        "baby-sensory"
+      ],
+      "min_age_months": 6,
+      "max_age_months": 13,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null,
+      "weekly": [
+        {
+          "weekday": 3,
+          "start": "10:00",
+          "end": "11:00",
+          "valid_from": "2027-01-14",
+          "valid_until": "2027-04-01",
+          "source": "baby-sensory"
+        }
+      ]
+    },
+    {
+      "id": "baby-sensory-ocean-terminal-3-1115",
+      "name": "Baby Sensory at Ocean Terminal",
+      "venue_id": "baby-sensory-ocean-terminal-venue",
+      "organiser": "Baby Sensory",
+      "category": "sensory",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Spring term baby sensory course; check enrolment and holiday breaks.",
+      "sources": [
+        "baby-sensory"
+      ],
+      "min_age_months": 0,
+      "max_age_months": 6,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": null,
+      "weekly": [
+        {
+          "weekday": 3,
+          "start": "11:15",
+          "end": "12:15",
+          "valid_from": "2027-01-14",
+          "valid_until": "2027-04-01",
+          "source": "baby-sensory"
+        }
+      ]
+    },
+    {
+      "id": "bookbug-piershill",
+      "name": "Bookbug at Piershill Library",
+      "venue_id": "bookbug-piershill-venue",
+      "organiser": "Edinburgh Libraries",
+      "category": "music",
+      "kind": "recurring",
+      "setting": "indoor",
+      "energy": "calm",
+      "booking": "drop-in",
+      "visit_status": "unknown",
+      "description": "Free songs, rhymes and stories for babies and children aged 0–4.",
+      "sources": [
+        "bookbug"
+      ],
+      "min_age_months": 0,
+      "max_age_months": 48,
+      "price_from_gbp": 0,
+      "status": "active",
+      "status_note": null,
+      "weekly": [
+        {
+          "weekday": 2,
+          "start": "14:00",
+          "end": "14:30",
+          "source": "bookbug"
+        }
       ]
     }
   ],
