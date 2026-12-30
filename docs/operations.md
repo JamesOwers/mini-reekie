@@ -1,12 +1,16 @@
 # Operations
 
-The check workflow installs locked dependencies, generates the contract, validates JSON and runs Python/frontend/browser checks. GitHub Pages source should be GitHub Actions. It deploys web/dist only from main.
+Pull requests and manual runs install locked dependencies, generate the contract, validate JSON and run Python, frontend and browser checks. GitHub Pages source should be GitHub Actions. It deploys web/dist only from main.
 
 ## Merging to main
 
 The [active branch ruleset](https://github.com/JamesOwers/mini-reekie/settings/rules/30936992) requires a pull request and the GitHub Actions `checks` job. Keep the branch up to date with main. This can require another CI run after a competing merge, but tests the combination that will land. If the job is renamed, update the rule as part of the migration. Pages deployment runs after merging and is excluded from the gate.
 
 Use squash merge once the required check passes. No separate approving review is required by GitHub. Catalogue review requirements still apply. The bypass list is empty, and force pushes and deletion of the default branch are blocked.
+
+On ordinary protected pushes to main, the workflow skips repeated checks, Chromium setup and tests. It still installs locked dependencies and builds the merged commit from scratch. Only a successful main build can supply the Pages artifact. Forced or unprotected pushes run full checks.
+
+This optimisation depends on the strict PR rules above. GitHub’s protection flag alone cannot tell which rules apply. Restore full checks on push before relaxing those rules or adding a bypass. To retest and redeploy main, manually run Check and deploy Mini Reekie on main.
 
 ## Source monitoring
 
