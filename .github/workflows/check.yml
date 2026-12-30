@@ -21,9 +21,28 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.python-version', 'uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-${{ runner.arch }}-
       - run: uv run --locked just setup
       - run: uv run --locked just check
-      - run: npx --prefix web playwright install --with-deps chromium
+      - name: Restore pinned Playwright browsers
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-ubuntu-24.04-${{ runner.arch }}-${{ hashFiles('web/package-lock.json') }}
+      - name: Install Chromium and verify launch
+        run: |
+          npx --prefix web playwright install chromium
+          if ! (cd web && node --input-type=module -e "import { chromium } from 'playwright'; const browser = await chromium.launch(); await browser.close();"); then
+            npx --prefix web playwright install --with-deps chromium
+            (cd web && node --input-type=module -e "import { chromium } from 'playwright'; const browser = await chromium.launch(); await browser.close();")
+          fi
       - run: uv run --locked just test
       - run: uv run --locked just build
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
