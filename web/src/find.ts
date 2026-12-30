@@ -154,6 +154,31 @@ export function diverse<T extends { category: string }>(items: T[], max: number)
   return chosen;
 }
 
+export const recommendationBatchSize = 6;
+
+/**
+ * Keep every matching idea in a stable, duplicate-free order. With a location,
+ * shuffle the featured idea within the nearest mapped batch; retain distance
+ * order for the alternatives.
+ */
+export function recommendationOrder<T extends { category: string }>(
+  items: T[],
+  shuffle: number,
+  distance?: (item: T) => number,
+): T[] {
+  if (distance) {
+    const ranked = items.map((item) => ({ item, km: distance(item) })).sort((a, b) => a.km - b.km);
+    const nearby = ranked.filter(({ km }) => Number.isFinite(km)).slice(0, recommendationBatchSize);
+    if (nearby.length) {
+      const featured = nearby[shuffle % nearby.length]!.item;
+      return [featured, ...ranked.filter(({ item }) => item !== featured).map(({ item }) => item)];
+    }
+  }
+  const offset = shuffle % Math.max(items.length, 1);
+  const rotated = [...items.slice(offset), ...items.slice(0, offset)];
+  return diverse(rotated, items.length);
+}
+
 export function distanceKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
   const rad = Math.PI / 180;
   const x = Math.sin(((b.lat - a.lat) * rad) / 2) ** 2;
