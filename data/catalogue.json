@@ -775,6 +775,13 @@
       "reviewed": "2026-12-31",
       "evidence": "Lists the New Street harbour play area as free entry and describes sand in visitor reviews.",
       "monitor": false
+    },
+    {
+      "id": "fisherrow-playground-curator-map",
+      "url": "https://maps.app.goo.gl/UipxvdvpN6uiAchC6?g_st=ic",
+      "reviewed": "2026-12-31",
+      "evidence": "Curator supplied the exact playground map link; coordinates not yet extracted.",
+      "monitor": false
     }
   ],
   "venues": [
@@ -1962,7 +1969,8 @@
       "longitude": null,
       "sources": [
         "fisherrow-playground",
-        "fisherrow-playground-listing"
+        "fisherrow-playground-listing",
+        "fisherrow-playground-curator-map"
       ]
     }
   ],
