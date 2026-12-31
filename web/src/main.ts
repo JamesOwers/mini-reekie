@@ -652,6 +652,11 @@ $('shuffle').addEventListener('click', () => {
   else shuffle += 1;
   render();
 });
+$('shuffle').addEventListener('keydown', (event) => {
+  if (event.key !== ' ') return;
+  event.preventDefault();
+  if (!event.repeat) $<HTMLButtonElement>('shuffle').click();
+});
 $('load-more').addEventListener('click', () => appendMore(true));
 const searchInput = $<HTMLInputElement>('map-search');
 searchInput.addEventListener('input', () => {
