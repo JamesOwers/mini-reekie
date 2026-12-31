@@ -206,6 +206,12 @@
       "monitor": false
     },
     {
+      "id": "straiton-google-map",
+      "url": "https://www.google.com/maps/place/18-+UK,+Straiton+Place+Park,+18-+UK,+49+Promenade,+Portobello,+Edinburgh+EH15+2BA/@55.9543761,-3.109514,16z/data=!4m6!3m5!1s0x4887b9b1ba9c9cff:0x2815955c480c132f!8m2!3d55.9543761!4d-3.109514!16s%2Fg%2F11b7y9h6dw",
+      "reviewed": "2026-12-31",
+      "evidence": "Curator supplied Google Maps place coordinates for the playground, correcting the marker across the road."
+    },
+    {
       "id": "straiton-map",
       "url": "https://www.edinburghoutdoors.org.uk/directory-record/142/straiton-place-park",
       "reviewed": "2026-12-30",
@@ -1217,11 +1223,12 @@
       "name": "Straiton Place Park",
       "area": "Portobello",
       "address": "Straiton Place, Edinburgh",
-      "latitude": 55.953859,
-      "longitude": -3.109876,
+      "latitude": 55.9543761,
+      "longitude": -3.109514,
       "sources": [
         "straiton-place",
-        "straiton-map"
+        "straiton-map",
+        "straiton-google-map"
       ]
     },
     {
