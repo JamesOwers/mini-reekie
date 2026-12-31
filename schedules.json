@@ -126,15 +126,6 @@
       "commonwealth-casual-swim": [
         {
           "cancelled": false,
-          "end": "2026-12-30T15:00:00Z",
-          "festival_edition_id": null,
-          "id": "commonwealth-casual-swim-2026-12-30-26b6a339ba4e",
-          "location": "Main Pool",
-          "source": "commonwealth-swim",
-          "start": "2026-12-30T10:30:00Z"
-        },
-        {
-          "cancelled": false,
           "end": "2027-01-03T14:30:00Z",
           "festival_edition_id": null,
           "id": "commonwealth-casual-swim-2027-01-03-4f4188c0a525",
@@ -162,96 +153,6 @@
         }
       ],
       "commonwealth-family-swim": [
-        {
-          "cancelled": false,
-          "end": "2026-12-30T09:54:00Z",
-          "festival_edition_id": null,
-          "id": "commonwealth-family-swim-2026-12-30-a3f8f4ed97e7",
-          "location": "Teaching Pool - Area 1",
-          "source": "commonwealth-swim",
-          "start": "2026-12-30T09:00:00Z"
-        },
-        {
-          "cancelled": false,
-          "end": "2026-12-30T10:54:00Z",
-          "festival_edition_id": null,
-          "id": "commonwealth-family-swim-2026-12-30-502872cf3795",
-          "location": "Teaching Pool - Area 1",
-          "source": "commonwealth-swim",
-          "start": "2026-12-30T10:00:00Z"
-        },
-        {
-          "cancelled": false,
-          "end": "2026-12-30T11:54:00Z",
-          "festival_edition_id": null,
-          "id": "commonwealth-family-swim-2026-12-30-3469f020099c",
-          "location": "Teaching Pool - Area 1",
-          "source": "commonwealth-swim",
-          "start": "2026-12-30T11:00:00Z"
-        },
-        {
-          "cancelled": false,
-          "end": "2026-12-30T12:54:00Z",
-          "festival_edition_id": null,
-          "id": "commonwealth-family-swim-2026-12-30-77f24fd7c70c",
-          "location": "Teaching Pool - Area 1",
-          "source": "commonwealth-swim",
-          "start": "2026-12-30T12:00:00Z"
-        },
-        {
-          "cancelled": false,
-          "end": "2026-12-30T13:54:00Z",
-          "festival_edition_id": null,
-          "id": "commonwealth-family-swim-2026-12-30-b2f260b914bc",
-          "location": "Teaching Pool - Area 1",
-          "source": "commonwealth-swim",
-          "start": "2026-12-30T13:00:00Z"
-        },
-        {
-          "cancelled": false,
-          "end": "2026-12-30T14:54:00Z",
-          "festival_edition_id": null,
-          "id": "commonwealth-family-swim-2026-12-30-418aa4c496be",
-          "location": "Teaching Pool - Area 1",
-          "source": "commonwealth-swim",
-          "start": "2026-12-30T14:00:00Z"
-        },
-        {
-          "cancelled": false,
-          "end": "2026-12-30T15:54:00Z",
-          "festival_edition_id": null,
-          "id": "commonwealth-family-swim-2026-12-30-b2bb92075024",
-          "location": "Teaching Pool - Area 1",
-          "source": "commonwealth-swim",
-          "start": "2026-12-30T15:00:00Z"
-        },
-        {
-          "cancelled": false,
-          "end": "2026-12-30T16:54:00Z",
-          "festival_edition_id": null,
-          "id": "commonwealth-family-swim-2026-12-30-9c47fbe04c49",
-          "location": "Teaching Pool - Area 1",
-          "source": "commonwealth-swim",
-          "start": "2026-12-30T16:00:00Z"
-        },
-        {
-          "cancelled": false,
-          "end": "2026-12-30T17:54:00Z",
-          "festival_edition_id": null,
-          "id": "commonwealth-family-swim-2026-12-30-31780edb57bf",
-          "location": "Teaching Pool - Area 1",
-          "source": "commonwealth-swim",
-          "start": "2026-12-30T17:00:00Z"
-        },
-        {
-          "cancelled": false,
-          "end": "2026-12-30T18:54:00Z",
-          "festival_edition_id": null,
-          "id": "commonwealth-family-swim-2026-12-30-36dfa29e0159",
-          "location": "Teaching Pool - Area 1",
-          "source": "commonwealth-swim",
-          "start": "2026-12-30T18:00:00Z"
-        },
         {
           "cancelled": false,
           "end": "2026-12-31T09:54:00Z",
@@ -551,9 +452,11 @@
         }
       ]
     },
-    "valid_from": "2026-12-30",
-    "valid_until": "2027-01-06"
+    "valid_from": "2026-12-31",
+    "valid_until": "2027-01-07"
   },
+  "failed_pools": [],
+  "pool_report_digest": "1639c0ea9ad4fa2581fbfd28b576362092344a5c23e01515292350c7aafbefea",
   "portobello-swim": {
     "activities": {
       "family-swim": [
