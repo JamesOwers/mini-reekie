@@ -482,6 +482,18 @@
       "reviewed": "2026-12-31",
       "evidence": "Venue is near bus stops served by routes 26, 45 and 19.",
       "monitor": false
+    },
+    {
+      "id": "bellfield-bunny-hops-events",
+      "url": "https://www.bellfield.scot/events",
+      "reviewed": "2026-12-31",
+      "evidence": "Bunny Hops term announcement gives Monday 10:00–10:45 in Small Hall; weekly classes page gives 10:00–11:00. Confirm current end time and next term with coach."
+    },
+    {
+      "id": "edinburgh-judo-community",
+      "url": "https://www.edinburghjudo.com/schools",
+      "reviewed": "2026-12-31",
+      "evidence": "Portobello community classes take place on Tuesdays during term time, with advance booking via BookWhen."
     }
   ],
   "venues": [
@@ -3138,6 +3150,98 @@
           "valid_from": "2027-05-26",
           "valid_until": "2027-06-29",
           "source": "busy-bees-bellfield"
+        }
+      ]
+    },
+    {
+      "venue_id": "monkey-music-venue",
+      "category": "active",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "high",
+      "booking": "term",
+      "visit_status": "unknown",
+      "price_from_gbp": null,
+      "status": "active",
+      "id": "bunny-hops-bellfield",
+      "name": "Bunny Hops preschool basketball",
+      "organiser": "Bunny Hops",
+      "description": "Preschool basketball in Bellfield's Small Hall. Contact the coach to arrange a place.",
+      "sources": [
+        "bellfield-classes",
+        "bellfield-hosts",
+        "bellfield-bunny-hops-events"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "status_note": "Monday 10:00; Bellfield lists conflicting finish times of 10:45 and 11:00. Confirm current term, precise ages and fees with coachcampbell.m@gmail.com."
+    },
+    {
+      "venue_id": "monkey-music-venue",
+      "category": "active",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "high",
+      "booking": "term",
+      "visit_status": "unknown",
+      "price_from_gbp": null,
+      "status": "active",
+      "id": "porty-judo-bellfield",
+      "name": "Porty Judo (ages 4–7)",
+      "organiser": "Edinburgh Judo",
+      "description": "Junior judo in Bellfield's Large Hall, taught by Nick Thwaites.",
+      "sources": [
+        "bellfield-classes",
+        "bellfield-hosts",
+        "edinburgh-judo-community",
+        "edinburgh-school-terms"
+      ],
+      "provider_age": {
+        "min_months": 48,
+        "max_months": 95,
+        "source": "bellfield-classes"
+      },
+      "status_note": "Tuesday 16:00–16:45 during term time. Confirm enrolment, fees and age grouping with porty@edinburghjudo.com.",
+      "weekly": [
+        {
+          "weekday": 1,
+          "start": "16:00",
+          "end": "16:45",
+          "valid_from": "2027-01-06",
+          "valid_until": "2027-02-12",
+          "source": "bellfield-classes"
+        },
+        {
+          "weekday": 1,
+          "start": "16:00",
+          "end": "16:45",
+          "valid_from": "2027-02-22",
+          "valid_until": "2027-04-02",
+          "source": "bellfield-classes"
+        },
+        {
+          "weekday": 1,
+          "start": "16:00",
+          "end": "16:45",
+          "valid_from": "2027-04-20",
+          "valid_until": "2027-05-03",
+          "source": "bellfield-classes"
+        },
+        {
+          "weekday": 1,
+          "start": "16:00",
+          "end": "16:45",
+          "valid_from": "2027-05-05",
+          "valid_until": "2027-05-24",
+          "source": "bellfield-classes"
+        },
+        {
+          "weekday": 1,
+          "start": "16:00",
+          "end": "16:45",
+          "valid_from": "2027-05-26",
+          "valid_until": "2027-06-29",
+          "source": "bellfield-classes"
         }
       ]
     }
