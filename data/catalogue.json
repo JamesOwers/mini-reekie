@@ -439,6 +439,49 @@
       "url": "https://www.edinburghleisure.co.uk/venues/royal-commonwealth-pool/",
       "reviewed": "2026-12-31",
       "evidence": "Clambers closes to general visitors at 15:30 on Tuesdays before its additional support needs session."
+    },
+    {
+      "id": "busy-bees-bellfield",
+      "url": "https://www.bellfield.scot/events",
+      "reviewed": "2026-12-31",
+      "evidence": "Parent/carer group, Tuesday 10:00–12:00 during school terms; toys for babies through age five; £3.50 per family."
+    },
+    {
+      "id": "busy-bees-council",
+      "url": "https://www.edinburgh.gov.uk/family-activities/parent-toddler-groups",
+      "reviewed": "2026-12-31",
+      "evidence": "Council lists Tuesday 10:00–12:00 in the large hall and £3 per family, conflicting with Bellfield's £3.50 listing."
+    },
+    {
+      "id": "bellfield-classes",
+      "url": "https://www.bellfield.scot/class",
+      "reviewed": "2026-12-31",
+      "evidence": "Weekly classes include Busy Bees, Monkey Music, preschool basketball and judo from age four."
+    },
+    {
+      "id": "bellfield-hosts",
+      "url": "https://www.bellfield.scot/classhost",
+      "reviewed": "2026-12-31",
+      "evidence": "Busy Bees contact is Tammie Allan, busybeesbellfield@gmail.com."
+    },
+    {
+      "id": "bellfield-address",
+      "url": "https://actionporty.com/projects/bellfield/",
+      "reviewed": "2026-12-31",
+      "evidence": "Action Porty operates Bellfield at 16A and 16B Bellfield Street, EH15 2BP."
+    },
+    {
+      "id": "edinburgh-school-terms",
+      "url": "https://www.edinburgh.gov.uk/schools/term-dates",
+      "reviewed": "2026-12-31",
+      "evidence": "Published Edinburgh school term dates and holiday exclusions for 2026/27; used to bound expected term-time sessions."
+    },
+    {
+      "id": "bellfield-transport",
+      "url": "https://www.volunteeredinburgh.org.uk/volunteer/find-opportunities/bellfield-garden-group-16015/",
+      "reviewed": "2026-12-31",
+      "evidence": "Venue is near bus stops served by routes 26, 45 and 19.",
+      "monitor": false
     }
   ],
   "venues": [
@@ -1023,14 +1066,17 @@
     },
     {
       "id": "monkey-music-venue",
-      "name": "Monkey Music at Bellfield",
+      "name": "Bellfield",
       "area": "Portobello",
       "address": "16A&B Bellfield Street, Edinburgh EH15 2BP",
       "latitude": 55.9522,
       "longitude": -3.10859,
       "sources": [
         "monkey-music",
-        "monkey-music-venue-location"
+        "monkey-music-venue-location",
+        "bellfield-address",
+        "bellfield-classes",
+        "bellfield-transport"
       ]
     },
     {
@@ -3022,6 +3068,76 @@
           "start": "14:00",
           "end": "14:30",
           "source": "bookbug"
+        }
+      ]
+    },
+    {
+      "id": "busy-bees-bellfield",
+      "name": "Busy Bees at Bellfield",
+      "venue_id": "monkey-music-venue",
+      "organiser": "Busy Bees Bellfield",
+      "category": "social",
+      "kind": "recurring",
+      "setting": "indoor",
+      "energy": "unknown",
+      "booking": "unknown",
+      "visit_status": "unknown",
+      "description": "Parent and carer toddler group with toys for babies and preschool children and hot drinks for adults.",
+      "sources": [
+        "busy-bees-bellfield",
+        "busy-bees-council",
+        "bellfield-classes",
+        "bellfield-hosts",
+        "edinburgh-school-terms"
+      ],
+      "provider_age": {
+        "min_months": 0,
+        "max_months": 60,
+        "source": "busy-bees-bellfield"
+      },
+      "price_from_gbp": 3.5,
+      "status": "active",
+      "status_note": "£3.50 per family according to Bellfield. School term time only; expected dates follow Edinburgh pupil term dates, not individually confirmed. Check booking and availability with the group.",
+      "weekly": [
+        {
+          "weekday": 1,
+          "start": "10:00",
+          "end": "12:00",
+          "valid_from": "2027-01-06",
+          "valid_until": "2027-02-12",
+          "source": "busy-bees-bellfield"
+        },
+        {
+          "weekday": 1,
+          "start": "10:00",
+          "end": "12:00",
+          "valid_from": "2027-02-22",
+          "valid_until": "2027-04-02",
+          "source": "busy-bees-bellfield"
+        },
+        {
+          "weekday": 1,
+          "start": "10:00",
+          "end": "12:00",
+          "valid_from": "2027-04-20",
+          "valid_until": "2027-05-03",
+          "source": "busy-bees-bellfield"
+        },
+        {
+          "weekday": 1,
+          "start": "10:00",
+          "end": "12:00",
+          "valid_from": "2027-05-05",
+          "valid_until": "2027-05-24",
+          "source": "busy-bees-bellfield"
+        },
+        {
+          "weekday": 1,
+          "start": "10:00",
+          "end": "12:00",
+          "valid_from": "2027-05-26",
+          "valid_until": "2027-06-29",
+          "source": "busy-bees-bellfield"
         }
       ]
     }
