@@ -629,7 +629,11 @@ function enableMobileMapGestures(target: L.Map): void {
   let moved = false;
   let second: { point: L.Point; zoom: number; anchor: L.LatLng } | null = null;
   let pair: { points: L.Point[]; time: number } | null = null;
-  const point = (touch: Touch) => L.point(touch.clientX - container.getBoundingClientRect().left - container.clientLeft, touch.clientY - container.getBoundingClientRect().top - container.clientTop);
+  const point = (touch: Touch) =>
+    L.point(
+      touch.clientX - container.getBoundingClientRect().left - container.clientLeft,
+      touch.clientY - container.getBoundingClientRect().top - container.clientTop,
+    );
   const interactive = (event: TouchEvent) =>
     event.target instanceof Element &&
     Boolean(event.target.closest('.leaflet-control, .leaflet-marker-icon, .leaflet-popup'));
@@ -669,7 +673,11 @@ function enableMobileMapGestures(target: L.Map): void {
   container.addEventListener(
     'touchmove',
     (event) => {
-      if (pair && (event.touches.length !== 2 || Array.from(event.touches, point).some((p, i) => p.distanceTo(pair!.points[i]) > 10))) {
+      if (
+        pair &&
+        (event.touches.length !== 2 ||
+          Array.from(event.touches, point).some((p, i) => p.distanceTo(pair!.points[i]) > 10))
+      ) {
         pair = null;
       }
       if (!start || event.touches.length !== 1) return;
