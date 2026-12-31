@@ -32,6 +32,31 @@ export function matchesSearch(activity: Activity, venue: Venue | undefined, quer
     .every((word) => searchable.includes(word));
 }
 
+type AgeBand = { min_months?: number | null; max_months?: number | null };
+
+export function recommendedAge(activity: Activity): AgeBand | undefined {
+  if (activity.practical_age) return activity.practical_age;
+  if (activity.provider_age) return activity.provider_age;
+  if (activity.min_age_months == null && activity.max_age_months == null) return;
+  return { min_months: activity.min_age_months, max_months: activity.max_age_months };
+}
+
+function includesAge(band: AgeBand | null | undefined, months: number): boolean {
+  return months >= (band?.min_months ?? 0) && months <= (band?.max_months ?? Infinity);
+}
+
+export function ageText({ min_months: min, max_months: max }: AgeBand): string {
+  if (min != null && max != null && min % 12 === 0 && max % 12 === 11) {
+    const first = min / 12;
+    const last = Math.floor(max / 12);
+    if (first !== last) return first + '–' + last + ' years';
+  }
+  const fmt = (months: number) => (months >= 12 && months % 12 === 0 ? months / 12 + 'y' : months + 'm');
+  if (min == null) return max == null ? 'Check with provider' : 'Up to ' + fmt(max);
+  if (max == null) return min === 0 ? 'From birth' : fmt(min) + '+';
+  return fmt(min) + '–' + fmt(max);
+}
+
 export function matches(activity: Activity, venue: Venue | undefined, filters: Filters): boolean {
   if (filters.visited && activity.visit_status !== 'visited') return false;
   if (filters.category && activity.category !== filters.category) return false;
@@ -39,8 +64,8 @@ export function matches(activity: Activity, venue: Venue | undefined, filters: F
   if (filters.area && venue?.area !== filters.area) return false;
   if (filters.age) {
     const age = Number(filters.age);
-    if (activity.min_age_months != null && age < activity.min_age_months) return false;
-    if (activity.max_age_months != null && age > activity.max_age_months) return false;
+    if (!includesAge(activity.admission_age, age)) return false;
+    if (!includesAge(recommendedAge(activity), age)) return false;
   }
   if (filters.budget && (activity.price_from_gbp == null || activity.price_from_gbp > Number(filters.budget)))
     return false;

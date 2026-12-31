@@ -8,3 +8,12 @@
 - Personal reviews and star ratings are supplied by the curator. Never guess stars from comments. Only confirmed first-hand activities get the personally tried marker; separate partial visits and unvisited options.
 - Do not publish children's photos, names, home locations, private schedules or personal data. Use only authorized images with recorded attribution.
 - Validate geocodes against a source and avoid precise coordinates inferred from an area. Map only verified pins. Record accessibility from evidence.
+
+## Age suitability
+
+Record inclusive bounds in completed months. For example, ages 3–12 cover months 36 through 155. Omit a bound for an open end and omit the range when unknown.
+
+- Use `practical_age` for dated, first-hand curator guidance with a note.
+- Use `provider_age` for recommended ages and `admission_age` for mandatory limits. Link each claim to an activity source.
+- Filter by practical ages first, then provider guidance, then the existing unverified `min_age_months` and `max_age_months`. Keep unknowns visible. Always apply admission limits independently.
+- When verifying a legacy range, preserve the evidence and replace it with the appropriate sourced claim. Never infer an admission rule from a recommendation.

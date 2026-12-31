@@ -41,3 +41,19 @@ def test_fingerprint() -> None:
         "<p>Open 9am</p><script>b</script>"
     )
     assert fingerprint("<p>Open 9am</p>") != fingerprint("<p>Open 10am</p>")
+
+
+def test_age_evidence() -> None:
+    """Keep suitability independent from admission and reject invalid evidence."""
+    park = next(item for item in load_catalogue().activities if item.id == "weehailes")
+    assert park.practical_age and park.practical_age.min_months == 12
+    assert park.provider_age and park.provider_age.min_months == 36
+    assert park.admission_age and park.admission_age.max_months == 191
+    for invalid in (
+        {"provider_age": {"source": "missing", "min_months": 3}},
+        {"admission_age": {"source": "weehailes"}},
+        {"provider_age": {"source": "weehailes", "min_months": 20, "max_months": 10}},
+        {"visit_status": "unknown"},
+    ):
+        with pytest.raises(ValidationError):
+            Activity.model_validate({**park.model_dump(), **invalid})

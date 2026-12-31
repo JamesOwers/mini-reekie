@@ -10,7 +10,7 @@
       "id": "weehailes",
       "url": "https://www.nts.org.uk/visit/places/newhailes/highlights/weehailes-playpark",
       "reviewed": "2026-12-30",
-      "evidence": "Outdoor adventure playground, designed for ages 3–12."
+      "evidence": "The playpark is designed for ages 3–12. Children aged 0–15 are admitted with a responsible adult aged 16 or over."
     },
     {
       "id": "nobles",
@@ -847,12 +847,25 @@
       "energy": "high",
       "booking": "unknown",
       "visit_status": "visited",
-      "description": "Outdoor adventure playground, designed for ages 3–12.",
+      "description": "An outdoor adventure playground inspired by Newhailes House.",
       "sources": [
         "weehailes"
       ],
-      "min_age_months": 36,
-      "max_age_months": 144,
+      "practical_age": {
+        "min_months": 12,
+        "recorded": "2026-12-30",
+        "note": "There’s something for one-year-olds in the adventure playground, and more to do in the Newhailes courtyard."
+      },
+      "provider_age": {
+        "min_months": 36,
+        "max_months": 155,
+        "source": "weehailes"
+      },
+      "admission_age": {
+        "min_months": 0,
+        "max_months": 191,
+        "source": "weehailes"
+      },
       "price_from_gbp": null,
       "status": "active",
       "status_note": null

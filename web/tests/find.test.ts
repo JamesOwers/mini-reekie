@@ -95,3 +95,32 @@ describe('verified schedule windows', () => {
     expect(timing(weekly, 'today', new Date('2027-01-06T09:00:00Z'))).toBe('exclude');
   });
 });
+
+describe('age suitability', () => {
+  const listed = { ...activity, min_age_months: 48, max_age_months: 72 };
+  const provider = { ...listed, provider_age: { min_months: 36, max_months: 155, source: 's' } };
+  const park = {
+    ...provider,
+    practical_age: { min_months: 12, recorded: '2026-12-30', note: 'Toddler play' },
+    admission_age: { min_months: 0, max_months: 191, source: 's' },
+  };
+  const accepts = (item: Activity, age: string) => matches(item, undefined, { ...defaults, age });
+
+  it('prefers first-hand ages, then provider guidance, then unverified ages', () => {
+    expect(accepts(park, '30')).toBe(true);
+    expect(accepts(park, '6')).toBe(false);
+    expect(accepts(provider, '30')).toBe(false);
+    expect(accepts(provider, '42')).toBe(true);
+    expect(accepts(listed, '42')).toBe(false);
+    expect(accepts(activity, '42')).toBe(true);
+  });
+
+  it('enforces admission limits even for open-ended recommendations', () => {
+    expect(accepts(park, '191')).toBe(true);
+    expect(accepts(park, '192')).toBe(false);
+    const restricted = { ...park, admission_age: { min_months: 36, source: 's' } };
+    expect(accepts(restricted, '30')).toBe(false);
+    expect(accepts(restricted, '36')).toBe(true);
+    expect(accepts(restricted, '')).toBe(true);
+  });
+});

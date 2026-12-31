@@ -96,6 +96,35 @@ class FestivalEdition(Record):
     sources: list[str]
 
 
+class AgeRange(Record):
+    """Inclusive ages in completed months. Omit a bound for an open end."""
+
+    min_months: int | None = Field(default=None, ge=0)
+    max_months: int | None = Field(default=None, ge=0)
+
+    @model_validator(mode="after")
+    def validate_bounds(self) -> "AgeRange":
+        """Require at least one bound and a non-empty range."""
+        if self.min_months is None and self.max_months is None:
+            raise ValueError("Omit unknown age ranges")
+        if self.max_months is not None and self.max_months < (self.min_months or 0):
+            raise ValueError("Age interval inverted")
+        return self
+
+
+class ProviderAge(AgeRange):
+    """Age claim backed by a listed provider source."""
+
+    source: str
+
+
+class PracticalAge(AgeRange):
+    """First-hand guidance from the Mini Reekie curator."""
+
+    recorded: date
+    note: str = Field(min_length=1)
+
+
 class Activity(Record):
     """An activity or standing attraction with claim-level sources."""
 
@@ -110,6 +139,9 @@ class Activity(Record):
     booking: Booking = "unknown"
     min_age_months: int | None = Field(default=None, ge=0)
     max_age_months: int | None = Field(default=None, ge=0)
+    practical_age: PracticalAge | None = None
+    provider_age: ProviderAge | None = None
+    admission_age: ProviderAge | None = None
     price_from_gbp: float | None = Field(default=None, ge=0)
     visit_status: VisitStatus
     review: Review | None = None
@@ -130,6 +162,11 @@ class Activity(Record):
             and self.min_age_months > self.max_age_months
         ):
             raise ValueError("Age interval inverted")
+        for claim in (self.provider_age, self.admission_age):
+            if claim and claim.source not in self.sources:
+                raise ValueError("Missing provider age source")
+        if self.practical_age and self.visit_status not in ("visited", "partly-visited"):
+            raise ValueError("Practical ages require first-hand experience")
         if self.review and self.visit_status not in ("visited", "partly-visited"):
             raise ValueError("Only experienced activities can have a personal review")
         return self
