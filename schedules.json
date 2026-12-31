@@ -570,15 +570,6 @@
       "portobello-swim": [
         {
           "cancelled": false,
-          "end": "2027-01-03T09:45:00Z",
-          "festival_edition_id": null,
-          "id": "portobello-swim-2027-01-03-8fd045278412",
-          "location": "Small Pool",
-          "source": "portobello-swim",
-          "start": "2027-01-03T09:00:00Z"
-        },
-        {
-          "cancelled": false,
           "end": "2027-01-03T16:45:00Z",
           "festival_edition_id": null,
           "id": "portobello-swim-2027-01-03-23fa2d2527e8",
@@ -588,21 +579,12 @@
         },
         {
           "cancelled": false,
-          "end": "2027-01-04T10:00:00Z",
+          "end": "2027-01-04T10:50:00Z",
           "festival_edition_id": null,
-          "id": "portobello-swim-2027-01-04-9b65e9ed7aa7",
+          "id": "portobello-swim-2027-01-04-01a36a9de4c7",
           "location": "Small Pool",
           "source": "portobello-swim",
-          "start": "2027-01-04T07:00:00Z"
-        },
-        {
-          "cancelled": false,
-          "end": "2027-01-04T13:55:00Z",
-          "festival_edition_id": null,
-          "id": "portobello-swim-2027-01-04-a3f81db1e313",
-          "location": "Small Pool",
-          "source": "portobello-swim",
-          "start": "2027-01-04T13:00:00Z"
+          "start": "2027-01-04T09:00:00Z"
         },
         {
           "cancelled": false,
@@ -624,16 +606,7 @@
         },
         {
           "cancelled": false,
-          "end": "2027-01-05T08:00:00Z",
-          "festival_edition_id": null,
-          "id": "portobello-swim-2027-01-05-01af55b0c1cc",
-          "location": "Small Pool",
-          "source": "portobello-swim",
-          "start": "2027-01-05T07:00:00Z"
-        },
-        {
-          "cancelled": false,
-          "end": "2027-01-05T12:50:00Z",
+          "end": "2027-01-05T12:55:00Z",
           "festival_edition_id": null,
           "id": "portobello-swim-2027-01-05-b3689c816d2f",
           "location": "Small Pool",
@@ -651,16 +624,7 @@
         },
         {
           "cancelled": false,
-          "end": "2027-01-06T08:00:00Z",
-          "festival_edition_id": null,
-          "id": "portobello-swim-2027-01-06-41656b54a552",
-          "location": "Small Pool",
-          "source": "portobello-swim",
-          "start": "2027-01-06T07:00:00Z"
-        },
-        {
-          "cancelled": false,
-          "end": "2027-01-06T18:00:00Z",
+          "end": "2027-01-06T17:55:00Z",
           "festival_edition_id": null,
           "id": "portobello-swim-2027-01-06-bc698675d948",
           "location": "Small Pool",
@@ -678,7 +642,7 @@
         }
       ]
     },
-    "valid_from": "2026-12-30",
-    "valid_until": "2027-01-06"
+    "valid_from": "2026-12-31",
+    "valid_until": "2027-01-07"
   }
 }
