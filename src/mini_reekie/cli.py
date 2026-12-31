@@ -1,12 +1,19 @@
 """Installable Cyclopts command line."""
 
+from datetime import datetime
 from pathlib import Path
 
 from cyclopts import App
 
 from mini_reekie.catalogue import generate as generate_catalogue
 from mini_reekie.catalogue import load_catalogue
-from mini_reekie.schedules import approve_pool_schedule, review_observations
+from mini_reekie.schedules import (
+    LONDON,
+    approve_pool_schedule,
+    pool_review,
+    read_pool,
+    review_observations,
+)
 from mini_reekie.watch import refresh_sources
 
 app = App(name="mini-reekie")
@@ -41,6 +48,19 @@ def refresh(*, state: Path, summary: Path) -> None:
 def review_schedules(*, observations: Path, state: Path, summary: Path) -> None:
     """Validate public schedule observations and queue proposed changes."""
     review_observations(observations, state, summary)
+
+
+@app.command(name="pool-review")
+def pool_review_command(
+    *, source: str, state: Path, catalogue: Path = Path("data/catalogue.json")
+) -> str:
+    """Preview one pool against the published catalogue without writing changes."""
+    schedule = read_pool(source, state)
+    today = datetime.now(LONDON).date()
+    if schedule.valid_until < today:
+        raise ValueError("Observation expired")
+    report = pool_review(load_catalogue(catalogue), source, schedule, today)
+    return report or f"No changes for {source} through {schedule.valid_until}."
 
 
 @app.command
