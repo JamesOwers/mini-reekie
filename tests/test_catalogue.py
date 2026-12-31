@@ -8,7 +8,7 @@ from pydantic import ValidationError
 
 from mini_reekie.catalogue import load_catalogue
 from mini_reekie.models import Activity, OpeningRule, Venue
-from mini_reekie.watch import fingerprint, hours_reminders
+from mini_reekie.watch import course_reminders, fingerprint, hours_reminders
 
 
 def test_canonical_catalogue() -> None:
@@ -134,3 +134,21 @@ def test_cross_venue_groups() -> None:
         a.provider_id for a in sessions
     }
     assert {"bookbug-venue", "central-library"} <= {a.venue_id for a in sessions}
+
+
+def test_course_review_cycle() -> None:
+    """A shared timetable prompts once, then resets on actual editorial review."""
+    catalogue = load_catalogue()
+    source = next(s for s in catalogue.sources if s.id == "merbabies-swimphony")
+    source.reviewed = date(2027, 1, 1)
+    catalogue.sources = [source]
+    state: dict[str, str] = {}
+    assert not course_reminders(catalogue, state, date(2027, 1, 30))
+    assert len(course_reminders(catalogue, state, date(2027, 1, 31))) == 1
+    assert not course_reminders(catalogue, state, date(2027, 2, 1))
+    source.reviewed = date(2027, 2, 1)
+    assert len(course_reminders(catalogue, state, date(2027, 3, 3))) == 1
+    for activity in catalogue.activities:
+        for slot in activity.weekly:
+            slot.valid_until = date(2027, 5, 1)
+    assert not course_reminders(catalogue, {}, date(2027, 4, 1))

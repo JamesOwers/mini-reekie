@@ -41,3 +41,12 @@ Choose Any time to include term courses and sessions outside today's schedule.
 Keep the venue, evidence and timetable on each listing. Groups have no map pin.
 When reviewing daily source changes, match the provider, programme and venue
 before updating an existing schedule. Keep the listing ID for shared links.
+
+## Weekly lessons without published term dates
+
+Keep one listing per programme and pool. Use the weekly slot's optional `label`
+for the class level and age guidance. Leave unpublished term boundaries unset.
+The daily refresh requests a review once a timetable source is 30 days old,
+even if a dynamic booking page has the same HTML. Open the provider's booking
+calendar, expand the days at each pool, and compare levels and times before
+advancing the source's `reviewed` date. Ignore fluctuating seat counts.

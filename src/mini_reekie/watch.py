@@ -79,6 +79,30 @@ def hours_reminders(catalogue: Catalogue, state: dict[str, str], today: date) ->
     return messages
 
 
+def course_reminders(catalogue: Catalogue, state: dict[str, str], today: date) -> list[str]:
+    """Request one recheck after 30 days per source for courses without published end dates."""
+    undated = {
+        slot.source
+        for activity in catalogue.activities
+        if activity.kind == "course" and activity.status == "active"
+        for slot in activity.weekly
+        if slot.valid_until is None
+    }
+    messages = []
+    for source in catalogue.sources:
+        if source.id not in undated or today - source.reviewed < timedelta(days=30):
+            continue
+        token = f"course-review:{source.id}"
+        if state.get(token) == source.reviewed.isoformat():
+            continue
+        messages.append(
+            f"- **Recheck course times** [{source.id}]({source.url}) · "
+            f"no published end date, last reviewed {source.reviewed}."
+        )
+        state[token] = source.reviewed.isoformat()
+    return messages
+
+
 def refresh_sources(catalogue: Catalogue, state_path: Path) -> list[str]:
     """Check all enabled sources; preserve their last successful fingerprints.
 
@@ -90,7 +114,9 @@ def refresh_sources(catalogue: Catalogue, state_path: Path) -> list[str]:
         Review messages for new or changed sources and failed fetches.
     """
     state = json.loads(state_path.read_text()) if state_path.exists() else {}
-    messages = hours_reminders(catalogue, state, datetime.now(ZoneInfo("Europe/London")).date())
+    today = datetime.now(ZoneInfo("Europe/London")).date()
+    messages = hours_reminders(catalogue, state, today)
+    messages.extend(course_reminders(catalogue, state, today))
     for source in catalogue.sources:
         if not source.monitor:
             continue

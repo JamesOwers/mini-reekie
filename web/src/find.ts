@@ -185,6 +185,7 @@ export function weeklyLabel(slot: NonNullable<Activity['weekly']>[number]): stri
     ' ' +
     slot.start.slice(0, 5) +
     (slot.end ? '–' + slot.end.slice(0, 5) : '') +
+    (slot.label ? ' · ' + slot.label : '') +
     (slot.valid_from && slot.valid_until ? ' (' + slot.valid_from + ' to ' + slot.valid_until + ')' : '')
   );
 }

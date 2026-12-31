@@ -112,9 +112,10 @@ class Review(Record):
 
 
 class WeeklySlot(Record):
-    """A recurring local-time slot; term schedules require end dates."""
+    """A weekly local-time slot with an optional class level and published date bounds."""
 
     weekday: int = Field(ge=0, le=6)
+    label: str | None = Field(default=None, min_length=1)
     start: time
     end: time | None = None
     valid_from: date | None = None

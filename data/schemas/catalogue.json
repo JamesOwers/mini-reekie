@@ -781,13 +781,26 @@
     },
     "WeeklySlot": {
       "additionalProperties": false,
-      "description": "A recurring local-time slot; term schedules require end dates.",
+      "description": "A weekly local-time slot with an optional class level and published date bounds.",
       "properties": {
         "weekday": {
           "maximum": 6,
           "minimum": 0,
           "title": "Weekday",
           "type": "integer"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
         },
         "start": {
           "format": "time",
