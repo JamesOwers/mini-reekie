@@ -102,10 +102,25 @@ function showHours(parent: HTMLElement, heading: string, rules: Venue['opening_h
     list.append(el('dt', day.label), el('dd', day.hours));
   }
   section.append(list);
+  const references = new Map<
+    string,
+    { source: NonNullable<ReturnType<typeof sources.get>>; labels: Set<string> }
+  >();
   for (const id of new Set(week.map((day) => day.source))) {
     const source = id && sources.get(id);
     if (!source) continue;
-    const link = el('a', 'Check hours · ' + new URL(source.url).hostname.replace(/^www\./, ''));
+    const reference = references.get(source.url) ?? { source, labels: new Set<string>() };
+    for (const rule of rules.filter((item) => item.source === id)) {
+      reference.labels.add(rule.valid_from ? 'Exceptions' : 'Regular hours');
+    }
+    if (source.reviewed > reference.source.reviewed) reference.source = source;
+    references.set(source.url, reference);
+  }
+  for (const { source, labels } of references.values()) {
+    const link = el(
+      'a',
+      [...labels].join(' & ') + ' · ' + new URL(source.url).hostname.replace(/^www\./, ''),
+    );
     link.href = source.url;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
@@ -180,7 +195,10 @@ function makeCard(activity: Activity, featured = false) {
   if (activity.admission_age) {
     expanded.append(el('p', 'Admission requirement: ' + ageText(activity.admission_age)));
   }
-  if (venue) expanded.append(el('p', [venue.name, venue.address].filter(Boolean).join(' · ')));
+  if (venue)
+    expanded.append(
+      el('p', [venue.name === activity.name ? '' : venue.name, venue.address].filter(Boolean).join(' · ')),
+    );
   if (activity.organiser) expanded.append(el('p', 'Organiser: ' + activity.organiser));
   if (activity.opening_hours?.length) {
     showHours(expanded, activity.hours_label ?? 'Activity hours', activity.opening_hours);
@@ -224,16 +242,27 @@ function makeCard(activity: Activity, featured = false) {
   if (activity.review?.stars) expanded.append(el('p', '★'.repeat(activity.review.stars), 'stars'));
   const links = el('div', '', 'card-links');
   const hours = [...(activity.opening_hours ?? []), ...(venue?.opening_hours ?? [])];
+  const linkedUrls = new Set<string>();
+  const shownEvidence = new Set([activity.description.trim()]);
   for (const id of new Set([...activity.sources, ...(venue?.sources ?? [])])) {
     if (hours.some((rule) => rule.source === id) && id !== activity.sources[0]) continue;
     const source = sources.get(id);
     if (!source) continue;
-    const a = el('a', 'Source: ' + new URL(source.url).hostname + ' ↗');
-    a.href = source.url;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    links.append(a);
-    expanded.append(el('p', source.evidence + ' (checked ' + source.reviewed + ')', 'time-note'));
+    // Location-only evidence remains in the catalogue, not in family-facing cards.
+    if (id.endsWith('-location')) continue;
+    if (!linkedUrls.has(source.url)) {
+      const a = el('a', 'Source: ' + new URL(source.url).hostname + ' ↗');
+      a.href = source.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      links.append(a);
+      linkedUrls.add(source.url);
+    }
+    const evidence = source.evidence.trim();
+    if (!shownEvidence.has(evidence)) {
+      expanded.append(el('p', evidence + ' (checked ' + source.reviewed + ')', 'time-note'));
+      shownEvidence.add(evidence);
+    }
   }
   if (venue?.address) {
     const a = el('a', 'Public transport ↗');

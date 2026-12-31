@@ -185,6 +185,19 @@ try {
       assert.match(await hours.last().innerText(), /Venue hours/);
       assert.equal(await hours.first().locator('dd').count(), 7);
       assert(await page.locator('body').evaluate((node) => node.scrollWidth <= innerWidth));
+      await search.fill('Clambers');
+      const clambers = page.locator('#clambers');
+      await activate(clambers.locator('.card-toggle'));
+      const clambersDetails = clambers.locator('.card-details');
+      const references = await clambersDetails.locator('.opening-hours a').allTextContents();
+      assert(references.length > 0);
+      assert.equal(new Set(references).size, references.length);
+      assert.match(await clambersDetails.innerText(), /21 Dalkeith Road/);
+      assert.doesNotMatch(
+        await clambersDetails.innerText(),
+        /Published coordinates|Soft play at the Royal Commonwealth Pool/,
+      );
+      assert.equal(await clambersDetails.getByRole('link', { name: 'Public transport ↗' }).count(), 1);
       await search.fill('PIRATE PARK');
       assert.deepEqual(await resultIds(), ['straiton-place']);
       assert.equal(await page.locator('#map .leaflet-interactive').count(), 1);
