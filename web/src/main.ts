@@ -41,7 +41,7 @@ const symbols: Record<string, string> = {
   music: '🎵',
   science: '🔎',
   social: '🧸',
-  swimming: '💦',
+  swimming: '🏊',
   sensory: '🫧',
 };
 const key = 'mini-reekie-filters-v1';
