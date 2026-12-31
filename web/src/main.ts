@@ -185,6 +185,12 @@ async function copyLink(url: URL, button: HTMLButtonElement) {
 }
 
 function restoreUrl() {
+  position = null;
+  nearRequested = false;
+  locationRequest += 1;
+  mapPosition = null;
+  mapLocationRequested = false;
+  mapLocationRequest += 1;
   const params = new URLSearchParams(window.location.search);
   const explicit =
     params.has('view') ||
