@@ -20,8 +20,20 @@ export const defaults: Filters = {
   visited: false,
 };
 
-export function matchesSearch(activity: Activity, venue: Venue | undefined, query: string): boolean {
-  const searchable = [activity.name, venue?.name, venue?.area, venue?.address]
+export function matchesSearch(
+  activity: Activity,
+  venue: Venue | undefined,
+  query: string,
+  groupNames?: ReadonlyMap<string, string>,
+): boolean {
+  const searchable = [
+    activity.name,
+    venue?.name,
+    venue?.area,
+    venue?.address,
+    groupNames?.get(activity.provider_id ?? ''),
+    groupNames?.get(activity.programme_id ?? ''),
+  ]
     .filter(Boolean)
     .join(' ')
     .toLocaleLowerCase('en-GB');

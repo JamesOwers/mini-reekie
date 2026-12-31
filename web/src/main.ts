@@ -21,6 +21,7 @@ import {
 
 const catalogue = raw as Catalogue;
 const venues = new Map(catalogue.venues.map((venue) => [venue.id, venue]));
+const groupNames = new Map(catalogue.groups?.map((group) => [group.id, group.name]));
 const sources = new Map(catalogue.sources.map((source) => [source.id, source]));
 const labels: Record<string, string> = {
   active: 'Active play',
@@ -288,6 +289,7 @@ function showHours(parent: HTMLElement, heading: string, rules: Venue['opening_h
 }
 function makeCard(activity: Activity, featured = false) {
   const venue = venueFor(activity);
+  const provider = groupNames.get(activity.provider_id ?? '');
   const card = el('article', '', 'activity-card');
   card.id = activity.id;
   if (featured) card.classList.add('featured-card');
@@ -310,7 +312,7 @@ function makeCard(activity: Activity, featured = false) {
   body.append(el('p', activity.description, 'description'));
   const meta = el('div', '', 'meta');
   meta.append(
-    el('span', venue?.area ?? activity.organiser ?? 'Multiple locations'),
+    el('span', venue?.area ?? provider ?? 'Multiple locations'),
     el('span', ageSummary(activity)),
     el(
       'span',
@@ -355,7 +357,7 @@ function makeCard(activity: Activity, featured = false) {
     expanded.append(
       el('p', [venue.name === activity.name ? '' : venue.name, venue.address].filter(Boolean).join(' · ')),
     );
-  if (activity.organiser) expanded.append(el('p', 'Organiser: ' + activity.organiser));
+  if (provider) expanded.append(el('p', 'Organiser: ' + provider));
   if (activity.opening_hours?.length) {
     showHours(expanded, activity.hours_label ?? 'Activity hours', activity.opening_hours);
   }
@@ -532,7 +534,7 @@ function render() {
   const items = catalogue.activities.filter(
     (a) =>
       matches(a, venueFor(a), filters) &&
-      (!exploring || matchesSearch(a, venueFor(a), mapSearch)) &&
+      (!exploring || matchesSearch(a, venueFor(a), mapSearch, groupNames)) &&
       timing(a, filters.when) !== 'exclude',
   );
   const priority = (a: Activity) =>

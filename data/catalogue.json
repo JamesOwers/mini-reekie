@@ -1590,7 +1590,6 @@
       "name": "Tumbles at Portobello",
       "hours_label": "Soft play hours",
       "venue_id": "tumbles-venue",
-      "organiser": null,
       "category": "active",
       "kind": "place",
       "setting": "indoor",
@@ -1656,13 +1655,13 @@
           "valid_from": "2027-01-01",
           "valid_until": "2027-01-02"
         }
-      ]
+      ],
+      "provider_id": "edinburgh-leisure"
     },
     {
       "id": "weehailes",
       "name": "Weehailes at Newhailes",
       "venue_id": "weehailes-venue",
-      "organiser": null,
       "category": "active",
       "kind": "place",
       "setting": "outdoor",
@@ -1696,7 +1695,6 @@
       "id": "nobles",
       "name": "Nobles Amusements",
       "venue_id": "nobles-venue",
-      "organiser": null,
       "category": "active",
       "kind": "place",
       "setting": "indoor",
@@ -1717,7 +1715,6 @@
       "id": "clambers",
       "name": "Clambers soft play",
       "venue_id": "clambers-venue",
-      "organiser": null,
       "category": "active",
       "kind": "place",
       "setting": "indoor",
@@ -1732,13 +1729,13 @@
       "max_age_months": 120,
       "price_from_gbp": null,
       "status": "active",
-      "status_note": null
+      "status_note": null,
+      "provider_id": "edinburgh-leisure"
     },
     {
       "id": "funparx",
       "name": "FunParx Edinburgh",
       "venue_id": "funparx-venue",
-      "organiser": null,
       "category": "active",
       "kind": "place",
       "setting": "indoor",
@@ -1759,7 +1756,6 @@
       "id": "wonderworld",
       "name": "WonderWorld Edinburgh",
       "venue_id": "wonderworld-venue",
-      "organiser": null,
       "category": "active",
       "kind": "place",
       "setting": "indoor",
@@ -1780,7 +1776,6 @@
       "id": "makebelieve",
       "name": "MakeBelieve",
       "venue_id": "makebelieve-venue",
-      "organiser": null,
       "category": "creative",
       "kind": "place",
       "setting": "indoor",
@@ -1801,7 +1796,6 @@
       "id": "camera-obscura",
       "name": "Camera Obscura & World of Illusions",
       "venue_id": "camera-obscura-venue",
-      "organiser": null,
       "category": "science",
       "kind": "place",
       "setting": "indoor",
@@ -1826,7 +1820,6 @@
       "id": "museum-childhood",
       "name": "Museum of Childhood",
       "venue_id": "museum-childhood-venue",
-      "organiser": null,
       "category": "culture",
       "kind": "place",
       "setting": "indoor",
@@ -1851,7 +1844,6 @@
       "id": "national-museum",
       "name": "National Museum of Scotland",
       "venue_id": "national-museum-venue",
-      "organiser": null,
       "category": "culture",
       "kind": "place",
       "setting": "indoor",
@@ -1872,7 +1864,6 @@
       "id": "dynamic-earth",
       "name": "Dynamic Earth",
       "venue_id": "dynamic-earth-venue",
-      "organiser": null,
       "category": "science",
       "kind": "place",
       "setting": "indoor",
@@ -1897,7 +1888,6 @@
       "id": "family-art-hub",
       "name": "National Gallery Family Art Hub",
       "venue_id": "family-art-hub-venue",
-      "organiser": null,
       "category": "creative",
       "kind": "place",
       "setting": "indoor",
@@ -1922,7 +1912,6 @@
       "id": "family-fridays",
       "name": "National Gallery Family Fridays",
       "venue_id": "family-fridays-venue",
-      "organiser": null,
       "category": "creative",
       "kind": "recurring",
       "setting": "indoor",
@@ -1943,7 +1932,6 @@
       "id": "storytelling",
       "name": "Scottish Storytelling Centre",
       "venue_id": "storytelling-venue",
-      "organiser": null,
       "category": "culture",
       "kind": "place",
       "setting": "indoor",
@@ -1968,7 +1956,6 @@
       "id": "botanics",
       "name": "Royal Botanic Garden Edinburgh",
       "venue_id": "botanics-venue",
-      "organiser": null,
       "category": "nature",
       "kind": "place",
       "setting": "outdoor",
@@ -1993,7 +1980,6 @@
       "id": "figgate",
       "name": "Figgate Park playground",
       "venue_id": "figgate-venue",
-      "organiser": null,
       "category": "active",
       "kind": "place",
       "setting": "outdoor",
@@ -2018,7 +2004,6 @@
       "id": "towerbank",
       "name": "Fish Park (Towerbank playground)",
       "venue_id": "towerbank-venue",
-      "organiser": null,
       "category": "active",
       "kind": "place",
       "setting": "outdoor",
@@ -2040,7 +2025,6 @@
       "id": "straiton-place",
       "name": "Straiton Place Park (Pirate Park)",
       "venue_id": "straiton-place-venue",
-      "organiser": null,
       "category": "active",
       "kind": "place",
       "setting": "outdoor",
@@ -2061,7 +2045,6 @@
       "id": "holyrood-parkrun",
       "name": "Holyrood parkrun",
       "venue_id": "holyrood-parkrun-venue",
-      "organiser": null,
       "category": "active",
       "kind": "recurring",
       "setting": "outdoor",
@@ -2094,7 +2077,6 @@
       "id": "portobello-parkrun",
       "name": "Portobello parkrun",
       "venue_id": "portobello-parkrun-venue",
-      "organiser": null,
       "category": "active",
       "kind": "recurring",
       "setting": "outdoor",
@@ -2127,7 +2109,6 @@
       "id": "portobello-swim",
       "name": "Casual swimming at Portobello",
       "venue_id": "portobello-swim-venue",
-      "organiser": null,
       "category": "swimming",
       "kind": "recurring",
       "setting": "indoor",
@@ -2253,13 +2234,13 @@
         "valid_from": "2026-12-31",
         "valid_until": "2027-01-07",
         "source": "portobello-swim"
-      }
+      },
+      "provider_id": "edinburgh-leisure"
     },
     {
       "id": "family-swim",
       "name": "Family Fun Swimming at Portobello",
       "venue_id": "portobello-swim-venue",
-      "organiser": "Edinburgh Leisure",
       "category": "swimming",
       "kind": "recurring",
       "setting": "indoor",
@@ -2290,13 +2271,14 @@
         "valid_from": "2026-12-31",
         "valid_until": "2027-01-07",
         "source": "portobello-swim"
-      }
+      },
+      "provider_id": "edinburgh-leisure",
+      "programme_id": "family-fun-swimming"
     },
     {
       "id": "bookbug",
       "name": "Bookbug at Portobello Library",
       "venue_id": "bookbug-venue",
-      "organiser": "Edinburgh Libraries",
       "category": "music",
       "kind": "recurring",
       "setting": "indoor",
@@ -2325,13 +2307,14 @@
           "end": "11:30",
           "source": "bookbug"
         }
-      ]
+      ],
+      "provider_id": "edinburgh-libraries",
+      "programme_id": "bookbug"
     },
     {
       "id": "art-stomps",
       "name": "Art Stomps at Modern One",
       "venue_id": "art-stomps-venue",
-      "organiser": null,
       "category": "creative",
       "kind": "event",
       "setting": "mixed",
@@ -2388,7 +2371,6 @@
       "id": "modern-one",
       "name": "Modern One",
       "venue_id": "modern-one-venue",
-      "organiser": null,
       "category": "culture",
       "kind": "place",
       "setting": "mixed",
@@ -2409,7 +2391,6 @@
       "id": "merbabies",
       "name": "Merbabies swimming lessons",
       "venue_id": null,
-      "organiser": "Merbabies",
       "category": "swimming",
       "kind": "course",
       "setting": "indoor",
@@ -2424,13 +2405,13 @@
       "max_age_months": null,
       "price_from_gbp": null,
       "status": "active",
-      "status_note": null
+      "status_note": null,
+      "provider_id": "merbabies"
     },
     {
       "id": "sing-and-sign",
       "name": "Sing and Sign Edinburgh",
       "venue_id": null,
-      "organiser": "Sing and Sign",
       "category": "music",
       "kind": "course",
       "setting": "indoor",
@@ -2445,13 +2426,13 @@
       "max_age_months": null,
       "price_from_gbp": null,
       "status": "active",
-      "status_note": null
+      "status_note": null,
+      "provider_id": "sing-and-sign"
     },
     {
       "id": "baby-sensory",
       "name": "Baby Sensory at Ocean Terminal",
       "venue_id": "baby-sensory-ocean-terminal-venue",
-      "organiser": "Baby Sensory",
       "category": "sensory",
       "kind": "course",
       "setting": "indoor",
@@ -2476,13 +2457,13 @@
           "valid_until": "2027-03-29",
           "source": "baby-sensory"
         }
-      ]
+      ],
+      "provider_id": "baby-sensory"
     },
     {
       "id": "mainly-music",
       "name": "Mainly Music",
       "venue_id": "mainly-music-venue",
-      "organiser": null,
       "category": "music",
       "kind": "recurring",
       "setting": "indoor",
@@ -2503,7 +2484,6 @@
       "id": "monkey-music",
       "name": "Monkey Music at Bellfield",
       "venue_id": "monkey-music-venue",
-      "organiser": null,
       "category": "music",
       "kind": "course",
       "setting": "indoor",
@@ -2524,7 +2504,6 @@
       "id": "jo-jingles",
       "name": "Jo Jingles Edinburgh",
       "venue_id": null,
-      "organiser": "Jo Jingles",
       "category": "music",
       "kind": "course",
       "setting": "indoor",
@@ -2539,13 +2518,13 @@
       "max_age_months": null,
       "price_from_gbp": null,
       "status": "active",
-      "status_note": null
+      "status_note": null,
+      "provider_id": "jo-jingles"
     },
     {
       "id": "big-ears",
       "name": "Big Ears, Little Ears",
       "venue_id": null,
-      "organiser": "Scottish Chamber Orchestra",
       "category": "music",
       "kind": "event",
       "setting": "indoor",
@@ -2560,13 +2539,14 @@
       "max_age_months": 59,
       "price_from_gbp": null,
       "status": "active",
-      "status_note": null
+      "status_note": null,
+      "provider_id": "scottish-chamber-orchestra",
+      "programme_id": "big-ears"
     },
     {
       "id": "printmakers-messy",
       "name": "Edinburgh Printmakers Messy Play",
       "venue_id": "printmakers-messy-venue",
-      "organiser": null,
       "category": "creative",
       "kind": "recurring",
       "setting": "indoor",
@@ -2619,18 +2599,18 @@
       "name": "Edinburgh International Children's Festival",
       "category": "culture",
       "kind": "event",
-      "organiser": "Imaginate",
       "visit_status": "unknown",
       "description": "Annual festival of theatre, dance, circus, music and storytelling; check individual shows for age suitability and venue.",
       "sources": [
         "imaginate"
-      ]
+      ],
+      "provider_id": "imaginate",
+      "programme_id": "imaginate-festival"
     },
     {
       "id": "commonwealth-casual-swim",
       "name": "Casual swimming at Royal Commonwealth Pool",
       "venue_id": "commonwealth-swim-venue",
-      "organiser": "Edinburgh Leisure",
       "category": "swimming",
       "kind": "recurring",
       "setting": "indoor",
@@ -2679,13 +2659,13 @@
         "valid_from": "2026-12-31",
         "valid_until": "2027-01-07",
         "source": "commonwealth-swim"
-      }
+      },
+      "provider_id": "edinburgh-leisure"
     },
     {
       "id": "commonwealth-family-swim",
       "name": "Family Fun Swimming at Royal Commonwealth Pool",
       "venue_id": "commonwealth-swim-venue",
-      "organiser": "Edinburgh Leisure",
       "category": "swimming",
       "kind": "recurring",
       "setting": "indoor",
@@ -3047,13 +3027,14 @@
         "valid_from": "2026-12-31",
         "valid_until": "2027-01-07",
         "source": "commonwealth-swim"
-      }
+      },
+      "provider_id": "edinburgh-leisure",
+      "programme_id": "family-fun-swimming"
     },
     {
       "id": "baby-sensory-ocean-terminal-0-1230",
       "name": "Baby Sensory at Ocean Terminal",
       "venue_id": "baby-sensory-ocean-terminal-venue",
-      "organiser": "Baby Sensory",
       "category": "sensory",
       "kind": "course",
       "setting": "indoor",
@@ -3078,13 +3059,13 @@
           "valid_until": "2027-03-29",
           "source": "baby-sensory"
         }
-      ]
+      ],
+      "provider_id": "baby-sensory"
     },
     {
       "id": "baby-sensory-myreside-1-1000",
       "name": "Baby Sensory at Myreside Pavilion",
       "venue_id": "baby-sensory-myreside-venue",
-      "organiser": "Baby Sensory",
       "category": "sensory",
       "kind": "course",
       "setting": "indoor",
@@ -3109,13 +3090,13 @@
           "valid_until": "2027-03-30",
           "source": "baby-sensory"
         }
-      ]
+      ],
+      "provider_id": "baby-sensory"
     },
     {
       "id": "baby-sensory-myreside-1-1115",
       "name": "Baby Sensory at Myreside Pavilion",
       "venue_id": "baby-sensory-myreside-venue",
-      "organiser": "Baby Sensory",
       "category": "sensory",
       "kind": "course",
       "setting": "indoor",
@@ -3140,13 +3121,13 @@
           "valid_until": "2027-03-30",
           "source": "baby-sensory"
         }
-      ]
+      ],
+      "provider_id": "baby-sensory"
     },
     {
       "id": "baby-sensory-myreside-1-1230",
       "name": "Baby Sensory at Myreside Pavilion",
       "venue_id": "baby-sensory-myreside-venue",
-      "organiser": "Baby Sensory",
       "category": "sensory",
       "kind": "course",
       "setting": "indoor",
@@ -3171,13 +3152,13 @@
           "valid_until": "2027-03-30",
           "source": "baby-sensory"
         }
-      ]
+      ],
+      "provider_id": "baby-sensory"
     },
     {
       "id": "baby-sensory-marchmont-2-1000",
       "name": "Baby Sensory at Marchmont St Giles Parish Church",
       "venue_id": "baby-sensory-marchmont-venue",
-      "organiser": "Baby Sensory",
       "category": "sensory",
       "kind": "course",
       "setting": "indoor",
@@ -3202,13 +3183,13 @@
           "valid_until": "2027-03-31",
           "source": "baby-sensory"
         }
-      ]
+      ],
+      "provider_id": "baby-sensory"
     },
     {
       "id": "baby-sensory-marchmont-2-1115",
       "name": "Baby Sensory at Marchmont St Giles Parish Church",
       "venue_id": "baby-sensory-marchmont-venue",
-      "organiser": "Baby Sensory",
       "category": "sensory",
       "kind": "course",
       "setting": "indoor",
@@ -3233,13 +3214,13 @@
           "valid_until": "2027-03-31",
           "source": "baby-sensory"
         }
-      ]
+      ],
+      "provider_id": "baby-sensory"
     },
     {
       "id": "baby-sensory-ocean-terminal-2-1415",
       "name": "Baby Sensory at Ocean Terminal",
       "venue_id": "baby-sensory-ocean-terminal-venue",
-      "organiser": "Baby Sensory",
       "category": "sensory",
       "kind": "course",
       "setting": "indoor",
@@ -3264,13 +3245,13 @@
           "valid_until": "2027-03-31",
           "source": "baby-sensory"
         }
-      ]
+      ],
+      "provider_id": "baby-sensory"
     },
     {
       "id": "baby-sensory-ocean-terminal-3-1000",
       "name": "Baby Sensory at Ocean Terminal",
       "venue_id": "baby-sensory-ocean-terminal-venue",
-      "organiser": "Baby Sensory",
       "category": "sensory",
       "kind": "course",
       "setting": "indoor",
@@ -3295,13 +3276,13 @@
           "valid_until": "2027-04-01",
           "source": "baby-sensory"
         }
-      ]
+      ],
+      "provider_id": "baby-sensory"
     },
     {
       "id": "baby-sensory-ocean-terminal-3-1115",
       "name": "Baby Sensory at Ocean Terminal",
       "venue_id": "baby-sensory-ocean-terminal-venue",
-      "organiser": "Baby Sensory",
       "category": "sensory",
       "kind": "course",
       "setting": "indoor",
@@ -3326,13 +3307,13 @@
           "valid_until": "2027-04-01",
           "source": "baby-sensory"
         }
-      ]
+      ],
+      "provider_id": "baby-sensory"
     },
     {
       "id": "bookbug-piershill",
       "name": "Bookbug at Piershill Library",
       "venue_id": "bookbug-piershill-venue",
-      "organiser": "Edinburgh Libraries",
       "category": "music",
       "kind": "recurring",
       "setting": "indoor",
@@ -3355,13 +3336,14 @@
           "end": "14:30",
           "source": "bookbug"
         }
-      ]
+      ],
+      "provider_id": "edinburgh-libraries",
+      "programme_id": "bookbug"
     },
     {
       "id": "busy-bees-bellfield",
       "name": "Busy Bees at Bellfield",
       "venue_id": "monkey-music-venue",
-      "organiser": "Busy Bees Bellfield",
       "category": "social",
       "kind": "recurring",
       "setting": "indoor",
@@ -3425,7 +3407,8 @@
           "valid_until": "2027-06-29",
           "source": "busy-bees-bellfield"
         }
-      ]
+      ],
+      "provider_id": "busy-bees-bellfield"
     },
     {
       "venue_id": "monkey-music-venue",
@@ -3439,7 +3422,6 @@
       "status": "active",
       "id": "bunny-hops-bellfield",
       "name": "Bunny Hops preschool basketball",
-      "organiser": "Bunny Hops",
       "description": "Preschool basketball in Bellfield's Small Hall. Contact the coach to arrange a place.",
       "sources": [
         "bellfield-classes",
@@ -3448,7 +3430,8 @@
       ],
       "min_age_months": null,
       "max_age_months": null,
-      "status_note": "Monday 10:00; Bellfield lists conflicting finish times of 10:45 and 11:00. Confirm current term, precise ages and fees with coachcampbell.m@gmail.com."
+      "status_note": "Monday 10:00; Bellfield lists conflicting finish times of 10:45 and 11:00. Confirm current term, precise ages and fees with coachcampbell.m@gmail.com.",
+      "provider_id": "bunny-hops"
     },
     {
       "venue_id": "monkey-music-venue",
@@ -3462,7 +3445,6 @@
       "status": "active",
       "id": "porty-judo-bellfield",
       "name": "Porty Judo (ages 4–7)",
-      "organiser": "Edinburgh Judo",
       "description": "Junior judo in Bellfield's Large Hall, taught by Nick Thwaites.",
       "sources": [
         "bellfield-classes",
@@ -3517,7 +3499,8 @@
           "valid_until": "2027-06-29",
           "source": "bellfield-classes"
         }
-      ]
+      ],
+      "provider_id": "edinburgh-judo"
     },
     {
       "id": "portalibri",
@@ -3550,8 +3533,8 @@
         "portobello-library-hours",
         "library-books"
       ],
-      "organiser": "Edinburgh Libraries",
-      "price_from_gbp": 0
+      "price_from_gbp": 0,
+      "provider_id": "edinburgh-libraries"
     },
     {
       "id": "central-children",
@@ -3568,8 +3551,8 @@
         "central-children",
         "library-books"
       ],
-      "organiser": "Edinburgh Libraries",
-      "price_from_gbp": 0
+      "price_from_gbp": 0,
+      "provider_id": "edinburgh-libraries"
     },
     {
       "id": "nls-discovery",
@@ -3584,7 +3567,8 @@
       "description": "Take a quiet break with toys and books in the Discovery Room. There’s baby changing and a café, which shuts an hour early Monday to Thursday.",
       "sources": [
         "nls-visit"
-      ]
+      ],
+      "provider_id": "national-library-of-scotland"
     },
     {
       "id": "portobello-storytime",
@@ -3600,7 +3584,6 @@
       "sources": [
         "portobello-library-hours"
       ],
-      "organiser": "Edinburgh Libraries",
       "weekly": [
         {
           "source": "portobello-library-hours",
@@ -3608,7 +3591,8 @@
           "start": "16:00",
           "valid_from": "2027-01-05"
         }
-      ]
+      ],
+      "provider_id": "edinburgh-libraries"
     },
     {
       "id": "central-storytime",
@@ -3624,7 +3608,6 @@
       "sources": [
         "central-children"
       ],
-      "organiser": "Edinburgh Libraries",
       "provider_age": {
         "min_months": 36,
         "max_months": 71,
@@ -3638,7 +3621,8 @@
           "end": "11:30",
           "valid_from": "2027-01-05"
         }
-      ]
+      ],
+      "provider_id": "edinburgh-libraries"
     },
     {
       "id": "central-bookbug",
@@ -3654,7 +3638,6 @@
       "sources": [
         "bookbug"
       ],
-      "organiser": "Edinburgh Libraries",
       "price_from_gbp": 0,
       "provider_age": {
         "min_months": 0,
@@ -3676,7 +3659,9 @@
           "end": "11:00",
           "valid_from": "2027-01-05"
         }
-      ]
+      ],
+      "provider_id": "edinburgh-libraries",
+      "programme_id": "bookbug"
     },
     {
       "id": "nls-bookbug",
@@ -3694,7 +3679,6 @@
         "nls-family",
         "nls-feb25"
       ],
-      "organiser": "National Library of Scotland",
       "price_from_gbp": 0,
       "provider_age": {
         "min_months": 0,
@@ -3738,8 +3722,92 @@
           "end": "2027-02-25T11:00:00Z",
           "source": "nls-feb25"
         }
-      ]
+      ],
+      "provider_id": "national-library-of-scotland",
+      "programme_id": "bookbug"
     }
   ],
-  "festival_editions": []
+  "festival_editions": [],
+  "groups": [
+    {
+      "id": "baby-sensory",
+      "name": "Baby Sensory",
+      "kind": "provider"
+    },
+    {
+      "id": "big-ears",
+      "name": "Big Ears, Little Ears",
+      "kind": "programme"
+    },
+    {
+      "id": "bookbug",
+      "name": "Bookbug",
+      "kind": "programme"
+    },
+    {
+      "id": "bunny-hops",
+      "name": "Bunny Hops",
+      "kind": "provider"
+    },
+    {
+      "id": "busy-bees-bellfield",
+      "name": "Busy Bees Bellfield",
+      "kind": "provider"
+    },
+    {
+      "id": "edinburgh-judo",
+      "name": "Edinburgh Judo",
+      "kind": "provider"
+    },
+    {
+      "id": "edinburgh-leisure",
+      "name": "Edinburgh Leisure",
+      "kind": "provider"
+    },
+    {
+      "id": "edinburgh-libraries",
+      "name": "Edinburgh Libraries",
+      "kind": "provider"
+    },
+    {
+      "id": "family-fun-swimming",
+      "name": "Family Fun Swimming",
+      "kind": "programme"
+    },
+    {
+      "id": "imaginate",
+      "name": "Imaginate",
+      "kind": "provider"
+    },
+    {
+      "id": "imaginate-festival",
+      "name": "Edinburgh International Children's Festival",
+      "kind": "festival"
+    },
+    {
+      "id": "jo-jingles",
+      "name": "Jo Jingles",
+      "kind": "provider"
+    },
+    {
+      "id": "merbabies",
+      "name": "Merbabies",
+      "kind": "provider"
+    },
+    {
+      "id": "national-library-of-scotland",
+      "name": "National Library of Scotland",
+      "kind": "provider"
+    },
+    {
+      "id": "scottish-chamber-orchestra",
+      "name": "Scottish Chamber Orchestra",
+      "kind": "provider"
+    },
+    {
+      "id": "sing-and-sign",
+      "name": "Sing and Sign",
+      "kind": "provider"
+    }
+  ]
 }

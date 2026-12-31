@@ -25,3 +25,19 @@ Record venue hours on the venue. Use activity hours and a specific label when a 
 Use Edinburgh local time, weekday names Mon–Sun and ordered HH:MM-HH:MM intervals. For a split day, give each interval separately. Only open days have intervals. Closed, appointment and unknown are distinct. Both dates of a seasonal override are inclusive. Missing days are unknown. Link each rule to a reviewed source on the same record.
 
 The daily monitor checks provider pages for changes, flags hours due for review after 90 days and warns a week before a seasonal-only calendar ends. Static festive PDFs provide evidence for fixed dates. Check new seasonal notices on the monitored venue pages before extending coverage.
+
+## Providers and programmes
+
+Look up a stable ID in `groups` before creating a new one. Keep IDs when names change.
+The optional `provider_id` replaces the former organiser string. Set `programme_id`
+for a shared programme or festival. Each festival edition uses the festival group's
+ID as its `festival_id`. Leave unverified links unset.
+
+For example, filter activities by `provider_id == "edinburgh-libraries"` for
+the council's activities, or `programme_id == "bookbug"` for sessions across
+providers. Explore searches both names alongside the venue and activity.
+Choose Any time to include term courses and sessions outside today's schedule.
+
+Keep the venue, evidence and timetable on each listing. Groups have no map pin.
+When reviewing daily source changes, match the provider, programme and venue
+before updating an existing schedule. Keep the listing ID for shared links.
