@@ -398,9 +398,7 @@ try {
       assert.match(await page.locator('#status').textContent(), /no longer available/);
       await page.close();
     }
-    // Keyboard interactions require exclusive browser focus across viewport checks.
-    await checkViewport(390);
-    await checkViewport(1280);
+    await Promise.all([checkViewport(390), checkViewport(1280)]);
     const manual = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     await manual.addInitScript(() =>
       Object.defineProperty(window, 'IntersectionObserver', { value: undefined, configurable: true }),
