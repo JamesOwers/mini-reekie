@@ -183,8 +183,8 @@
     {
       "id": "jo-jingles",
       "url": "https://booking.jojingles.com/discover/territory/edinburgh/",
-      "reviewed": "2026-12-30",
-      "evidence": "Music and movement classes; check individual sessions for age and venue."
+      "reviewed": "2026-12-31",
+      "evidence": "Edinburgh timetable for spring 2027. The individual Family Time listings give a starting age of 10 weeks, while the general FAQ says three months."
     },
     {
       "id": "big-ears",
@@ -578,6 +578,66 @@
       "reviewed": "2026-12-31",
       "evidence": "Bookbug on 25 February 2027 from 10.30 to 11am.",
       "monitor": false
+    },
+    {
+      "id": "jo-jingles-waterstones-fort-kinnaird",
+      "url": "https://booking.jojingles.com/discover/booking/?class=65031&territory=73",
+      "reviewed": "2026-12-31",
+      "evidence": "Spring 2027 Family Time at Waterstones Fort Kinnaird. Book a full or half term at £9 per class."
+    },
+    {
+      "id": "waterstones-fort-kinnaird-address-location",
+      "url": "https://www.fortkinnaird.com/eatdrinkshop/waterstones",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "Fort Kinnaird lists EH15 3RD for Waterstones. Jo Jingles displays EH18 3RD."
+    },
+    {
+      "id": "waterstones-fort-kinnaird-location",
+      "url": "https://www.ukmalls.co.uk/shopping-centres/scotland/city-of-edinburgh/edinburgh-city-of-edinburgh-scotland/fort-kinnaird/waterstones",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "Shopping park pin from the Waterstones listing, approximate within Fort Kinnaird."
+    },
+    {
+      "id": "jo-jingles-fairmilehead-parish-church",
+      "url": "https://booking.jojingles.com/discover/booking/?class=65029&territory=73",
+      "reviewed": "2026-12-31",
+      "evidence": "Spring 2027 Family Time at Fairmilehead Parish Church. Book a full or half term at £9 per class."
+    },
+    {
+      "id": "fairmilehead-parish-church-address-location",
+      "url": "https://www.fhpc.org.uk/contact",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "Venue address confirmed by the church or council."
+    },
+    {
+      "id": "fairmilehead-parish-church-location",
+      "url": "https://mapcarta.com/W74306712",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "Building location for Fairmilehead Parish Church."
+    },
+    {
+      "id": "jo-jingles-valley-park-community-centre",
+      "url": "https://booking.jojingles.com/discover/booking/?class=65034&territory=73",
+      "reviewed": "2026-12-31",
+      "evidence": "Spring 2027 Family Time at Valley Park Community Centre. Book a full or half term at £9 per class."
+    },
+    {
+      "id": "valley-park-community-centre-address-location",
+      "url": "https://www.edinburgh.gov.uk/directory-record/1587310/valley-park-community-centre",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "Venue address confirmed by the church or council."
+    },
+    {
+      "id": "valley-park-community-centre-location",
+      "url": "https://mapcarta.com/W282523589",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "Building location for Valley Park Community Centre."
     }
   ],
   "venues": [
@@ -1582,6 +1642,42 @@
           "valid_until": "2027-01-04"
         }
       ]
+    },
+    {
+      "id": "waterstones-fort-kinnaird",
+      "name": "Waterstones Fort Kinnaird",
+      "area": "Fort Kinnaird",
+      "address": "Fort Kinnaird Shopping Park, Newcraighall Road, Edinburgh EH15 3RD",
+      "latitude": 55.9337321,
+      "longitude": -3.1032284,
+      "sources": [
+        "waterstones-fort-kinnaird-address-location",
+        "waterstones-fort-kinnaird-location"
+      ]
+    },
+    {
+      "id": "fairmilehead-parish-church",
+      "name": "Fairmilehead Parish Church",
+      "area": "Fairmilehead",
+      "address": "1a Frogston Road West, Edinburgh EH10 7AA",
+      "latitude": 55.90156,
+      "longitude": -3.20354,
+      "sources": [
+        "fairmilehead-parish-church-address-location",
+        "fairmilehead-parish-church-location"
+      ]
+    },
+    {
+      "id": "valley-park-community-centre",
+      "name": "Valley Park Community Centre",
+      "area": "Burdiehouse",
+      "address": "37 Southhouse Road, Edinburgh EH17 8EU",
+      "latitude": 55.89837,
+      "longitude": -3.15616,
+      "sources": [
+        "valley-park-community-centre-address-location",
+        "valley-park-community-centre-location"
+      ]
     }
   ],
   "activities": [
@@ -2502,24 +2598,126 @@
     },
     {
       "id": "jo-jingles",
-      "name": "Jo Jingles Edinburgh",
-      "venue_id": null,
+      "name": "Jo Jingles Family Time at Waterstones Fort Kinnaird",
+      "venue_id": "waterstones-fort-kinnaird",
       "category": "music",
       "kind": "course",
       "setting": "indoor",
       "energy": "moderate",
-      "booking": "session",
+      "booking": "term",
       "visit_status": "not-yet-visited",
-      "description": "Music and movement classes; check individual sessions for age and venue.",
+      "description": "Music and movement for mixed ages from 10 weeks. £9 per class, booked by the half term or full term.",
       "sources": [
+        "jo-jingles-waterstones-fort-kinnaird",
         "jo-jingles"
       ],
       "min_age_months": null,
       "max_age_months": null,
       "price_from_gbp": null,
       "status": "active",
-      "status_note": null,
-      "provider_id": "jo-jingles"
+      "status_note": "Check the block total and any holiday changes before booking.",
+      "provider_id": "jo-jingles",
+      "programme_id": "jo-jingles-family-time",
+      "weekly": [
+        {
+          "weekday": 1,
+          "start": "09:30",
+          "end": "10:15",
+          "valid_from": "2027-01-12",
+          "valid_until": "2027-02-09",
+          "source": "jo-jingles-waterstones-fort-kinnaird"
+        },
+        {
+          "weekday": 1,
+          "start": "09:30",
+          "end": "10:15",
+          "valid_from": "2027-02-23",
+          "valid_until": "2027-03-30",
+          "source": "jo-jingles-waterstones-fort-kinnaird"
+        }
+      ]
+    },
+    {
+      "id": "jo-jingles-fairmilehead-parish-church",
+      "name": "Jo Jingles Family Time at Fairmilehead Parish Church",
+      "venue_id": "fairmilehead-parish-church",
+      "category": "music",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "not-yet-visited",
+      "description": "Music and movement for mixed ages from 10 weeks. £9 per class, booked by the half term or full term.",
+      "sources": [
+        "jo-jingles-fairmilehead-parish-church",
+        "jo-jingles"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": "Check the block total and any holiday changes before booking.",
+      "provider_id": "jo-jingles",
+      "programme_id": "jo-jingles-family-time",
+      "weekly": [
+        {
+          "weekday": 4,
+          "start": "09:30",
+          "end": "10:15",
+          "valid_from": "2027-01-15",
+          "valid_until": "2027-02-12",
+          "source": "jo-jingles-fairmilehead-parish-church"
+        },
+        {
+          "weekday": 4,
+          "start": "09:30",
+          "end": "10:15",
+          "valid_from": "2027-02-26",
+          "valid_until": "2027-04-02",
+          "source": "jo-jingles-fairmilehead-parish-church"
+        }
+      ]
+    },
+    {
+      "id": "jo-jingles-valley-park-community-centre",
+      "name": "Jo Jingles Family Time at Valley Park Community Centre",
+      "venue_id": "valley-park-community-centre",
+      "category": "music",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "not-yet-visited",
+      "description": "Music and movement for mixed ages from 10 weeks to preschool age. £9 per class, booked by the half term or full term.",
+      "sources": [
+        "jo-jingles-valley-park-community-centre",
+        "jo-jingles"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": "Check the block total and any holiday changes before booking.",
+      "provider_id": "jo-jingles",
+      "programme_id": "jo-jingles-family-time",
+      "weekly": [
+        {
+          "weekday": 4,
+          "start": "09:30",
+          "end": "10:15",
+          "valid_from": "2027-01-15",
+          "valid_until": "2027-02-12",
+          "source": "jo-jingles-valley-park-community-centre"
+        },
+        {
+          "weekday": 4,
+          "start": "09:30",
+          "end": "10:15",
+          "valid_from": "2027-02-26",
+          "valid_until": "2027-04-02",
+          "source": "jo-jingles-valley-park-community-centre"
+        }
+      ]
     },
     {
       "id": "big-ears",
@@ -3808,6 +4006,11 @@
       "id": "sing-and-sign",
       "name": "Sing and Sign",
       "kind": "provider"
+    },
+    {
+      "id": "jo-jingles-family-time",
+      "name": "Jo Jingles Family Time",
+      "kind": "programme"
     }
   ]
 }
