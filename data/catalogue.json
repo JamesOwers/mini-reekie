@@ -159,8 +159,8 @@
     {
       "id": "sing-and-sign",
       "url": "https://singandsign.co.uk/classes/classes-near-you/edinburgh",
-      "reviewed": "2026-12-30",
-      "evidence": "Baby signing classes incorporating songs and rhymes; term courses with occasional introductory sessions."
+      "reviewed": "2026-12-31",
+      "evidence": "Songs and rhymes introduce baby signing. The Edinburgh guide describes Stage One as suitable to around 16 months."
     },
     {
       "id": "baby-sensory",
@@ -686,6 +686,82 @@
       "reviewed": "2026-12-31",
       "monitor": false,
       "evidence": "Venue location for Sciennes Primary School."
+    },
+    {
+      "id": "sing-and-sign-booking",
+      "url": "https://www.bookmyclass.co.uk/SingandSign/default.aspx?FID=061",
+      "reviewed": "2026-12-31",
+      "evidence": "Edinburgh spring 2027 course starts, session counts and block prices. Select the relevant age category to check availability."
+    },
+    {
+      "id": "baby-sensory-marchmont-venue-site-location",
+      "url": "https://www.blackfordandgrangechurch.org.uk/cafe.html",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "Butterflies Café is at the former Marchmont St Giles site."
+    },
+    {
+      "id": "leith-st-andrews-location",
+      "url": "https://mapcarta.com/W90119460",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "Building location for Kin Collective at Leith St Andrew’s."
+    },
+    {
+      "id": "leith-st-andrews-site-location",
+      "url": "https://kincollective.org/contact/",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "Venue address and access information."
+    },
+    {
+      "id": "portobello-joppa-church-location",
+      "url": "https://mapcarta.com/W29454967",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "Building location for Portobello & Joppa Church."
+    },
+    {
+      "id": "liberton-kirk-location",
+      "url": "https://mapcarta.com/W61892217",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "Building location for Liberton Kirk."
+    },
+    {
+      "id": "liberton-kirk-site-location",
+      "url": "https://libertonkirk.net/about-us/",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "The Kirk gives EH16 6RY on Kirkgate. Book My Class lists EH16 6RX."
+    },
+    {
+      "id": "pregnancy-parents-centre-location",
+      "url": "https://a.checkmypostcode.uk/eh89rt",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "Approximate postcode pin for the Pleasance site."
+    },
+    {
+      "id": "pregnancy-parents-centre-site-location",
+      "url": "https://www.pregnancyandparents.org.uk/find-us",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "Venue address and access information."
+    },
+    {
+      "id": "stockbridge-church-location",
+      "url": "https://mapcarta.com/W77770979",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "Building location for Stockbridge Church."
+    },
+    {
+      "id": "stockbridge-church-site-location",
+      "url": "https://www.stockbridgechurch.org.uk/contact",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "Venue address and access information."
     }
   ],
   "venues": [
@@ -1357,12 +1433,13 @@
     },
     {
       "id": "baby-sensory-marchmont-venue",
-      "name": "Marchmont St Giles Parish Church",
+      "name": "Blackford and Grange Church (formerly Marchmont St Giles)",
       "area": "Marchmont",
-      "address": "1a Kilgraston Road, Edinburgh EH9 2DW",
+      "address": "Kilgraston Road, Edinburgh EH9 2DW",
       "sources": [
         "baby-sensory",
-        "baby-sensory-marchmont-venue-location"
+        "baby-sensory-marchmont-venue-location",
+        "baby-sensory-marchmont-venue-site-location"
       ],
       "latitude": 55.934482,
       "longitude": -3.193443
@@ -1797,6 +1874,70 @@
       "sources": [
         "merbabies-swimphony",
         "sciennes-primary-location"
+      ]
+    },
+    {
+      "id": "leith-st-andrews",
+      "name": "Kin Collective at Leith St Andrew’s",
+      "area": "Leith Links",
+      "address": "Lochend Road Hall, 410–412 Easter Road, Edinburgh EH6 8HT",
+      "latitude": 55.96863,
+      "longitude": -3.16727,
+      "sources": [
+        "sing-and-sign-booking",
+        "leith-st-andrews-location",
+        "leith-st-andrews-site-location"
+      ]
+    },
+    {
+      "id": "portobello-joppa-church",
+      "name": "Portobello & Joppa Church",
+      "area": "Portobello",
+      "address": "Brunstane Road North, Edinburgh EH15 2DL",
+      "latitude": 55.95025,
+      "longitude": -3.10262,
+      "sources": [
+        "sing-and-sign-booking",
+        "portobello-joppa-church-location"
+      ]
+    },
+    {
+      "id": "liberton-kirk",
+      "name": "Liberton Kirk",
+      "area": "Liberton",
+      "address": "Kirkgate, Edinburgh EH16 6RY",
+      "latitude": 55.91333,
+      "longitude": -3.16126,
+      "sources": [
+        "sing-and-sign-booking",
+        "liberton-kirk-location",
+        "liberton-kirk-site-location"
+      ]
+    },
+    {
+      "id": "pregnancy-parents-centre",
+      "name": "Pregnancy and Parents Centre",
+      "area": "Pleasance",
+      "address": "188 Pleasance, Edinburgh EH8 9RT",
+      "latitude": 55.9445,
+      "longitude": -3.181,
+      "sources": [
+        "sing-and-sign-booking",
+        "pregnancy-parents-centre-location",
+        "pregnancy-parents-centre-site-location"
+      ]
+    },
+    {
+      "id": "stockbridge-church",
+      "name": "Stockbridge Church",
+      "area": "Stockbridge",
+      "address": "7b Saxe Coburg Street, Edinburgh EH3 5BN",
+      "latitude": 55.96031,
+      "longitude": -3.20686,
+      "sources": [
+        "sing-and-sign-booking",
+        "stockbridge-church-location",
+        "stockbridge-church-site-location"
       ]
     }
   ],
@@ -3080,24 +3221,627 @@
     },
     {
       "id": "sing-and-sign",
-      "name": "Sing and Sign Edinburgh",
-      "venue_id": null,
+      "name": "Sing and Sign Babes at Butterflies Café",
+      "venue_id": "baby-sensory-marchmont-venue",
       "category": "music",
       "kind": "course",
       "setting": "indoor",
       "energy": "moderate",
       "booking": "term",
       "visit_status": "unknown",
-      "description": "Baby signing classes incorporating songs and rhymes; term courses with occasional introductory sessions.",
+      "description": "Explore early communication through songs and games with your baby. 6 sessions starting 25 January 2027.",
       "sources": [
+        "sing-and-sign-booking",
         "sing-and-sign"
       ],
       "min_age_months": null,
       "max_age_months": null,
-      "price_from_gbp": null,
+      "price_from_gbp": 54,
       "status": "active",
-      "status_note": null,
-      "provider_id": "sing-and-sign"
+      "status_note": "Check places, waiting lists and holiday breaks before booking.",
+      "provider_id": "sing-and-sign",
+      "programme_id": "sing-and-sign-babes",
+      "provider_age": {
+        "min_months": 0,
+        "max_months": 5,
+        "source": "sing-and-sign-booking"
+      },
+      "weekly": [
+        {
+          "weekday": 0,
+          "start": "12:30",
+          "valid_from": "2027-01-25",
+          "source": "sing-and-sign-booking"
+        }
+      ]
+    },
+    {
+      "id": "sing-and-sign-babes-leith-st-andrews",
+      "name": "Sing and Sign Babes at Kin Collective at Leith St Andrew’s",
+      "venue_id": "leith-st-andrews",
+      "category": "music",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Explore early communication through songs and games with your baby. 6 sessions starting 27 January 2027.",
+      "sources": [
+        "sing-and-sign-booking",
+        "sing-and-sign"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 54,
+      "status": "active",
+      "status_note": "Check places, waiting lists and holiday breaks before booking.",
+      "provider_id": "sing-and-sign",
+      "programme_id": "sing-and-sign-babes",
+      "provider_age": {
+        "min_months": 0,
+        "max_months": 5,
+        "source": "sing-and-sign-booking"
+      },
+      "weekly": [
+        {
+          "weekday": 2,
+          "start": "12:30",
+          "valid_from": "2027-01-27",
+          "source": "sing-and-sign-booking"
+        }
+      ]
+    },
+    {
+      "id": "sing-and-sign-babes-portobello-joppa-church",
+      "name": "Sing and Sign Babes at Portobello & Joppa Church",
+      "venue_id": "portobello-joppa-church",
+      "category": "music",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Explore early communication through songs and games with your baby. 6 sessions starting 28 January 2027.",
+      "sources": [
+        "sing-and-sign-booking",
+        "sing-and-sign"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 54,
+      "status": "active",
+      "status_note": "Check places, waiting lists and holiday breaks before booking.",
+      "provider_id": "sing-and-sign",
+      "programme_id": "sing-and-sign-babes",
+      "provider_age": {
+        "min_months": 0,
+        "max_months": 5,
+        "source": "sing-and-sign-booking"
+      },
+      "weekly": [
+        {
+          "weekday": 3,
+          "start": "13:15",
+          "valid_from": "2027-01-28",
+          "source": "sing-and-sign-booking"
+        }
+      ]
+    },
+    {
+      "id": "sing-and-sign-babes-liberton-kirk",
+      "name": "Sing and Sign Babes at Liberton Kirk",
+      "venue_id": "liberton-kirk",
+      "category": "music",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Explore early communication through songs and games with your baby. 6 sessions starting 3 February 2027.",
+      "sources": [
+        "sing-and-sign-booking",
+        "sing-and-sign"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 54,
+      "status": "active",
+      "status_note": "Check places, waiting lists and holiday breaks before booking.",
+      "provider_id": "sing-and-sign",
+      "programme_id": "sing-and-sign-babes",
+      "provider_age": {
+        "min_months": 0,
+        "max_months": 5,
+        "source": "sing-and-sign-booking"
+      },
+      "weekly": [
+        {
+          "weekday": 2,
+          "start": "12:20",
+          "valid_from": "2027-02-03",
+          "source": "sing-and-sign-booking"
+        }
+      ]
+    },
+    {
+      "id": "sing-and-sign-stage-one-pregnancy-parents-centre",
+      "name": "Sing and Sign Stage One at Pregnancy and Parents Centre",
+      "venue_id": "pregnancy-parents-centre",
+      "category": "music",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Learn signs for everyday routines through songs and rhymes. 10 sessions starting 8 January 2027.",
+      "sources": [
+        "sing-and-sign-booking",
+        "sing-and-sign"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 90,
+      "status": "active",
+      "status_note": "The booking form lists 6–14 months. The general guide suggests up to around 16 months. All Stage One times had waiting lists on 31 December. Check for openings and holiday breaks.",
+      "provider_id": "sing-and-sign",
+      "programme_id": "sing-and-sign-stage-one",
+      "provider_age": {
+        "min_months": 6,
+        "max_months": 14,
+        "source": "sing-and-sign-booking"
+      },
+      "weekly": [
+        {
+          "weekday": 4,
+          "start": "11:00",
+          "valid_from": "2027-01-08",
+          "source": "sing-and-sign-booking"
+        }
+      ]
+    },
+    {
+      "id": "sing-and-sign-stage-one-stockbridge-church",
+      "name": "Sing and Sign Stage One at Stockbridge Church",
+      "venue_id": "stockbridge-church",
+      "category": "music",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Learn signs for everyday routines through songs and rhymes. 10 sessions starting 9 January 2027.",
+      "sources": [
+        "sing-and-sign-booking",
+        "sing-and-sign"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 90,
+      "status": "active",
+      "status_note": "The booking form lists 6–14 months. The general guide suggests up to around 16 months. All Stage One times had waiting lists on 31 December. Check for openings and holiday breaks.",
+      "provider_id": "sing-and-sign",
+      "programme_id": "sing-and-sign-stage-one",
+      "provider_age": {
+        "min_months": 6,
+        "max_months": 14,
+        "source": "sing-and-sign-booking"
+      },
+      "weekly": [
+        {
+          "weekday": 5,
+          "start": "10:50",
+          "valid_from": "2027-01-09",
+          "source": "sing-and-sign-booking"
+        }
+      ]
+    },
+    {
+      "id": "sing-and-sign-stage-one-drill-hall",
+      "name": "Sing and Sign Stage One at Out of the Blue Drill Hall",
+      "venue_id": "drill-hall",
+      "category": "music",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Learn signs for everyday routines through songs and rhymes. 10 sessions starting 11 January 2027.",
+      "sources": [
+        "sing-and-sign-booking",
+        "sing-and-sign"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 90,
+      "status": "active",
+      "status_note": "Choose one of the two start times. The booking form lists 6–14 months. The general guide suggests up to around 16 months. All Stage One times had waiting lists on 31 December. Check for openings and holiday breaks.",
+      "provider_id": "sing-and-sign",
+      "programme_id": "sing-and-sign-stage-one",
+      "provider_age": {
+        "min_months": 6,
+        "max_months": 14,
+        "source": "sing-and-sign-booking"
+      },
+      "weekly": [
+        {
+          "weekday": 0,
+          "start": "11:00",
+          "valid_from": "2027-01-11",
+          "source": "sing-and-sign-booking"
+        },
+        {
+          "weekday": 0,
+          "start": "12:00",
+          "valid_from": "2027-01-11",
+          "source": "sing-and-sign-booking"
+        }
+      ]
+    },
+    {
+      "id": "sing-and-sign-stage-one-baby-sensory-marchmont-venue",
+      "name": "Sing and Sign Stage One at Butterflies Café",
+      "venue_id": "baby-sensory-marchmont-venue",
+      "category": "music",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Learn signs for everyday routines through songs and rhymes. 10 sessions starting 11 January 2027.",
+      "sources": [
+        "sing-and-sign-booking",
+        "sing-and-sign"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 90,
+      "status": "active",
+      "status_note": "The booking form lists 6–14 months. The general guide suggests up to around 16 months. All Stage One times had waiting lists on 31 December. Check for openings and holiday breaks.",
+      "provider_id": "sing-and-sign",
+      "programme_id": "sing-and-sign-stage-one",
+      "provider_age": {
+        "min_months": 6,
+        "max_months": 14,
+        "source": "sing-and-sign-booking"
+      },
+      "weekly": [
+        {
+          "weekday": 0,
+          "start": "11:15",
+          "valid_from": "2027-01-11",
+          "source": "sing-and-sign-booking"
+        }
+      ]
+    },
+    {
+      "id": "sing-and-sign-stage-one-leith-st-andrews",
+      "name": "Sing and Sign Stage One at Kin Collective at Leith St Andrew’s",
+      "venue_id": "leith-st-andrews",
+      "category": "music",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Learn signs for everyday routines through songs and rhymes. 10 sessions starting 13 January 2027.",
+      "sources": [
+        "sing-and-sign-booking",
+        "sing-and-sign"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 90,
+      "status": "active",
+      "status_note": "The booking form lists 6–14 months. The general guide suggests up to around 16 months. All Stage One times had waiting lists on 31 December. Check for openings and holiday breaks.",
+      "provider_id": "sing-and-sign",
+      "programme_id": "sing-and-sign-stage-one",
+      "provider_age": {
+        "min_months": 6,
+        "max_months": 14,
+        "source": "sing-and-sign-booking"
+      },
+      "weekly": [
+        {
+          "weekday": 2,
+          "start": "11:15",
+          "valid_from": "2027-01-13",
+          "source": "sing-and-sign-booking"
+        }
+      ]
+    },
+    {
+      "id": "sing-and-sign-stage-one-liberton-kirk",
+      "name": "Sing and Sign Stage One at Liberton Kirk",
+      "venue_id": "liberton-kirk",
+      "category": "music",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Learn signs for everyday routines through songs and rhymes. 10 sessions starting 13 January 2027.",
+      "sources": [
+        "sing-and-sign-booking",
+        "sing-and-sign"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 90,
+      "status": "active",
+      "status_note": "The booking form lists 6–14 months. The general guide suggests up to around 16 months. All Stage One times had waiting lists on 31 December. Check for openings and holiday breaks.",
+      "provider_id": "sing-and-sign",
+      "programme_id": "sing-and-sign-stage-one",
+      "provider_age": {
+        "min_months": 6,
+        "max_months": 14,
+        "source": "sing-and-sign-booking"
+      },
+      "weekly": [
+        {
+          "weekday": 2,
+          "start": "13:20",
+          "valid_from": "2027-01-13",
+          "source": "sing-and-sign-booking"
+        }
+      ]
+    },
+    {
+      "id": "sing-and-sign-stage-one-portobello-joppa-church",
+      "name": "Sing and Sign Stage One at Portobello & Joppa Church",
+      "venue_id": "portobello-joppa-church",
+      "category": "music",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Learn signs for everyday routines through songs and rhymes. 10 sessions starting 14 January 2027.",
+      "sources": [
+        "sing-and-sign-booking",
+        "sing-and-sign"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 90,
+      "status": "active",
+      "status_note": "Choose one of the two start times. The booking form lists 6–14 months. The general guide suggests up to around 16 months. All Stage One times had waiting lists on 31 December. Check for openings and holiday breaks.",
+      "provider_id": "sing-and-sign",
+      "programme_id": "sing-and-sign-stage-one",
+      "provider_age": {
+        "min_months": 6,
+        "max_months": 14,
+        "source": "sing-and-sign-booking"
+      },
+      "weekly": [
+        {
+          "weekday": 3,
+          "start": "10:50",
+          "valid_from": "2027-01-14",
+          "source": "sing-and-sign-booking"
+        },
+        {
+          "weekday": 3,
+          "start": "12:00",
+          "valid_from": "2027-01-14",
+          "source": "sing-and-sign-booking"
+        }
+      ]
+    },
+    {
+      "id": "sing-and-sign-stage-two-pregnancy-parents-centre",
+      "name": "Sing and Sign Stage Two at Pregnancy and Parents Centre",
+      "venue_id": "pregnancy-parents-centre",
+      "category": "music",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Build your toddler’s signing vocabulary with songs about colours and manners. 10 sessions starting 8 January 2027.",
+      "sources": [
+        "sing-and-sign-booking",
+        "sing-and-sign"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 90,
+      "status": "active",
+      "status_note": "Waiting list on 31 December. Check for openings and holiday breaks.",
+      "provider_id": "sing-and-sign",
+      "programme_id": "sing-and-sign-stage-two",
+      "provider_age": {
+        "min_months": 14,
+        "max_months": 24,
+        "source": "sing-and-sign-booking"
+      },
+      "weekly": [
+        {
+          "weekday": 4,
+          "start": "09:55",
+          "valid_from": "2027-01-08",
+          "source": "sing-and-sign-booking"
+        }
+      ]
+    },
+    {
+      "id": "sing-and-sign-stage-two-stockbridge-church",
+      "name": "Sing and Sign Stage Two at Stockbridge Church",
+      "venue_id": "stockbridge-church",
+      "category": "music",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Build your toddler’s signing vocabulary with songs about colours and manners. 10 sessions starting 9 January 2027.",
+      "sources": [
+        "sing-and-sign-booking",
+        "sing-and-sign"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 90,
+      "status": "active",
+      "status_note": "Waiting list on 31 December. Check for openings and holiday breaks.",
+      "provider_id": "sing-and-sign",
+      "programme_id": "sing-and-sign-stage-two",
+      "provider_age": {
+        "min_months": 14,
+        "max_months": 24,
+        "source": "sing-and-sign-booking"
+      },
+      "weekly": [
+        {
+          "weekday": 5,
+          "start": "09:45",
+          "valid_from": "2027-01-09",
+          "source": "sing-and-sign-booking"
+        }
+      ]
+    },
+    {
+      "id": "sing-and-sign-stage-two-drill-hall",
+      "name": "Sing and Sign Stage Two at Out of the Blue Drill Hall",
+      "venue_id": "drill-hall",
+      "category": "music",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Build your toddler’s signing vocabulary with songs about colours and manners. 10 sessions starting 11 January 2027.",
+      "sources": [
+        "sing-and-sign-booking",
+        "sing-and-sign"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 90,
+      "status": "active",
+      "status_note": "Waiting list on 31 December. Check for openings and holiday breaks.",
+      "provider_id": "sing-and-sign",
+      "programme_id": "sing-and-sign-stage-two",
+      "provider_age": {
+        "min_months": 14,
+        "max_months": 24,
+        "source": "sing-and-sign-booking"
+      },
+      "weekly": [
+        {
+          "weekday": 0,
+          "start": "10:00",
+          "valid_from": "2027-01-11",
+          "source": "sing-and-sign-booking"
+        }
+      ]
+    },
+    {
+      "id": "sing-and-sign-stage-two-baby-sensory-marchmont-venue",
+      "name": "Sing and Sign Stage Two at Butterflies Café",
+      "venue_id": "baby-sensory-marchmont-venue",
+      "category": "music",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Build your toddler’s signing vocabulary with songs about colours and manners. 10 sessions starting 11 January 2027.",
+      "sources": [
+        "sing-and-sign-booking",
+        "sing-and-sign"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 90,
+      "status": "active",
+      "status_note": "Check places, waiting lists and holiday breaks before booking.",
+      "provider_id": "sing-and-sign",
+      "programme_id": "sing-and-sign-stage-two",
+      "provider_age": {
+        "min_months": 14,
+        "max_months": 24,
+        "source": "sing-and-sign-booking"
+      },
+      "weekly": [
+        {
+          "weekday": 0,
+          "start": "10:00",
+          "valid_from": "2027-01-11",
+          "source": "sing-and-sign-booking"
+        }
+      ]
+    },
+    {
+      "id": "sing-and-sign-stage-two-leith-st-andrews",
+      "name": "Sing and Sign Stage Two at Kin Collective at Leith St Andrew’s",
+      "venue_id": "leith-st-andrews",
+      "category": "music",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Build your toddler’s signing vocabulary with songs about colours and manners. 10 sessions starting 13 January 2027.",
+      "sources": [
+        "sing-and-sign-booking",
+        "sing-and-sign"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 90,
+      "status": "active",
+      "status_note": "Waiting list on 31 December. Check for openings and holiday breaks.",
+      "provider_id": "sing-and-sign",
+      "programme_id": "sing-and-sign-stage-two",
+      "provider_age": {
+        "min_months": 14,
+        "max_months": 24,
+        "source": "sing-and-sign-booking"
+      },
+      "weekly": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "valid_from": "2027-01-13",
+          "source": "sing-and-sign-booking"
+        }
+      ]
+    },
+    {
+      "id": "sing-and-sign-stage-two-portobello-joppa-church",
+      "name": "Sing and Sign Stage Two at Portobello & Joppa Church",
+      "venue_id": "portobello-joppa-church",
+      "category": "music",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Build your toddler’s signing vocabulary with songs about colours and manners. 10 sessions starting 14 January 2027.",
+      "sources": [
+        "sing-and-sign-booking",
+        "sing-and-sign"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 90,
+      "status": "active",
+      "status_note": "Waiting list on 31 December. Check for openings and holiday breaks.",
+      "provider_id": "sing-and-sign",
+      "programme_id": "sing-and-sign-stage-two",
+      "provider_age": {
+        "min_months": 14,
+        "max_months": 24,
+        "source": "sing-and-sign-booking"
+      },
+      "weekly": [
+        {
+          "weekday": 3,
+          "start": "09:45",
+          "valid_from": "2027-01-14",
+          "source": "sing-and-sign-booking"
+        }
+      ]
     },
     {
       "id": "baby-sensory",
@@ -4589,6 +5333,21 @@
     {
       "id": "merbabies-starfish-stanley",
       "name": "Merbabies Starfish and Stanley",
+      "kind": "programme"
+    },
+    {
+      "id": "sing-and-sign-babes",
+      "name": "Sing and Sign Babes",
+      "kind": "programme"
+    },
+    {
+      "id": "sing-and-sign-stage-one",
+      "name": "Sing and Sign Stage One",
+      "kind": "programme"
+    },
+    {
+      "id": "sing-and-sign-stage-two",
+      "name": "Sing and Sign Stage Two",
       "kind": "programme"
     }
   ]
