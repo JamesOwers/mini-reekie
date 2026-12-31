@@ -175,7 +175,8 @@ try {
       assert.deepEqual(await resultIds(), []);
       await page.locator('#age').selectOption('');
       await search.fill('Tumbles');
-      const pin = page.locator('#map .leaflet-interactive');
+      const pin = page.locator('#map .activity-map-marker');
+      assert.equal(await pin.innerText(), '🧸');
       await pin.dispatchEvent('click');
       await page.locator('.leaflet-popup-content a[href="#tumbles"]').click();
       const hours = page.locator('#tumbles .opening-hours');
@@ -198,12 +199,19 @@ try {
         /Published coordinates|Soft play at the Royal Commonwealth Pool/,
       );
       assert.equal(await clambersDetails.getByRole('link', { name: 'Public transport ↗' }).count(), 1);
+      await search.fill('Bellfield');
+      const bellfield = page.locator('#map .activity-map-marker');
+      assert.equal(await bellfield.count(), 1);
+      assert(Number(await bellfield.innerText()) >= 3);
+      await bellfield.dispatchEvent('click');
+      assert.equal(await page.locator('.leaflet-popup-content a[href="#busy-bees-bellfield"]').count(), 1);
+      assert.equal(await page.locator('.leaflet-popup-content a[href="#porty-judo-bellfield"]').count(), 1);
       await search.fill('PIRATE PARK');
       assert.deepEqual(await resultIds(), ['straiton-place']);
-      assert.equal(await page.locator('#map .leaflet-interactive').count(), 1);
+      assert.equal(await page.locator('#map .activity-map-marker').count(), 1);
       await page.locator('#category').selectOption('music');
       assert.equal((await resultIds()).length, 0);
-      assert.equal(await page.locator('#map .leaflet-interactive').count(), 0);
+      assert.equal(await page.locator('#map .activity-map-marker').count(), 0);
       assert.match(await page.locator('#status').textContent(), /No matching ideas/);
       await page.getByRole('button', { name: 'Clear search' }).click();
       assert.equal(await search.inputValue(), '');
