@@ -380,6 +380,22 @@ try {
       await page.evaluate(() => window.locationCallbacks[2].error({ code: 1 }));
       assert.equal(await near.getAttribute('aria-pressed'), 'false');
       assert.match(await page.locator('#status').textContent(), /Location unavailable/);
+      await page.goto('http://localhost:4173/mini-reekie/?view=explore&activity=tumbles');
+      assert(await page.locator('#tumbles .card-details').isVisible());
+      await page.reload();
+      assert(await page.locator('#tumbles .card-details').isVisible());
+      await page.goto('http://localhost:4173/mini-reekie/?view=explore&category=swimming&when=any');
+      assert.equal(await page.locator('#category').inputValue(), 'swimming');
+      const swimmingIds = await resultIds();
+      assert(swimmingIds.length > 0);
+      if (mobile) await activate(page.locator('#filter-panel summary'));
+      await page.locator('#category').selectOption('music');
+      await page.goBack();
+      assert.deepEqual(await resultIds(), swimmingIds);
+      await page.reload();
+      assert.deepEqual(await resultIds(), swimmingIds);
+      await page.goto('http://localhost:4173/mini-reekie/?view=explore&activity=missing');
+      assert.match(await page.locator('#status').textContent(), /no longer available/);
       await page.close();
     }
     await Promise.all([checkViewport(390), checkViewport(1280)]);

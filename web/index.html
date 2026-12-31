@@ -20,7 +20,7 @@
           <label>Where<select id="setting"><option value="">Anywhere</option><option value="indoor">Indoors</option><option value="outdoor">Outdoors</option></select></label>
           <label>Budget<select id="budget"><option value="">Any cost</option><option value="0">Free</option><option value="5">Up to £5</option><option value="10">Up to £10</option></select></label>
           <label>Area<select id="area"><option value="">All areas</option></select></label>
-          <label class="check"><input type="checkbox" id="visited"/> Personally tried only</label><button id="reset" class="secondary">Reset filters</button>
+          <label class="check"><input type="checkbox" id="visited"/> Personally tried only</label><button id="reset" class="secondary">Reset filters</button><button id="share-search" class="secondary" type="button">Copy search link</button>
         </div></details>
         <section id="map-section" hidden><h2>Explore the map</h2><p>Only places with verified coordinates appear on the map. All listings are available in the list.</p><div class="map-search"><label for="map-search">Search activities and places</label><div class="map-search-controls"><input id="map-search" type="search" placeholder="e.g. Pirate Park or Portobello" autocomplete="off"/><button id="clear-map-search" class="secondary" type="button">Clear search</button></div></div><button id="show-location" class="secondary" type="button" aria-pressed="false">Show my location</button><p id="location-message" role="status"></p><p id="location-legend" hidden><span aria-hidden="true" style="color:#2563eb">●</span> Your location</p><div id="map"></div></section>
         <p class="status" id="status" role="status"></p>
