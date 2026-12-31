@@ -152,6 +152,73 @@ function drawMapMarkers() {
   }
 }
 
+type ViewMode = 'find' | 'explore' | 'about';
+let currentView: ViewMode = 'find';
+let restoringUrl = false;
+
+function searchUrl(activityId?: string) {
+  const url = new URL(window.location.pathname, window.location.origin);
+  url.searchParams.set('view', activityId ? 'explore' : currentView);
+  if (activityId) {
+    url.searchParams.set('activity', activityId);
+  } else {
+    for (const field of fields) url.searchParams.set(field, filters[field]);
+    url.searchParams.set('visited', String(filters.visited));
+    if (exploring && mapSearch) url.searchParams.set('q', mapSearch);
+  }
+  return url;
+}
+
+function recordUrl() {
+  if (restoringUrl) return;
+  const url = searchUrl();
+  if (url.href !== window.location.href) history.pushState(null, '', url);
+}
+
+async function copyLink(url: URL, button: HTMLButtonElement) {
+  try {
+    await navigator.clipboard.writeText(url.href);
+    button.textContent = 'Link copied';
+  } catch {
+    window.prompt('Copy this link', url.href);
+  }
+}
+
+function restoreUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const explicit = params.has('view') || params.has('activity') || fields.some((field) => params.has(field)) || params.has('q') || params.has('visited');
+  const activityId = params.get('activity');
+  if (explicit) {
+    filters = { ...defaults };
+    for (const field of fields) {
+      const value = params.get(field);
+      if (value !== null && Array.from($<HTMLSelectElement>(field).options).some((option) => option.value === value)) {
+        filters[field] = value;
+      }
+    }
+    filters.visited = params.get('visited') === 'true';
+    mapSearch = params.get('q') ?? '';
+  }
+  if (activityId) {
+    filters = { ...defaults, when: 'any' };
+    mapSearch = '';
+  }
+  $<HTMLInputElement>('map-search').value = mapSearch;
+  restoringUrl = true;
+  const mode = params.get('view');
+  view(activityId || mode === 'explore' ? 'explore' : mode === 'about' ? 'about' : 'find');
+  if (activityId) {
+    const card = document.getElementById(activityId);
+    if (card?.classList.contains('activity-card')) {
+      card.querySelector<HTMLButtonElement>('.card-toggle[aria-expanded="false"]')?.click();
+      card.scrollIntoView({ block: 'start' });
+    } else {
+      $('status').textContent = 'This activity link is no longer available. Browse other ideas below.';
+    }
+  }
+  restoringUrl = false;
+}
+
 function venueFor(activity: Activity): Venue | undefined {
   return activity.venue_id ? venues.get(activity.venue_id) : undefined;
 }
@@ -356,6 +423,10 @@ function makeCard(activity: Activity, featured = false) {
       ),
     );
   expanded.append(links);
+  const share = el('button', 'Copy activity link', 'secondary');
+  share.type = 'button';
+  share.addEventListener('click', () => void copyLink(searchUrl(activity.id), share));
+  expanded.append(share);
   body.append(toggle, expanded);
   card.append(art, body);
   return card;
@@ -441,6 +512,7 @@ function appendMore(moveFocus: boolean) {
 
 function render() {
   sync();
+  recordUrl();
   const items = catalogue.activities.filter(
     (a) =>
       matches(a, venueFor(a), filters) &&
@@ -525,16 +597,18 @@ function render() {
   $('near').classList.toggle('selected', nearRequested);
   $('near').setAttribute('aria-pressed', String(nearRequested));
 }
-function view(mode: 'find' | 'explore' | 'about') {
+function view(mode: ViewMode) {
+  currentView = mode;
   exploring = mode === 'explore';
   $('workspace').hidden = mode === 'about';
   $('about').hidden = mode !== 'about';
   for (const id of ['find', 'explore', 'about']) $('nav-' + id).classList.toggle('active', id === mode);
-  if (exploring) {
+  if (exploring && !restoringUrl) {
     filters.when = 'any';
   }
   if (mode !== 'about') render();
   else {
+    recordUrl();
     scrollObserver?.disconnect();
     scrollObserver = null;
   }
@@ -661,4 +735,8 @@ $('show-location').addEventListener('click', () => {
   );
 });
 $<HTMLDetailsElement>('filter-panel').open = !window.matchMedia('(max-width: 520px)').matches;
-render();
+const shareSearch = $<HTMLButtonElement>('share-search');
+shareSearch.addEventListener('click', () => void copyLink(searchUrl(), shareSearch));
+window.addEventListener('popstate', restoreUrl);
+restoreUrl();
+if (!window.location.search) history.replaceState(null, '', searchUrl());
