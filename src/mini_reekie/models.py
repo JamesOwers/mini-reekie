@@ -36,7 +36,7 @@ class OpeningRule(Record):
     """Local hours for selected weekdays. Dated rules override regular hours."""
 
     source: str
-    days: list[Weekday] = Field(min_length=1, max_length=7)
+    days: list[Weekday]
     status: Literal["open", "closed", "appointment", "unknown"]
     intervals: list[str] = Field(default_factory=list)
     valid_from: date | None = None
@@ -45,8 +45,8 @@ class OpeningRule(Record):
     @model_validator(mode="after")
     def validate_rule(self) -> "OpeningRule":
         """Reject ambiguous dates, invalid clock times and overlapping intervals."""
-        if len(set(self.days)) != len(self.days):
-            raise ValueError("Duplicate weekday")
+        if not self.days or len(set(self.days)) != len(self.days):
+            raise ValueError("Specify at least one weekday without duplicates")
         if (self.valid_from is None) != (self.valid_until is None) or (
             self.valid_from and self.valid_until and self.valid_from > self.valid_until
         ):

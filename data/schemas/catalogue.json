@@ -411,8 +411,6 @@
             ],
             "type": "string"
           },
-          "maxItems": 7,
-          "minItems": 1,
           "title": "Days",
           "type": "array"
         },

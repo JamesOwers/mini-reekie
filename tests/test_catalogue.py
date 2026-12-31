@@ -73,6 +73,8 @@ def test_opening_hours() -> None:
     }
     Venue.model_validate({**venue, "opening_hours": [rule, special]})
     for invalid in (
+        {"days": []},
+        {"days": ["Wed", "Wed"]},
         {"intervals": ["10:00-09:00"]},
         {"intervals": ["10:00-25:00"]},
         {"intervals": ["10:00-12:00", "11:00-13:00"]},
