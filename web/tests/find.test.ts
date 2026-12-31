@@ -33,6 +33,13 @@ describe('discovery', () => {
   it('never treats unknown price as free', () => {
     expect(matches(activity, undefined, { ...defaults, budget: '0' })).toBe(false);
   });
+  it('keeps venue-less programme overviews in Any time only', () => {
+    const overview: Activity = { ...activity, kind: 'event', programme_id: 'festival' };
+    expect(timing(overview, 'any')).toBe('check');
+    for (const when of ['today', 'tomorrow', 'weekend']) {
+      expect(timing(overview, when)).toBe('exclude');
+    }
+  });
   it('does not present term courses as available today', () => {
     expect(timing({ ...activity, kind: 'course', booking: 'term' }, 'today')).toBe('exclude');
   });

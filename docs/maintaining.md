@@ -50,3 +50,12 @@ The daily refresh requests a review once a timetable source is 30 days old,
 even if a dynamic booking page has the same HTML. Open the provider's booking
 calendar, expand the days at each pool, and compare levels and times before
 advancing the source's `reviewed` date. Ignore fluctuating seat counts.
+
+## Programmes awaiting performances
+
+Keep Big Ears, Little Ears and the Children's Festival searchable by their
+original IDs under Any time. Check the linked programme pages when the daily
+monitor flags changes. An unchanged page does not confirm a performance.
+For each confirmed Edinburgh show, link a venue-specific listing to the same
+programme and attach the edition ID to its dated occurrences where applicable.
+Never use the festival's full date range as a performance schedule.

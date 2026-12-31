@@ -138,6 +138,8 @@ export function timing(
 ): 'scheduled' | 'check' | 'exclude' {
   if (activity.status === 'temporarily-closed') return when === 'any' ? 'check' : 'exclude';
   if (when === 'any') return 'check';
+  // Programme overviews have no physical performance to recommend for a specific day.
+  if (activity.kind === 'event' && activity.programme_id && !activity.venue_id) return 'exclude';
   // A term course is never a spontaneous drop-in, even if it has dated meetings.
   if (activity.kind === 'course' || activity.booking === 'term') return 'exclude';
   const dates = dateOptions(when, now);

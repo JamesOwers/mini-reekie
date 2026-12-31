@@ -762,6 +762,24 @@
       "reviewed": "2026-12-31",
       "monitor": false,
       "evidence": "Venue address and access information."
+    },
+    {
+      "id": "big-ears-dates",
+      "url": "https://www.sco.org.uk/events/big-ears-little-ears/",
+      "reviewed": "2026-12-31",
+      "evidence": "The April concerts listed are in St Andrews and Perth. Check for new Edinburgh dates."
+    },
+    {
+      "id": "imaginate-programme",
+      "url": "https://www.imaginate.org.uk/festival/",
+      "reviewed": "2026-12-31",
+      "evidence": "Review new shows for Edinburgh venues, dates and individual age guidance."
+    },
+    {
+      "id": "imaginate-2027-dates",
+      "url": "https://www.imaginate.org.uk/festival/delegates/",
+      "reviewed": "2026-12-31",
+      "evidence": "Imaginate confirms the festival runs from 29 May to 6 June 2027."
     }
   ],
   "venues": [
@@ -4049,13 +4067,14 @@
       "visit_status": "not-yet-visited",
       "description": "Scottish Chamber Orchestra's interactive concerts for children under five and their grown-ups.",
       "sources": [
+        "big-ears-dates",
         "big-ears"
       ],
       "min_age_months": 0,
       "max_age_months": 59,
       "price_from_gbp": null,
-      "status": "active",
-      "status_note": null,
+      "status": "unknown",
+      "status_note": "Check the concert listings for the next Edinburgh date and venue.",
       "provider_id": "scottish-chamber-orchestra",
       "programme_id": "big-ears"
     },
@@ -4118,10 +4137,15 @@
       "visit_status": "unknown",
       "description": "Annual festival of theatre, dance, circus, music and storytelling; check individual shows for age suitability and venue.",
       "sources": [
+        "imaginate-programme",
+        "imaginate-2027-dates",
         "imaginate"
       ],
       "provider_id": "imaginate",
-      "programme_id": "imaginate-festival"
+      "programme_id": "imaginate-festival",
+      "venue_id": null,
+      "status": "unknown",
+      "status_note": "29 May to 6 June 2027. Check the programme for individual show times and venues."
     },
     {
       "id": "commonwealth-casual-swim",
@@ -5243,7 +5267,18 @@
       "programme_id": "bookbug"
     }
   ],
-  "festival_editions": [],
+  "festival_editions": [
+    {
+      "id": "imaginate-2027",
+      "festival_id": "imaginate-festival",
+      "name": "Edinburgh International Children's Festival 2027",
+      "start": "2027-05-29",
+      "end": "2027-06-06",
+      "sources": [
+        "imaginate-2027-dates"
+      ]
+    }
+  ],
   "groups": [
     {
       "id": "baby-sensory",
