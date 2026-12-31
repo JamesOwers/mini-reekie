@@ -135,8 +135,8 @@
     {
       "id": "bookbug",
       "url": "https://www.edinburgh.gov.uk/bookbug",
-      "reviewed": "2026-12-30",
-      "evidence": "Edinburgh Council weekly Bookbug timetable; Portobello Wednesdays and Saturdays, Piershill Wednesdays; no booking required. Check holiday exceptions."
+      "reviewed": "2026-12-31",
+      "evidence": "Free songs and stories for ages 0–4. Central offers English sessions on Tuesdays and Fridays. Portobello and Piershill have drop-in sessions. Check holiday changes."
     },
     {
       "id": "art-stomps",
@@ -494,6 +494,90 @@
       "url": "https://www.edinburghjudo.com/schools",
       "reviewed": "2026-12-31",
       "evidence": "Portobello community classes take place on Tuesdays during term time, with advance booking via BookWhen."
+    },
+    {
+      "id": "portalibri",
+      "url": "https://www.euansguide.com/venues/portalibri-edinburgh-167-171/reviews/a-cosy-reading-cave-in-the-centre-of-porty",
+      "reviewed": "2026-12-31",
+      "evidence": "Visitor account of the bookshop, café and reading space.",
+      "monitor": false
+    },
+    {
+      "id": "portalibri-address",
+      "url": "https://ratings.food.gov.uk/business/1867348",
+      "reviewed": "2026-12-31",
+      "evidence": "Food Standards Agency listing for the café on Portobello High Street.",
+      "monitor": false
+    },
+    {
+      "id": "portalibri-map",
+      "url": "https://directindex.org/r/tillsbookshop.co.uk",
+      "reviewed": "2026-12-31",
+      "evidence": "PortaLibri directory map location.",
+      "monitor": false
+    },
+    {
+      "id": "portalibri-hours",
+      "url": "https://staycation.co.uk/edinburgh/restaurants/portalibri",
+      "reviewed": "2026-12-31",
+      "evidence": "Directory hours agree with Wotsitcalled. Check holiday changes with the café."
+    },
+    {
+      "id": "library-books",
+      "url": "https://www.edinburgh.gov.uk/libraries-fives",
+      "reviewed": "2026-12-31",
+      "evidence": "Edinburgh Libraries offers picture books and free borrowing for under-fives."
+    },
+    {
+      "id": "central-children",
+      "url": "https://www.edinburgh.gov.uk/directory-record/1812902/central-children-s-library",
+      "reviewed": "2026-12-31",
+      "evidence": "Children’s Library hours, picture books, Saturday storytime and Duplo during Lego Club."
+    },
+    {
+      "id": "central-map",
+      "url": "https://mapcarta.com/W42121790",
+      "reviewed": "2026-12-31",
+      "evidence": "Central Library building on George IV Bridge.",
+      "monitor": false
+    },
+    {
+      "id": "nls-visit",
+      "url": "https://www.nls.uk/visit/george-iv-bridge/",
+      "reviewed": "2026-12-31",
+      "evidence": "Public opening hours, baby changing, toys and books in the Discovery Room and café."
+    },
+    {
+      "id": "nls-map",
+      "url": "https://mapcarta.com/W42121791",
+      "reviewed": "2026-12-31",
+      "evidence": "National Library of Scotland building on George IV Bridge.",
+      "monitor": false
+    },
+    {
+      "id": "nls-new-year",
+      "url": "https://www.nls.uk/visit/seasonal-hours/",
+      "reviewed": "2026-12-31",
+      "evidence": "George IV Bridge closes early on Hogmanay and reopens on 5 January 2027."
+    },
+    {
+      "id": "nls-bookbug",
+      "url": "https://www.nls.uk/whats-on/bookbug/",
+      "reviewed": "2026-12-31",
+      "evidence": "Free, adult ticket required. Aimed at children aged five and under. Older siblings welcome."
+    },
+    {
+      "id": "nls-family",
+      "url": "https://www.nls.uk/whats-on/?f=1700",
+      "reviewed": "2026-12-31",
+      "evidence": "Family calendar distinguishes Bookbug dates from Scots and Gaelic sessions."
+    },
+    {
+      "id": "nls-feb25",
+      "url": "https://www.nls.uk/whats-on/bookbug/?d=20270225",
+      "reviewed": "2026-12-31",
+      "evidence": "Bookbug on 25 February 2027 from 10.30 to 11am.",
+      "monitor": false
     }
   ],
   "venues": [
@@ -1301,6 +1385,196 @@
           "days": [
             "Fri",
             "Sat",
+            "Mon"
+          ],
+          "status": "closed",
+          "valid_from": "2027-01-01",
+          "valid_until": "2027-01-04"
+        }
+      ]
+    },
+    {
+      "id": "portalibri",
+      "name": "PortaLibri",
+      "area": "Portobello",
+      "address": "167–171 Portobello High Street, Edinburgh EH15 1EU",
+      "latitude": 55.9526447,
+      "longitude": -3.1141789,
+      "sources": [
+        "portalibri-hours",
+        "portalibri-address",
+        "portalibri-map",
+        "portalibri"
+      ],
+      "opening_hours": [
+        {
+          "source": "portalibri-hours",
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "status": "open",
+          "intervals": [
+            "08:00-17:00"
+          ]
+        },
+        {
+          "source": "portalibri-hours",
+          "days": [
+            "Sat",
+            "Sun"
+          ],
+          "status": "open",
+          "intervals": [
+            "09:00-17:00"
+          ]
+        },
+        {
+          "source": "portalibri",
+          "days": [
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun",
+            "Mon"
+          ],
+          "status": "unknown",
+          "valid_from": "2026-12-31",
+          "valid_until": "2027-01-04"
+        }
+      ]
+    },
+    {
+      "id": "central-library",
+      "name": "Edinburgh Central Library",
+      "area": "Old Town",
+      "address": "George IV Bridge, Edinburgh EH1 1EG",
+      "latitude": 55.9483,
+      "longitude": -3.19252,
+      "sources": [
+        "central-children",
+        "central-map",
+        "library-festive-2026"
+      ],
+      "opening_hours": [
+        {
+          "source": "central-children",
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed"
+          ],
+          "status": "open",
+          "intervals": [
+            "10:00-19:00"
+          ]
+        },
+        {
+          "source": "central-children",
+          "days": [
+            "Thu",
+            "Fri"
+          ],
+          "status": "open",
+          "intervals": [
+            "10:00-17:00"
+          ]
+        },
+        {
+          "source": "central-children",
+          "days": [
+            "Sat"
+          ],
+          "status": "open",
+          "intervals": [
+            "10:00-16:00"
+          ]
+        },
+        {
+          "source": "central-children",
+          "days": [
+            "Sun"
+          ],
+          "status": "closed"
+        },
+        {
+          "source": "library-festive-2026",
+          "days": [
+            "Fri",
+            "Sat",
+            "Mon"
+          ],
+          "status": "closed",
+          "valid_from": "2027-01-01",
+          "valid_until": "2027-01-04"
+        }
+      ]
+    },
+    {
+      "id": "national-library",
+      "name": "National Library of Scotland",
+      "area": "Old Town",
+      "address": "George IV Bridge, Edinburgh EH1 1EW",
+      "latitude": 55.94858,
+      "longitude": -3.19168,
+      "sources": [
+        "nls-visit",
+        "nls-map",
+        "nls-new-year"
+      ],
+      "opening_hours": [
+        {
+          "source": "nls-visit",
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu"
+          ],
+          "status": "open",
+          "intervals": [
+            "10:00-19:00"
+          ]
+        },
+        {
+          "source": "nls-visit",
+          "days": [
+            "Fri",
+            "Sat"
+          ],
+          "status": "open",
+          "intervals": [
+            "10:00-17:00"
+          ]
+        },
+        {
+          "source": "nls-visit",
+          "days": [
+            "Sun"
+          ],
+          "status": "closed"
+        },
+        {
+          "source": "nls-new-year",
+          "days": [
+            "Thu"
+          ],
+          "status": "open",
+          "intervals": [
+            "10:00-16:00"
+          ],
+          "valid_from": "2026-12-31",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "source": "nls-new-year",
+          "days": [
+            "Fri",
+            "Sat",
+            "Sun",
             "Mon"
           ],
           "status": "closed",
@@ -3242,6 +3516,227 @@
           "valid_from": "2027-05-26",
           "valid_until": "2027-06-29",
           "source": "bellfield-classes"
+        }
+      ]
+    },
+    {
+      "id": "portalibri",
+      "name": "PortaLibri bookshop and café",
+      "venue_id": "portalibri",
+      "category": "culture",
+      "kind": "place",
+      "setting": "indoor",
+      "energy": "calm",
+      "booking": "drop-in",
+      "visit_status": "unknown",
+      "description": "A Mini Reekie pick for children. Browse the shelves together and take a reading break in the café.",
+      "sources": [
+        "portalibri"
+      ],
+      "status_note": "Hours come from local listings. Check with the café before a special trip."
+    },
+    {
+      "id": "portobello-library",
+      "name": "Portobello Library",
+      "venue_id": "bookbug-venue",
+      "category": "culture",
+      "kind": "place",
+      "setting": "indoor",
+      "energy": "calm",
+      "booking": "drop-in",
+      "visit_status": "unknown",
+      "description": "Choose a picture book to read together or borrow a stack to take home. You can visit between Bookbug sessions.",
+      "sources": [
+        "portobello-library-hours",
+        "library-books"
+      ],
+      "organiser": "Edinburgh Libraries",
+      "price_from_gbp": 0
+    },
+    {
+      "id": "central-children",
+      "name": "Children’s Library at Edinburgh Central Library",
+      "venue_id": "central-library",
+      "category": "culture",
+      "kind": "place",
+      "setting": "indoor",
+      "energy": "calm",
+      "booking": "drop-in",
+      "visit_status": "unknown",
+      "description": "Explore the picture books. On Saturdays from 3 to 4pm, younger children can play with Duplo in a separate room during Lego Club.",
+      "sources": [
+        "central-children",
+        "library-books"
+      ],
+      "organiser": "Edinburgh Libraries",
+      "price_from_gbp": 0
+    },
+    {
+      "id": "nls-discovery",
+      "name": "Discovery Room at the National Library of Scotland",
+      "venue_id": "national-library",
+      "category": "culture",
+      "kind": "place",
+      "setting": "indoor",
+      "energy": "calm",
+      "booking": "drop-in",
+      "visit_status": "unknown",
+      "description": "Take a quiet break with toys and books in the Discovery Room. There’s baby changing and a café, which shuts an hour early Monday to Thursday.",
+      "sources": [
+        "nls-visit"
+      ]
+    },
+    {
+      "id": "portobello-storytime",
+      "name": "Children’s Storytime at Portobello Library",
+      "venue_id": "bookbug-venue",
+      "category": "culture",
+      "kind": "recurring",
+      "setting": "indoor",
+      "energy": "calm",
+      "booking": "unknown",
+      "visit_status": "unknown",
+      "description": "Join the children’s story session on Tuesday afternoons. Check the finish time with the library.",
+      "sources": [
+        "portobello-library-hours"
+      ],
+      "organiser": "Edinburgh Libraries",
+      "weekly": [
+        {
+          "source": "portobello-library-hours",
+          "weekday": 1,
+          "start": "16:00",
+          "valid_from": "2027-01-05"
+        }
+      ]
+    },
+    {
+      "id": "central-storytime",
+      "name": "Saturday Storytime at Central Library",
+      "venue_id": "central-library",
+      "category": "culture",
+      "kind": "recurring",
+      "setting": "indoor",
+      "energy": "calm",
+      "booking": "drop-in",
+      "visit_status": "unknown",
+      "description": "Drop in for half an hour of stories for three to five year olds.",
+      "sources": [
+        "central-children"
+      ],
+      "organiser": "Edinburgh Libraries",
+      "provider_age": {
+        "min_months": 36,
+        "max_months": 71,
+        "source": "central-children"
+      },
+      "weekly": [
+        {
+          "source": "central-children",
+          "weekday": 5,
+          "start": "11:00",
+          "end": "11:30",
+          "valid_from": "2027-01-05"
+        }
+      ]
+    },
+    {
+      "id": "central-bookbug",
+      "name": "Bookbug at Central Library",
+      "venue_id": "central-library",
+      "category": "music",
+      "kind": "recurring",
+      "setting": "indoor",
+      "energy": "calm",
+      "booking": "session",
+      "visit_status": "unknown",
+      "description": "Share songs, rhymes and stories in English. Pick up free tickets at reception from 10am on the day.",
+      "sources": [
+        "bookbug"
+      ],
+      "organiser": "Edinburgh Libraries",
+      "price_from_gbp": 0,
+      "provider_age": {
+        "min_months": 0,
+        "max_months": 59,
+        "source": "bookbug"
+      },
+      "weekly": [
+        {
+          "source": "bookbug",
+          "weekday": 1,
+          "start": "10:30",
+          "end": "11:00",
+          "valid_from": "2027-01-05"
+        },
+        {
+          "source": "bookbug",
+          "weekday": 4,
+          "start": "10:30",
+          "end": "11:00",
+          "valid_from": "2027-01-05"
+        }
+      ]
+    },
+    {
+      "id": "nls-bookbug",
+      "name": "Bookbug at the National Library of Scotland",
+      "venue_id": "national-library",
+      "category": "music",
+      "kind": "event",
+      "setting": "indoor",
+      "energy": "calm",
+      "booking": "session",
+      "visit_status": "unknown",
+      "description": "Sing and share stories together. Book a free ticket for each adult only. Stay with your children throughout. Older siblings welcome.",
+      "sources": [
+        "nls-bookbug",
+        "nls-family",
+        "nls-feb25"
+      ],
+      "organiser": "National Library of Scotland",
+      "price_from_gbp": 0,
+      "provider_age": {
+        "min_months": 0,
+        "max_months": 71,
+        "source": "nls-bookbug"
+      },
+      "occurrences": [
+        {
+          "id": "nls-bookbug-2027-01-14",
+          "start": "2027-01-14T10:30:00Z",
+          "end": "2027-01-14T11:00:00Z",
+          "source": "nls-family"
+        },
+        {
+          "id": "nls-bookbug-2027-01-21",
+          "start": "2027-01-21T10:30:00Z",
+          "end": "2027-01-21T11:00:00Z",
+          "source": "nls-family"
+        },
+        {
+          "id": "nls-bookbug-2027-01-28",
+          "start": "2027-01-28T10:30:00Z",
+          "end": "2027-01-28T11:00:00Z",
+          "source": "nls-family"
+        },
+        {
+          "id": "nls-bookbug-2027-02-04",
+          "start": "2027-02-04T10:30:00Z",
+          "end": "2027-02-04T11:00:00Z",
+          "source": "nls-family"
+        },
+        {
+          "id": "nls-bookbug-2027-02-18",
+          "start": "2027-02-18T10:30:00Z",
+          "end": "2027-02-18T11:00:00Z",
+          "source": "nls-family"
+        },
+        {
+          "id": "nls-bookbug-2027-02-25",
+          "start": "2027-02-25T10:30:00Z",
+          "end": "2027-02-25T11:00:00Z",
+          "source": "nls-feb25"
         }
       ]
     }
