@@ -16,13 +16,38 @@ This optimisation depends on the strict PR rules above. GitHub’s protection fl
 
 The scheduled source monitor retrieves public pages with bounded timeouts, saves fingerprints in the event-data branch, and creates/comments on the rolling source review issue. Unknown, changed, failed and first-observed sources require review. The structured adapters read the public eight-day Portobello and Commonwealth Pool timetables and Baby Sensory Edinburgh term listings via a headless browser, without logging in. Only explicit eligible pool sessions are included, not lane swimming, closures, or opening hours. Courses preserve their stated dates and age bands rather than assuming every week runs. Booking counts are deliberately not collected.
 
-Normalized successful observations are stored in `event-data:schedules.json`. The issue gives new, changed and no-longer-listed rows; failed or incomplete feeds retain the prior observation. For pool review, download that file, inspect the proposed times against the official timetable, then run:
+## Pool refresh
+
+The daily job compares each valid eight-day observation with the **published** sessions and posts changes to [the review queue](https://github.com/JamesOwers/mini-reekie/issues/7). Times are local to Edinburgh. A changed finish time appears as a change. A move to another start time or pool appears as a missing slot and a new slot. Verify both against the linked timetable. An absent session is a review prompt, never proof of cancellation. Coverage warnings start three days before the last published day, even if a fetch fails. Identical pool reports are suppressed.
+
+From an up-to-date, clean checkout, snapshot the evidence once. Choose `portobello-swim` or `commonwealth-swim`.
 
 ```sh
-uv run --locked mini-reekie approve-pool --source portobello-swim --state /path/to/schedules.json
+source_id=portobello-swim
+state=$(mktemp)
+git fetch origin event-data
+git show FETCH_HEAD:schedules.json > "$state"
+uv run --locked mini-reekie pool-review --source "$source_id" --state "$state"
 ```
 
-Use `commonwealth-swim` for the other pool. This applies the explicitly approved date window, retains elapsed rows and marks missing in-window sessions cancelled. Inspect the diff, run full checks and open a catalogue PR. The site does not treat dates beyond the approved window as confirmed. Baby Sensory course changes currently require manual catalogue edits. Bookbug weekly patterns are indicative, not dated occurrences; further providers and automated review UI remain follow-ups. No candidate data automatically enters main.
+Check [Portobello](https://www.edinburghleisure.co.uk/venues/portobello-swim-centre/?tab=pool) or [Commonwealth](https://www.edinburghleisure.co.uk/venues/royal-commonwealth-pool/?tab=pool) for the full window. If unchanged, stop. If a source failed, rerun the monitor and take a new snapshot. Only after explicit approval of the window, including every missing slot, use the **same** snapshot to prepare one focused PR.
+
+```sh
+git switch -c "refresh/$source_id-$(date +%F)"
+uv run --locked mini-reekie approve-pool --source "$source_id" --state "$state"
+git diff -- data/catalogue.json
+uv run --locked just check && uv run --locked just test && uv run --locked just build
+git add data/catalogue.json
+git commit -m "Refresh $source_id timetable"
+git push -u origin HEAD
+gh pr create --title "Refresh $source_id timetable" --body "Reviewed $source_id window from the daily monitor. Related to #4."
+```
+
+Approval retains elapsed and out-of-window sessions and marks missing in-window sessions cancelled. Failed, expired or regressive observations cannot replace current coverage. The site does not treat later dates as confirmed.
+
+## Other sources
+
+Baby Sensory course changes currently require manual catalogue edits. Bookbug weekly patterns are indicative, not dated occurrences; further providers and automated review UI remain follow-ups. No candidate data automatically enters main.
 
 For a failed source keep the prior verified catalogue, investigate closure/cancellation and do not remove data solely because a fetch failed. Follow normal PR review for approved changes. Never store raw pages or credentials.
 

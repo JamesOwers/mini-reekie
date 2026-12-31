@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 
 from pydantic import Field, ValidationError, model_validator
 
+from mini_reekie.catalogue import load_catalogue
 from mini_reekie.models import Catalogue, Occurrence, Record, ScheduleCoverage
 
 LONDON = ZoneInfo("Europe/London")
@@ -202,6 +203,107 @@ def parse_courses(rows: list[CourseRow]) -> list[Course]:
     return list(courses.values())
 
 
+def checked_window(source: str, schedule: PoolSchedule) -> None:
+    """Refuse incomplete, ambiguous or misattributed observation windows."""
+    if set(schedule.activities) != set(POOL_IDS[source]):
+        raise ValueError("Unexpected pool activity IDs")
+    if schedule.valid_until != schedule.valid_from + timedelta(days=7):
+        raise ValueError("Expected eight consecutive days")
+    seen = set()
+    for events in schedule.activities.values():
+        for event in events:
+            if event.id in seen:
+                raise ValueError("Duplicate pool session")
+            seen.add(event.id)
+            if (
+                event.source != source
+                or event.start.tzinfo is None
+                or not schedule.valid_from
+                <= event.start.astimezone(LONDON).date()
+                <= schedule.valid_until
+                or not event.end
+                or event.end.tzinfo is None
+                or event.end <= event.start
+                or event.cancelled
+            ):
+                raise ValueError("Invalid pool session")
+
+
+def session_label(event: Occurrence) -> str:
+    """Show the local session time and pool without opaque occurrence IDs."""
+    start = event.start.astimezone(LONDON)
+    end = event.end.astimezone(LONDON).strftime("%H:%M") if event.end else "?"
+    return f"{start:%a %d %b %H:%M}–{end} · {event.location or 'Pool'}"
+
+
+def pool_review(
+    catalogue: Catalogue, source: str, schedule: PoolSchedule | None, today: date
+) -> str:
+    """Compare a successful observation with published sessions in the overlapping window."""
+    activities = {item.id: item for item in catalogue.activities}
+    url = next(item.url for item in catalogue.sources if item.id == source)
+    name = "Portobello Swim Centre" if source == "portobello-swim" else "Royal Commonwealth Pool"
+    lines = [f"### [{name}]({url})"]
+    if schedule is None:
+        lines.append("**Timetable failed.** Prior evidence retained. No removals proposed.")
+    else:
+        checked_window(source, schedule)
+        lines.append(f"Observed {schedule.valid_from} to {schedule.valid_until} · Edinburgh time")
+    actionable = schedule is None
+    for ident in POOL_IDS[source]:
+        activity = activities[ident]
+        coverage = activity.schedule_coverage
+        until = coverage.valid_until if coverage else None
+        warning = ""
+        if until is None or until < today:
+            warning = " · **Coverage expired or missing**"
+        elif until <= today + timedelta(days=3):
+            warning = " · **Coverage ends within 3 days**"
+        lines.append(f"\n**{activity.name}**  \nPublished through {until or 'unknown'}{warning}")
+        if warning:
+            actionable = True
+        if schedule is None:
+            continue
+        old = {
+            row.id: row
+            for row in activity.occurrences
+            if row.source == source
+            and not row.cancelled
+            and schedule.valid_from <= row.start.astimezone(LONDON).date() <= schedule.valid_until
+        }
+        new = {row.id: row for row in schedule.activities[ident]}
+        changes = []
+        for key, row in sorted(new.items(), key=lambda pair: pair[1].start):
+            if key not in old:
+                changes.append(f"- New · {session_label(row)}")
+            elif old[key] != row:
+                changes.append(f"- Changed · {session_label(old[key])} → {session_label(row)}")
+        for key, row in old.items():
+            if key not in new:
+                changes.append(f"- Missing · {session_label(row)} (verify before cancelling)")
+        if changes or not until or schedule.valid_until > until:
+            actionable = True
+        lines.extend(changes or ["- No session changes in this window."])
+    if not actionable:
+        return ""
+    if schedule:
+        lines.append(
+            f"\nPreview changes with `uv run --locked mini-reekie pool-review "
+            f"--source {source} --state schedules.json` before approval."
+        )
+    return "\n".join(lines)
+
+
+def read_pool(source: str, state_path: Path) -> PoolSchedule:
+    """Load only complete pool windows from a successful observation."""
+    state = json.loads(state_path.read_text())
+    if source not in POOL_IDS or source in state.get("failed_pools", []):
+        raise ValueError("Unknown pool or latest timetable failed")
+    schedule = PoolSchedule.model_validate(state[source])
+    checked_window(source, schedule)
+    return schedule
+
+
 def review_observations(input_path: Path, state_path: Path, summary_path: Path) -> None:
     """Store validated observations separately and append actionable changes to the issue.
 
@@ -213,6 +315,9 @@ def review_observations(input_path: Path, state_path: Path, summary_path: Path) 
     raw = json.loads(input_path.read_text())
     observed = date.fromisoformat(raw["observed"])
     state = json.loads(state_path.read_text()) if state_path.exists() else {}
+    catalogue = load_catalogue()
+    failed_pools = []
+    pool_messages = []
     messages = []
     for source in [*POOL_IDS, "baby-sensory"]:
         item = raw["sources"].get(source, {})
@@ -224,36 +329,9 @@ def review_observations(input_path: Path, state_path: Path, summary_path: Path) 
                     source, observed, [PoolDay.model_validate(day) for day in item["rows"]]
                 )
                 latest = schedule.model_dump(mode="json")
-                old = state.get(source)
-                old_rows = {
-                    event["id"]: event
-                    for events in (old or {}).get("activities", {}).values()
-                    for event in events
-                    if event["start"][:10] >= observed.isoformat()
-                }
-                new_rows = {
-                    event["id"]: event
-                    for events in latest["activities"].values()
-                    for event in events
-                }
-                changed = [event for key, event in new_rows.items() if old_rows.get(key) != event]
-                missing = [
-                    event
-                    for key, event in old_rows.items()
-                    if key not in new_rows and event["start"][:10] <= latest["valid_until"]
-                ]
-                if changed or missing or old is None or latest["valid_until"] != old["valid_until"]:
-                    messages.append(
-                        f"\n### {source}: {len(changed)} new/changed, {len(missing)} no longer listed"
-                    )
-                    for event in changed:
-                        messages.append(
-                            f"- Proposed: {event['id']} — {event['start']} to {event['end']} ({event['location']})"
-                        )
-                    for event in missing:
-                        messages.append(
-                            f"- Review possible cancellation (not automatic): {event['id']} — {event['start']}"
-                        )
+                preview = pool_review(catalogue, source, schedule, observed)
+                if preview:
+                    pool_messages.append(preview)
             else:
                 courses = parse_courses([CourseRow.model_validate(row) for row in item["rows"]])
                 latest = [course.model_dump(mode="json") for course in courses]
@@ -271,9 +349,18 @@ def review_observations(input_path: Path, state_path: Path, summary_path: Path) 
                             )
             state[source] = latest
         except (ValueError, ValidationError, KeyError, TypeError):
+            if source in POOL_IDS:
+                failed_pools.append(source)
+                pool_messages.append(pool_review(catalogue, source, None, observed))
+                continue
             messages.append(
                 f"- **Timetable failed:** {source}; retained last successful observation. Check source manually."
             )
+    state["failed_pools"] = failed_pools
+    digest = hashlib.sha256("\n".join(pool_messages).encode()).hexdigest()
+    if digest != state.get("pool_report_digest"):
+        messages.extend(pool_messages)
+    state["pool_report_digest"] = digest
     state_path.parent.mkdir(parents=True, exist_ok=True)
     temporary = state_path.with_suffix(".tmp")
     temporary.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n")
@@ -281,32 +368,39 @@ def review_observations(input_path: Path, state_path: Path, summary_path: Path) 
     if messages:
         with summary_path.open("a") as report:
             report.write(
-                "\n## Structured timetable proposals\nDo not publish automatically. See the normalized `schedules.json` on the event-data branch.\n"
+                "\n## Structured timetable proposals\nDo not publish automatically. See [schedules.json](https://github.com/JamesOwers/mini-reekie/blob/event-data/schedules.json) and [review instructions](https://github.com/JamesOwers/mini-reekie/blob/main/docs/operations.md#pool-refresh).\n"
                 + "\n".join(messages)
                 + "\n"
             )
 
 
-def approve_pool_schedule(source: str, state_path: Path, catalogue_path: Path) -> None:
+def approve_pool_schedule(
+    source: str, state_path: Path, catalogue_path: Path, *, today: date | None = None
+) -> None:
     """Apply a reviewed pool window; retain historical and out-of-window rows.
 
     Args:
         source: One configured pool source explicitly approved by the maintainer.
         state_path: Validated observation state.
         catalogue_path: Canonical catalogue to update in a review PR.
+        today: Override the local review date for deterministic testing.
     """
-    if source not in POOL_IDS:
-        raise ValueError("Unknown pool source")
-    schedule = PoolSchedule.model_validate(json.loads(state_path.read_text())[source])
-    if set(schedule.activities) != set(POOL_IDS[source]):
-        raise ValueError("Unexpected pool activity IDs")
+    schedule = read_pool(source, state_path)
+    if schedule.valid_until < (today or datetime.now(LONDON).date()):
+        raise ValueError("Observation expired")
     raw = json.loads(catalogue_path.read_text())
+    for evidence in raw["sources"]:
+        if evidence["id"] == source:
+            evidence["reviewed"] = schedule.valid_from.isoformat()
     activities = {activity["id"]: activity for activity in raw["activities"]}
     coverage = ScheduleCoverage(
         valid_from=schedule.valid_from, valid_until=schedule.valid_until, source=source
     )
     for ident, events in schedule.activities.items():
         activity = activities[ident]
+        current = activity.get("schedule_coverage")
+        if current and date.fromisoformat(current["valid_until"]) > schedule.valid_until:
+            raise ValueError("Cannot shorten published coverage")
         if source not in activity["sources"]:
             raise ValueError("Pool source not linked to activity")
         merged = {
@@ -323,15 +417,7 @@ def approve_pool_schedule(source: str, state_path: Path, catalogue_path: Path) -
             ):
                 # Explicit approval of the complete window supersedes absent rows.
                 merged[key] = event.model_copy(update={"cancelled": True})
-        for key, event in fresh.items():
-            if (
-                event.source != source
-                or not schedule.valid_from
-                <= event.start.astimezone(LONDON).date()
-                <= schedule.valid_until
-            ):
-                raise ValueError("Occurrence outside approved source or window")
-            merged[key] = event
+        merged.update(fresh)
         activity["occurrences"] = [
             event.model_dump(mode="json", exclude_none=True)
             for event in sorted(merged.values(), key=lambda event: (event.start, event.id))
