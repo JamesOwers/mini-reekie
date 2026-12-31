@@ -4,6 +4,7 @@ import './style.css';
 import raw from './generated/data.json';
 import type { Activity, Catalogue, Venue } from './generated/catalogue';
 import {
+  ageText,
   defaults,
   distanceKm,
   listedSessions,
@@ -11,6 +12,7 @@ import {
   matchesSearch,
   recommendationBatchSize,
   recommendationOrder,
+  recommendedAge,
   sessionLabel,
   timing,
   weeklyLabel,
@@ -79,15 +81,12 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, text = '', className 
 function venueFor(activity: Activity): Venue | undefined {
   return activity.venue_id ? venues.get(activity.venue_id) : undefined;
 }
-function ageText(activity: Activity): string {
-  if (activity.min_age_months == null && activity.max_age_months == null) return 'Age: check provider';
-  const fmt = (months: number) =>
-    months < 24 ? months + 'm' : (months / 12).toFixed(months % 12 ? 1 : 0) + 'y';
-  return (
-    (activity.min_age_months == null ? 'From birth / check' : fmt(activity.min_age_months)) +
-    ' – ' +
-    (activity.max_age_months == null ? 'check upper age' : fmt(activity.max_age_months))
-  );
+function ageSummary(activity: Activity): string {
+  const band = recommendedAge(activity);
+  if (activity.practical_age) return 'Mini Reekie recommends ' + ageText(activity.practical_age);
+  if (activity.provider_age) return 'Provider suggests ' + ageText(activity.provider_age);
+  if (band) return 'Age ' + ageText(band) + ' (unverified)';
+  return activity.admission_age ? 'Suitability unknown' : 'Age: check provider';
 }
 function makeCard(activity: Activity, featured = false) {
   const venue = venueFor(activity);
@@ -114,7 +113,7 @@ function makeCard(activity: Activity, featured = false) {
   const meta = el('div', '', 'meta');
   meta.append(
     el('span', venue?.area ?? activity.organiser ?? 'Multiple locations'),
-    el('span', ageText(activity)),
+    el('span', ageSummary(activity)),
     el(
       'span',
       activity.price_from_gbp === 0
@@ -124,6 +123,7 @@ function makeCard(activity: Activity, featured = false) {
           : 'Price: check',
     ),
   );
+  if (activity.admission_age) meta.append(el('span', 'Admission: ' + ageText(activity.admission_age)));
   body.append(meta);
   const expanded = el('div', '', 'card-details');
   expanded.id = activity.id + '-details';
@@ -143,8 +143,16 @@ function makeCard(activity: Activity, featured = false) {
     if (window.getSelection()?.toString()) return;
     setExpanded(expanded.hidden);
   });
-  expanded.append(el('p', 'Listed age range: ' + ageText(activity)));
-  expanded.append(el('p', 'Practical age recommendation: not separately recorded.'));
+  const practical = activity.practical_age;
+  if (practical) {
+    expanded.append(el('p', 'Mini Reekie recommends ' + ageText(practical) + '. ' + practical.note));
+  }
+  if (activity.provider_age) {
+    expanded.append(el('p', 'Provider guidance: ' + ageText(activity.provider_age)));
+  }
+  if (activity.admission_age) {
+    expanded.append(el('p', 'Admission requirement: ' + ageText(activity.admission_age)));
+  }
   if (venue) expanded.append(el('p', [venue.name, venue.address].filter(Boolean).join(' · ')));
   if (activity.organiser) expanded.append(el('p', 'Organiser: ' + activity.organiser));
   const booking = {

@@ -120,6 +120,39 @@
           "default": null,
           "title": "Max Age Months"
         },
+        "practical_age": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PracticalAge"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "provider_age": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProviderAge"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "admission_age": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProviderAge"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "price_from_gbp": {
           "anyOf": [
             {
@@ -336,6 +369,95 @@
         "source"
       ],
       "title": "Occurrence",
+      "type": "object"
+    },
+    "PracticalAge": {
+      "additionalProperties": false,
+      "description": "First-hand guidance from the Mini Reekie curator.",
+      "properties": {
+        "min_months": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Months"
+        },
+        "max_months": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Months"
+        },
+        "recorded": {
+          "format": "date",
+          "title": "Recorded",
+          "type": "string"
+        },
+        "note": {
+          "minLength": 1,
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "recorded",
+        "note"
+      ],
+      "title": "PracticalAge",
+      "type": "object"
+    },
+    "ProviderAge": {
+      "additionalProperties": false,
+      "description": "Age claim backed by a listed provider source.",
+      "properties": {
+        "min_months": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Months"
+        },
+        "max_months": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Months"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "ProviderAge",
       "type": "object"
     },
     "Review": {
