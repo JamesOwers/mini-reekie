@@ -1,6 +1,7 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './style.css';
+import { openingWeek } from './hours';
 import raw from './generated/data.json';
 import type { Activity, Catalogue, Venue } from './generated/catalogue';
 import {
@@ -88,6 +89,32 @@ function ageSummary(activity: Activity): string {
   if (band) return 'Age ' + ageText(band) + ' (unverified)';
   return activity.admission_age ? 'Suitability unknown' : 'Age: check provider';
 }
+function showHours(parent: HTMLElement, heading: string, rules: Venue['opening_hours']) {
+  if (!rules?.length) {
+    parent.append(el('p', heading + ' unknown. Check with the provider.', 'time-note'));
+    return;
+  }
+  const section = el('section', '', 'opening-hours');
+  section.append(el('h4', heading + ' · Edinburgh time'));
+  const week = openingWeek(rules);
+  const list = el('dl');
+  for (const day of week) {
+    list.append(el('dt', day.label), el('dd', day.hours));
+  }
+  section.append(list);
+  for (const id of new Set(week.map((day) => day.source))) {
+    const source = id && sources.get(id);
+    if (!source) continue;
+    const link = el('a', 'Check hours · ' + new URL(source.url).hostname.replace(/^www\./, ''));
+    link.href = source.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    const note = el('p', '', 'time-note');
+    note.append(link, ' · checked ' + source.reviewed);
+    section.append(note);
+  }
+  parent.append(section);
+}
 function makeCard(activity: Activity, featured = false) {
   const venue = venueFor(activity);
   const card = el('article', '', 'activity-card');
@@ -155,6 +182,13 @@ function makeCard(activity: Activity, featured = false) {
   }
   if (venue) expanded.append(el('p', [venue.name, venue.address].filter(Boolean).join(' · ')));
   if (activity.organiser) expanded.append(el('p', 'Organiser: ' + activity.organiser));
+  if (activity.opening_hours?.length) {
+    showHours(expanded, activity.hours_label ?? 'Activity hours', activity.opening_hours);
+  }
+  showHours(expanded, 'Venue hours', venue?.opening_hours);
+  if (activity.kind !== 'place') {
+    expanded.append(el('p', 'Check session times separately from venue hours.', 'time-note'));
+  }
   const booking = {
     'drop-in': 'Drop-in',
     session: 'Session booking',
@@ -174,7 +208,7 @@ function makeCard(activity: Activity, featured = false) {
             ? activity.booking === 'session'
               ? 'Dated session listed — pre-book and check availability'
               : 'Dated session listed — check before travelling'
-            : 'Check opening times / session availability'),
+            : 'Check with the provider before travelling'),
       'time-note',
     ),
   );
@@ -189,7 +223,9 @@ function makeCard(activity: Activity, featured = false) {
   if (activity.review?.comment) expanded.append(el('p', '“' + activity.review.comment + '”', 'review'));
   if (activity.review?.stars) expanded.append(el('p', '★'.repeat(activity.review.stars), 'stars'));
   const links = el('div', '', 'card-links');
+  const hours = [...(activity.opening_hours ?? []), ...(venue?.opening_hours ?? [])];
   for (const id of new Set([...activity.sources, ...(venue?.sources ?? [])])) {
+    if (hours.some((rule) => rule.source === id) && id !== activity.sources[0]) continue;
     const source = sources.get(id);
     if (!source) continue;
     const a = el('a', 'Source: ' + new URL(source.url).hostname + ' ↗');
@@ -361,6 +397,10 @@ function render() {
       }
       const label = el('a', a.name);
       label.href = '#' + a.id;
+      label.addEventListener('click', () => {
+        const card = document.getElementById(a.id);
+        card?.querySelector<HTMLButtonElement>('.card-toggle[aria-expanded="false"]')?.click();
+      });
       const line = el('div');
       line.append(label);
       site.popup.append(line);

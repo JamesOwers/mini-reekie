@@ -1,13 +1,14 @@
 """Regression tests for catalogue validation and monitoring."""
 
+from datetime import date
 from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
 
 from mini_reekie.catalogue import load_catalogue
-from mini_reekie.models import Activity
-from mini_reekie.watch import fingerprint
+from mini_reekie.models import Activity, OpeningRule, Venue
+from mini_reekie.watch import fingerprint, hours_reminders
 
 
 def test_canonical_catalogue() -> None:
@@ -57,3 +58,53 @@ def test_age_evidence() -> None:
     ):
         with pytest.raises(ValidationError):
             Activity.model_validate({**park.model_dump(), **invalid})
+
+
+def test_opening_hours() -> None:
+    """Validate evidence and split days without confusing overrides with duplicates."""
+    rule = {"source": "s", "days": ["Wed"], "status": "open", "intervals": ["09:00-12:00"]}
+    venue = {"id": "v", "name": "Venue", "area": "East", "sources": ["s"]}
+    special = {
+        "source": "s",
+        "days": ["Wed"],
+        "status": "appointment",
+        "valid_from": "2027-01-06",
+        "valid_until": "2027-01-06",
+    }
+    Venue.model_validate({**venue, "opening_hours": [rule, special]})
+    for invalid in (
+        {"days": []},
+        {"days": ["Wed", "Wed"]},
+        {"intervals": ["10:00-09:00"]},
+        {"intervals": ["10:00-25:00"]},
+        {"intervals": ["10:00-12:00", "11:00-13:00"]},
+        {"status": "closed"},
+        {"valid_from": "2027-01-06"},
+        {"valid_from": "2027-02-01", "valid_until": "2027-01-01"},
+    ):
+        with pytest.raises(ValidationError):
+            OpeningRule.model_validate({**rule, **invalid})
+    for rules in ([rule, rule], [special, special], [{**rule, "source": "other"}]):
+        with pytest.raises(ValidationError):
+            Venue.model_validate({**venue, "opening_hours": rules})
+
+
+def test_seasonal_hours_reminder() -> None:
+    """Prompt on expiry without sending the same daily message twice."""
+    catalogue = load_catalogue()
+    garden = next(v for v in catalogue.venues if v.id == "botanics-venue")
+    garden.opening_hours = [
+        OpeningRule.model_validate(
+            {
+                "source": "botanics",
+                "days": ["Sun"],
+                "status": "closed",
+                "valid_from": "2027-01-03",
+                "valid_until": "2027-01-10",
+            }
+        )
+    ]
+    state: dict[str, str] = {}
+    first = hours_reminders(catalogue, state, date(2027, 1, 3))
+    assert any("Hours end 2027-01-10" in line for line in first)
+    assert not hours_reminders(catalogue, state, date(2027, 1, 4))

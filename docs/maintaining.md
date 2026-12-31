@@ -17,3 +17,11 @@ Record inclusive bounds in completed months. For example, ages 3–12 cover mont
 - Use `provider_age` for recommended ages and `admission_age` for mandatory limits. Link each claim to an activity source.
 - Filter by practical ages first, then provider guidance, then the existing unverified `min_age_months` and `max_age_months`. Keep unknowns visible. Always apply admission limits independently.
 - When verifying a legacy range, preserve the evidence and replace it with the appropriate sourced claim. Never infer an admission rule from a recommendation.
+
+## Opening hours
+
+Record venue hours on the venue. Use activity hours and a specific label when a facility such as soft play runs different hours. Keep classes, booked sessions and dated events in their own schedules. Building access does not establish availability.
+
+Use Edinburgh local time, weekday names Mon–Sun and ordered HH:MM-HH:MM intervals. For a split day, give each interval separately. Only open days have intervals. Closed, appointment and unknown are distinct. Both dates of a seasonal override are inclusive. Missing days are unknown. Link each rule to a reviewed source on the same record.
+
+The daily monitor checks provider pages for changes, flags hours due for review after 90 days and warns a week before a seasonal-only calendar ends. Static festive PDFs provide evidence for fixed dates. Check new seasonal notices on the monitored venue pages before extending coverage.

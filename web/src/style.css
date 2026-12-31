@@ -501,3 +501,25 @@ footer {
   outline: 3px solid #ad4a33;
   outline-offset: 3px;
 }
+
+.opening-hours {
+  border-top: 1px solid #e3ddd0;
+  padding-top: 10px;
+  overflow-wrap: anywhere;
+}
+.opening-hours h4 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.opening-hours dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5px 12px;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  margin: 10px 0;
+}
+.opening-hours dd {
+  margin: 0;
+  text-align: right;
+}

@@ -174,6 +174,17 @@ try {
       await page.locator('#age').selectOption('6');
       assert.deepEqual(await resultIds(), []);
       await page.locator('#age').selectOption('');
+      await search.fill('Tumbles');
+      const pin = page.locator('#map .leaflet-interactive');
+      await pin.dispatchEvent('click');
+      await page.locator('.leaflet-popup-content a[href="#tumbles"]').click();
+      const hours = page.locator('#tumbles .opening-hours');
+      assert(await hours.first().isVisible());
+      assert.equal(await hours.count(), 2);
+      assert.match(await hours.first().innerText(), /Soft play hours/);
+      assert.match(await hours.last().innerText(), /Venue hours/);
+      assert.equal(await hours.first().locator('dd').count(), 7);
+      assert(await page.locator('body').evaluate((node) => node.scrollWidth <= innerWidth));
       await search.fill('PIRATE PARK');
       assert.deepEqual(await resultIds(), ['straiton-place']);
       assert.equal(await page.locator('#map .leaflet-interactive').count(), 1);
