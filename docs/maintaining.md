@@ -42,6 +42,15 @@ Keep the venue, evidence and timetable on each listing. Groups have no map pin.
 When reviewing daily source changes, match the provider, programme and venue
 before updating an existing schedule. Keep the listing ID for shared links.
 
+## Term timetables
+
+The daily check prompts once per booking source seven days before the final
+published term ends, including on a later run if the check was missed.
+For Edinburgh Leisure open each level's booking link, include full courses and
+check the venue, price and times against the coaching term calendar. The booking
+results load dynamically, so monitor the programme and term pages separately.
+Keep Tuesday morning lessons at the Commie distinct from casual swimming.
+
 ## Weekly lessons without published term dates
 
 Keep one listing per programme and pool. Use the weekly slot's optional `label`

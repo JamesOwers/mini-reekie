@@ -136,6 +136,22 @@ def test_cross_venue_groups() -> None:
     assert {"bookbug-venue", "central-library"} <= {a.venue_id for a in sessions}
 
 
+def test_course_term_end() -> None:
+    """Prompt once for each timetable a week before the final published term ends."""
+    catalogue = load_catalogue()
+    source = next(s for s in catalogue.sources if s.id == "commie-swim-nippers")
+    catalogue.sources = [source]
+    state: dict[str, str] = {}
+    slots = next(a.weekly for a in catalogue.activities if a.id == source.id)
+    for slot in slots:
+        slot.valid_until = date(2027, 4, 4)
+    assert not course_reminders(catalogue, state, date(2027, 3, 27))
+    assert len(course_reminders(catalogue, state, date(2027, 3, 28))) == 1
+    assert not course_reminders(catalogue, state, date(2027, 4, 5))
+    slots[0].valid_until = date(2027, 6, 27)
+    assert len(course_reminders(catalogue, state, date(2027, 6, 20))) == 1
+
+
 def test_course_review_cycle() -> None:
     """A shared timetable prompts once, then resets on actual editorial review."""
     catalogue = load_catalogue()

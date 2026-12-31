@@ -1,6 +1,76 @@
 {
   "sources": [
     {
+      "id": "el-terms",
+      "url": "https://www.edinburghleisure.co.uk/coaching-courses/",
+      "evidence": "Coaching term runs from 4 January to 4 April 2027. Check holiday exceptions before attending.",
+      "reviewed": "2026-12-31",
+      "monitor": true
+    },
+    {
+      "id": "el-gym",
+      "url": "https://www.edinburghleisure.co.uk/coaching-activities/gym-nippers/",
+      "evidence": "Choose Gym and Jump at Tumbles for the age group you need.",
+      "reviewed": "2026-12-31",
+      "monitor": true
+    },
+    {
+      "id": "el-swim",
+      "url": "https://www.edinburghleisure.co.uk/coaching-activities/swimming-for-children/",
+      "evidence": "Choose Royal Commonwealth Pool under the relevant swimming level.",
+      "reviewed": "2026-12-31",
+      "monitor": true
+    },
+    {
+      "id": "el-levels",
+      "url": "https://www.edinburghleisure.co.uk/swim-classes/",
+      "evidence": "An adult joins Baby, Toddler and Nippers in the pool. Pre-School swimmers learn independently.",
+      "reviewed": "2026-12-31",
+      "monitor": true
+    },
+    {
+      "id": "tumbles-gym-jump-toddlers",
+      "url": "https://edinburghleisure.courseprogress.co.uk/onlinejoining/classes-results?filter=%7B%22showFullCourses%22%3Afalse%2C%22centre%22%3A13%2C%22courseGroupCategory%22%3A%5B3%5D%2C%22courseType%22%3A1%2C%22levelGroup3%22%3A%5B%2248%3A%7C%2Fgym-pre-school-0-5yrs%22%5D%2C%22level48%3A%7C%2Fgym-pre-school-0-5yrs%22%3A%5B%2248%3A%7C%2Fgym-pre-school-0-5yrs%2Fgym-jump-18mths-3yrs%22%5D%7D",
+      "evidence": "Weekly lessons from £28 per month. Check current spaces on the booking page.",
+      "reviewed": "2026-12-31",
+      "monitor": false
+    },
+    {
+      "id": "tumbles-gym-jump-preschool",
+      "url": "https://edinburghleisure.courseprogress.co.uk/onlinejoining/classes-results?filter=%7B%22showFullCourses%22%3Afalse%2C%22centre%22%3A13%2C%22courseGroupCategory%22%3A%5B3%5D%2C%22courseType%22%3A1%2C%22levelGroup3%22%3A%5B%2248%3A%7C%2Fgym-pre-school-0-5yrs%22%5D%2C%22level48%3A%7C%2Fgym-pre-school-0-5yrs%22%3A%5B%2248%3A%7C%2Fgym-pre-school-0-5yrs%2Fgym-jump-3-5yrs%22%5D%7D",
+      "evidence": "Weekly lessons from £28 per month. Check current spaces on the booking page.",
+      "reviewed": "2026-12-31",
+      "monitor": false
+    },
+    {
+      "id": "commie-swim-baby",
+      "url": "https://edinburghleisure.courseprogress.co.uk/onlinejoining/classes-results?filter=%7B%22showFullCourses%22%3Atrue%2C%22centre%22%3A15%2C%22courseGroupCategory%22%3A%5B1%5D%2C%22courseType%22%3A1%2C%22levelGroup1%22%3A%5B%2252%3A%7C%2Fswim-pre-school-0-5yrs%22%5D%2C%22level52%3A%7C%2Fswim-pre-school-0-5yrs%22%3A%5B%2252%3A%7C%2Fswim-pre-school-0-5yrs%2Fswim-baby-0-12mths%22%5D%7D",
+      "evidence": "Weekly lessons from £28 per month. Check current spaces on the booking page.",
+      "reviewed": "2026-12-31",
+      "monitor": false
+    },
+    {
+      "id": "commie-swim-toddler",
+      "url": "https://edinburghleisure.courseprogress.co.uk/onlinejoining/classes-results?filter=%7B%22showFullCourses%22%3Atrue%2C%22centre%22%3A15%2C%22courseGroupCategory%22%3A%5B1%5D%2C%22courseType%22%3A1%2C%22levelGroup1%22%3A%5B%2252%3A%7C%2Fswim-pre-school-0-5yrs%22%5D%2C%22level52%3A%7C%2Fswim-pre-school-0-5yrs%22%3A%5B%2252%3A%7C%2Fswim-pre-school-0-5yrs%2Fswim-toddler-1-2yrs%22%5D%7D",
+      "evidence": "Weekly lessons from £28 per month. Check current spaces on the booking page.",
+      "reviewed": "2026-12-31",
+      "monitor": false
+    },
+    {
+      "id": "commie-swim-nippers",
+      "url": "https://edinburghleisure.courseprogress.co.uk/onlinejoining/classes-results?filter=%7B%22showFullCourses%22%3Atrue%2C%22centre%22%3A15%2C%22courseGroupCategory%22%3A%5B1%5D%2C%22courseType%22%3A1%2C%22levelGroup1%22%3A%5B%2252%3A%7C%2Fswim-pre-school-0-5yrs%22%5D%2C%22level52%3A%7C%2Fswim-pre-school-0-5yrs%22%3A%5B%2252%3A%7C%2Fswim-pre-school-0-5yrs%2Fswim-nippers-2-4yrs%22%5D%7D",
+      "evidence": "Weekly lessons from £28 per month. Check current spaces on the booking page.",
+      "reviewed": "2026-12-31",
+      "monitor": false
+    },
+    {
+      "id": "commie-swim-pre-school",
+      "url": "https://edinburghleisure.courseprogress.co.uk/onlinejoining/classes-results?filter=%7B%22showFullCourses%22%3Atrue%2C%22centre%22%3A15%2C%22courseGroupCategory%22%3A%5B1%5D%2C%22courseType%22%3A1%2C%22levelGroup1%22%3A%5B%2252%3A%7C%2Fswim-pre-school-0-5yrs%22%5D%2C%22level52%3A%7C%2Fswim-pre-school-0-5yrs%22%3A%5B%2252%3A%7C%2Fswim-pre-school-0-5yrs%2Fswim-pre-school-3-5-5y%22%5D%7D",
+      "evidence": "Weekly lessons from £28 per month. Check current spaces on the booking page.",
+      "reviewed": "2026-12-31",
+      "monitor": false
+    },
+    {
       "id": "tumbles",
       "url": "https://www.edinburghleisure.co.uk/venues/tumbles-at-portobello/",
       "reviewed": "2026-12-31",
@@ -1942,6 +2012,322 @@
     }
   ],
   "activities": [
+    {
+      "id": "tumbles-gym-jump-toddlers",
+      "name": "Gym and Jump Nippers at Tumbles (18 months to 3 years)",
+      "venue_id": "tumbles-venue",
+      "provider_id": "edinburgh-leisure",
+      "programme_id": "gym-and-jump",
+      "category": "active",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "high",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Join your child for 45 minutes of gymnastics and trampolining, practising rolls, jumps and balances. From £28 per month.",
+      "sources": [
+        "tumbles-gym-jump-toddlers",
+        "el-gym",
+        "el-terms"
+      ],
+      "provider_age": {
+        "min_months": 18,
+        "max_months": 36,
+        "source": "el-gym"
+      },
+      "price_from_gbp": 28,
+      "status": "active",
+      "weekly": [
+        {
+          "weekday": 0,
+          "start": "09:30",
+          "end": "10:15",
+          "valid_from": "2027-01-04",
+          "valid_until": "2027-04-04",
+          "source": "tumbles-gym-jump-toddlers"
+        },
+        {
+          "weekday": 0,
+          "start": "11:10",
+          "end": "11:55",
+          "valid_from": "2027-01-04",
+          "valid_until": "2027-04-04",
+          "source": "tumbles-gym-jump-toddlers"
+        },
+        {
+          "weekday": 3,
+          "start": "09:30",
+          "end": "10:15",
+          "valid_from": "2027-01-07",
+          "valid_until": "2027-04-04",
+          "source": "tumbles-gym-jump-toddlers"
+        },
+        {
+          "weekday": 3,
+          "start": "11:10",
+          "end": "11:55",
+          "valid_from": "2027-01-07",
+          "valid_until": "2027-04-04",
+          "source": "tumbles-gym-jump-toddlers"
+        },
+        {
+          "weekday": 3,
+          "start": "12:35",
+          "end": "13:20",
+          "valid_from": "2027-01-07",
+          "valid_until": "2027-04-04",
+          "source": "tumbles-gym-jump-toddlers"
+        }
+      ]
+    },
+    {
+      "id": "tumbles-gym-jump-preschool",
+      "name": "Gym and Jump Nippers at Tumbles (3 to 5 years)",
+      "venue_id": "tumbles-venue",
+      "provider_id": "edinburgh-leisure",
+      "programme_id": "gym-and-jump",
+      "category": "active",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "high",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "A 45-minute gymnastics and trampoline class where children practise independently with a coach. From £28 per month.",
+      "sources": [
+        "tumbles-gym-jump-preschool",
+        "el-gym",
+        "el-terms"
+      ],
+      "provider_age": {
+        "min_months": 36,
+        "max_months": 60,
+        "source": "el-gym"
+      },
+      "price_from_gbp": 28,
+      "status": "active",
+      "weekly": [
+        {
+          "weekday": 0,
+          "start": "10:20",
+          "end": "11:05",
+          "valid_from": "2027-01-04",
+          "valid_until": "2027-04-04",
+          "source": "tumbles-gym-jump-preschool"
+        },
+        {
+          "weekday": 0,
+          "start": "12:35",
+          "end": "13:20",
+          "valid_from": "2027-01-04",
+          "valid_until": "2027-04-04",
+          "source": "tumbles-gym-jump-preschool"
+        },
+        {
+          "weekday": 0,
+          "start": "13:25",
+          "end": "14:10",
+          "valid_from": "2027-01-04",
+          "valid_until": "2027-04-04",
+          "source": "tumbles-gym-jump-preschool"
+        },
+        {
+          "weekday": 3,
+          "start": "10:20",
+          "end": "11:05",
+          "valid_from": "2027-01-07",
+          "valid_until": "2027-04-04",
+          "source": "tumbles-gym-jump-preschool"
+        },
+        {
+          "weekday": 3,
+          "start": "13:25",
+          "end": "14:10",
+          "valid_from": "2027-01-07",
+          "valid_until": "2027-04-04",
+          "source": "tumbles-gym-jump-preschool"
+        }
+      ]
+    },
+    {
+      "id": "commie-swim-baby",
+      "name": "Swim Baby at the Commie on Tuesday mornings",
+      "venue_id": "commonwealth-swim-venue",
+      "provider_id": "edinburgh-leisure",
+      "programme_id": "el-preschool-swimming",
+      "category": "swimming",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "high",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Join your baby in the pool for songs and gentle water play. From £28 per month.",
+      "sources": [
+        "commie-swim-baby",
+        "el-swim",
+        "el-terms",
+        "el-levels"
+      ],
+      "provider_age": {
+        "min_months": 0,
+        "max_months": 12,
+        "source": "el-swim"
+      },
+      "price_from_gbp": 28,
+      "status": "active",
+      "weekly": [
+        {
+          "weekday": 1,
+          "start": "10:15",
+          "end": "10:40",
+          "valid_from": "2027-01-05",
+          "valid_until": "2027-04-04",
+          "source": "commie-swim-baby"
+        }
+      ]
+    },
+    {
+      "id": "commie-swim-toddler",
+      "name": "Swim Toddler at the Commie on Tuesday mornings",
+      "venue_id": "commonwealth-swim-venue",
+      "provider_id": "edinburgh-leisure",
+      "programme_id": "el-preschool-swimming",
+      "category": "swimming",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "high",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Help your toddler grow confident in the water with songs and games. From £28 per month.",
+      "sources": [
+        "commie-swim-toddler",
+        "el-swim",
+        "el-terms",
+        "el-levels"
+      ],
+      "provider_age": {
+        "min_months": 12,
+        "max_months": 24,
+        "source": "el-swim"
+      },
+      "price_from_gbp": 28,
+      "status": "active",
+      "weekly": [
+        {
+          "weekday": 1,
+          "start": "09:45",
+          "end": "10:10",
+          "valid_from": "2027-01-05",
+          "valid_until": "2027-04-04",
+          "source": "commie-swim-toddler"
+        },
+        {
+          "weekday": 1,
+          "start": "10:45",
+          "end": "11:10",
+          "valid_from": "2027-01-05",
+          "valid_until": "2027-04-04",
+          "source": "commie-swim-toddler"
+        }
+      ]
+    },
+    {
+      "id": "commie-swim-nippers",
+      "name": "Swim Nippers at the Commie on Tuesday mornings",
+      "venue_id": "commonwealth-swim-venue",
+      "provider_id": "edinburgh-leisure",
+      "programme_id": "el-preschool-swimming",
+      "category": "swimming",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "high",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Join your child in the water for games that build swimming confidence. From £28 per month.",
+      "sources": [
+        "commie-swim-nippers",
+        "el-swim",
+        "el-terms",
+        "el-levels"
+      ],
+      "provider_age": {
+        "min_months": 24,
+        "max_months": 48,
+        "source": "el-swim"
+      },
+      "price_from_gbp": 28,
+      "status": "active",
+      "weekly": [
+        {
+          "weekday": 1,
+          "start": "09:45",
+          "end": "10:10",
+          "valid_from": "2027-01-05",
+          "valid_until": "2027-04-04",
+          "source": "commie-swim-nippers"
+        },
+        {
+          "weekday": 1,
+          "start": "10:15",
+          "end": "10:40",
+          "valid_from": "2027-01-05",
+          "valid_until": "2027-04-04",
+          "source": "commie-swim-nippers"
+        },
+        {
+          "weekday": 1,
+          "start": "10:45",
+          "end": "11:10",
+          "valid_from": "2027-01-05",
+          "valid_until": "2027-04-04",
+          "source": "commie-swim-nippers"
+        }
+      ]
+    },
+    {
+      "id": "commie-swim-pre-school",
+      "name": "Swim Pre-School at the Commie on Tuesday mornings",
+      "venue_id": "commonwealth-swim-venue",
+      "provider_id": "edinburgh-leisure",
+      "programme_id": "el-preschool-swimming",
+      "category": "swimming",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "high",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Children practise swimming independently without buoyancy aids. From £28 per month.",
+      "sources": [
+        "commie-swim-pre-school",
+        "el-swim",
+        "el-terms",
+        "el-levels"
+      ],
+      "provider_age": {
+        "min_months": 42,
+        "max_months": 60,
+        "source": "el-swim"
+      },
+      "price_from_gbp": 28,
+      "status": "active",
+      "weekly": [
+        {
+          "weekday": 1,
+          "start": "10:15",
+          "end": "10:40",
+          "valid_from": "2027-01-05",
+          "valid_until": "2027-04-04",
+          "source": "commie-swim-pre-school"
+        },
+        {
+          "weekday": 1,
+          "start": "10:45",
+          "end": "11:10",
+          "valid_from": "2027-01-05",
+          "valid_until": "2027-04-04",
+          "source": "commie-swim-pre-school"
+        }
+      ]
+    },
     {
       "id": "tumbles",
       "name": "Tumbles at Portobello",
@@ -5274,6 +5660,16 @@
       "id": "edinburgh-judo",
       "name": "Edinburgh Judo",
       "kind": "provider"
+    },
+    {
+      "id": "gym-and-jump",
+      "name": "Gym and Jump Nippers gymnastics",
+      "kind": "programme"
+    },
+    {
+      "id": "el-preschool-swimming",
+      "name": "Edinburgh Leisure preschool swimming",
+      "kind": "programme"
     },
     {
       "id": "edinburgh-leisure",

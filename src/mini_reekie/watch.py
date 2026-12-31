@@ -80,26 +80,34 @@ def hours_reminders(catalogue: Catalogue, state: dict[str, str], today: date) ->
 
 
 def course_reminders(catalogue: Catalogue, state: dict[str, str], today: date) -> list[str]:
-    """Request one recheck after 30 days per source for courses without published end dates."""
-    undated = {
-        slot.source
-        for activity in catalogue.activities
-        if activity.kind == "course" and activity.status == "active"
-        for slot in activity.weekly
-        if slot.valid_until is None
-    }
+    """Prompt once per timetable near term end or monthly for open-ended courses."""
+    undated = set()
+    ends: dict[str, date] = {}
+    for activity in catalogue.activities:
+        if activity.kind != "course" or activity.status != "active":
+            continue
+        for slot in activity.weekly:
+            if slot.valid_until is None:
+                undated.add(slot.source)
+            else:
+                ends[slot.source] = max(ends.get(slot.source, date.min), slot.valid_until)
     messages = []
     for source in catalogue.sources:
-        if source.id not in undated or today - source.reviewed < timedelta(days=30):
+        end = ends.get(source.id)
+        token = f"course-end:{source.id}"
+        if end and end <= today + timedelta(days=7) and state.get(token) != end.isoformat():
+            marker = end.isoformat()
+            reason = f"last listed term ends {end}, check the next timetable"
+        elif source.id in undated and today - source.reviewed >= timedelta(days=30):
+            token = f"course-review:{source.id}"
+            marker = source.reviewed.isoformat()
+            reason = f"no published end date, last reviewed {source.reviewed}"
+        else:
             continue
-        token = f"course-review:{source.id}"
-        if state.get(token) == source.reviewed.isoformat():
+        if state.get(token) == marker:
             continue
-        messages.append(
-            f"- **Recheck course times** [{source.id}]({source.url}) · "
-            f"no published end date, last reviewed {source.reviewed}."
-        )
-        state[token] = source.reviewed.isoformat()
+        messages.append(f"- **Recheck course times** [{source.id}]({source.url}) · {reason}.")
+        state[token] = marker
     return messages
 
 
