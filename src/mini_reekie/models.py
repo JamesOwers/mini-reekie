@@ -189,13 +189,22 @@ class PracticalAge(AgeRange):
     note: str = Field(min_length=1)
 
 
+class Group(Record):
+    """A shared identity across venues, independent of the physical listings."""
+
+    id: str = Field(pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$")
+    name: str = Field(min_length=1)
+    kind: Literal["provider", "programme", "festival"]
+
+
 class Activity(WithHours):
     """An activity or standing attraction with claim-level sources."""
 
     id: str
     name: str
     venue_id: str | None = None
-    organiser: str | None = None
+    provider_id: str | None = None
+    programme_id: str | None = None
     category: Category
     energy: Literal["high", "moderate", "calm", "unknown"] = "unknown"
     setting: Literal["indoor", "outdoor", "mixed", "unknown"] = "unknown"
@@ -242,12 +251,19 @@ class Catalogue(Record):
     sources: list[Source]
     venues: list[Venue]
     activities: list[Activity]
+    groups: list[Group] = Field(default_factory=list)
     festival_editions: list[FestivalEdition] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def validate_references(self) -> "Catalogue":
         """Protect identifiers, evidence references and temporal relationships."""
-        for records in (self.sources, self.venues, self.activities, self.festival_editions):
+        for records in (
+            self.sources,
+            self.venues,
+            self.activities,
+            self.groups,
+            self.festival_editions,
+        ):
             if len({record.id for record in records}) != len(records):
                 raise ValueError("Duplicate stable ID")
         source_ids = {source.id for source in self.sources}
@@ -259,7 +275,18 @@ class Catalogue(Record):
         for venue in self.venues:
             if (venue.latitude is None) != (venue.longitude is None):
                 raise ValueError(f"Incomplete coordinates for {venue.id}")
+        kinds = {group.id: group.kind for group in self.groups}
+        for edition in self.festival_editions:
+            if kinds.get(edition.festival_id) != "festival":
+                raise ValueError(f"Unknown festival for {edition.id}")
         for activity in self.activities:
+            if activity.provider_id is not None and kinds.get(activity.provider_id) != "provider":
+                raise ValueError(f"Unknown provider for {activity.id}")
+            if activity.programme_id is not None and kinds.get(activity.programme_id) not in (
+                "programme",
+                "festival",
+            ):
+                raise ValueError(f"Unknown programme for {activity.id}")
             if activity.venue_id is not None and activity.venue_id not in venue_ids:
                 raise ValueError(f"Unknown venue for {activity.id}")
             if (

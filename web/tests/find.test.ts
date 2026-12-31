@@ -19,6 +19,17 @@ describe('discovery', () => {
     expect(matchesSearch(park, undefined, '   ')).toBe(true);
     expect(matchesSearch(park, undefined, 'swimming')).toBe(false);
   });
+  it('finds related activities by provider and programme across venues', () => {
+    const groups = new Map([
+      ['provider', 'Merbabies'],
+      ['programme', 'Baby swimming'],
+    ]);
+    const lesson = { ...activity, provider_id: 'provider', programme_id: 'programme' };
+    const venue = { id: 'pool', name: 'Pool', area: 'Portobello', sources: ['s'] };
+    expect(matchesSearch(lesson, venue, 'merbabies portobello', groups)).toBe(true);
+    expect(matchesSearch(lesson, undefined, 'baby swimming', groups)).toBe(true);
+    expect(matchesSearch(activity, venue, 'merbabies', groups)).toBe(false);
+  });
   it('never treats unknown price as free', () => {
     expect(matches(activity, undefined, { ...defaults, budget: '0' })).toBe(false);
   });

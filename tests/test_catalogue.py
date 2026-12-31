@@ -108,3 +108,29 @@ def test_seasonal_hours_reminder() -> None:
     first = hours_reminders(catalogue, state, date(2027, 1, 3))
     assert any("Hours end 2027-01-10" in line for line in first)
     assert not hours_reminders(catalogue, state, date(2027, 1, 4))
+
+
+def test_group_references() -> None:
+    """Reject dangling, duplicate and incorrectly typed grouping references."""
+    catalogue = load_catalogue()
+    data = catalogue.model_dump()
+    for field, key in (
+        ("provider_id", "missing"),
+        ("provider_id", "bookbug"),
+        ("programme_id", "edinburgh-libraries"),
+        ("programme_id", "missing"),
+    ):
+        listing = {**data["activities"][0], field: key}
+        with pytest.raises(ValidationError, match="Unknown"):
+            type(catalogue).model_validate({**data, "activities": [listing]})
+    with pytest.raises(ValidationError, match="Duplicate stable ID"):
+        type(catalogue).model_validate({**data, "groups": data["groups"] * 2})
+
+
+def test_cross_venue_groups() -> None:
+    """Keep provider, programme and venue independent when sharing a programme."""
+    sessions = [a for a in load_catalogue().activities if a.programme_id == "bookbug"]
+    assert {"edinburgh-libraries", "national-library-of-scotland"} <= {
+        a.provider_id for a in sessions
+    }
+    assert {"bookbug-venue", "central-library"} <= {a.venue_id for a in sessions}

@@ -38,7 +38,7 @@
           "default": null,
           "title": "Venue Id"
         },
-        "organiser": {
+        "provider_id": {
           "anyOf": [
             {
               "type": "string"
@@ -48,7 +48,19 @@
             }
           ],
           "default": null,
-          "title": "Organiser"
+          "title": "Provider Id"
+        },
+        "programme_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Programme Id"
         },
         "category": {
           "enum": [
@@ -320,6 +332,38 @@
         "sources"
       ],
       "title": "FestivalEdition",
+      "type": "object"
+    },
+    "Group": {
+      "additionalProperties": false,
+      "description": "A shared identity across venues, independent of the physical listings.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "provider",
+            "programme",
+            "festival"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind"
+      ],
+      "title": "Group",
       "type": "object"
     },
     "Occurrence": {
@@ -825,6 +869,13 @@
         "$ref": "#/$defs/Activity"
       },
       "title": "Activities",
+      "type": "array"
+    },
+    "groups": {
+      "items": {
+        "$ref": "#/$defs/Group"
+      },
+      "title": "Groups",
       "type": "array"
     },
     "festival_editions": {
