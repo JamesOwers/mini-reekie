@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { weeklyLabel } from '../src/find';
 import { openingWeek } from '../src/hours';
 import type { OpeningRule } from '../src/generated/catalogue';
 
@@ -32,4 +33,10 @@ describe('Edinburgh opening times', () => {
     expect(week[0]?.hours).toBe('By appointment');
     expect(new Set(week.map((day) => day.label)).size).toBe(7);
   });
+});
+
+it('keeps each swimming level with its own weekly start and finish', () => {
+  const slot = { weekday: 5, start: '10:30', end: '11:00', source: 'pool' };
+  expect(weeklyLabel(slot)).toBe('Sat 10:30–11:00');
+  expect(weeklyLabel({ ...slot, label: 'Starfish Babies' })).toBe('Sat 10:30–11:00 · Starfish Babies');
 });

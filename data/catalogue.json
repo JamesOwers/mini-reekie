@@ -638,6 +638,54 @@
       "reviewed": "2026-12-31",
       "monitor": false,
       "evidence": "Building location for Valley Park Community Centre."
+    },
+    {
+      "id": "merbabies-swimphony",
+      "url": "https://merbabies-bookings.swimphony.io/online/dashboard",
+      "reviewed": "2026-12-31",
+      "evidence": "Edinburgh weekly lessons. Starfish and Stanley groups run for 30 minutes. Check term dates, holiday breaks and waiting lists when booking."
+    },
+    {
+      "id": "abbeyhill-primary-location",
+      "url": "https://mapcarta.com/W90608205",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "School building. Swimphony gives conflicting postcodes but specifies access via Brand Place."
+    },
+    {
+      "id": "braidburn-school-location",
+      "url": "https://www.ukpostcodecheck.com/address/fc25fcab/braidburn-school_107-oxgangs-road-north_edinburgh_eh14-1ed",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "Approximate school address pin for EH14 1ED."
+    },
+    {
+      "id": "delta-hotels-edinburgh-location",
+      "url": "https://mapcarta.com/W135453264",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "Venue location for Delta Hotels by Marriott Edinburgh."
+    },
+    {
+      "id": "doubletree-edinburgh-airport-location",
+      "url": "https://mapcarta.com/25283314",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "Venue location for DoubleTree by Hilton Edinburgh Airport."
+    },
+    {
+      "id": "holiday-inn-edinburgh-location",
+      "url": "https://mapcarta.com/W60962883",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "Venue location for Holiday Inn Edinburgh."
+    },
+    {
+      "id": "sciennes-primary-location",
+      "url": "https://mapcarta.com/W55153094",
+      "reviewed": "2026-12-31",
+      "monitor": false,
+      "evidence": "Venue location for Sciennes Primary School."
     }
   ],
   "venues": [
@@ -1678,6 +1726,78 @@
         "valley-park-community-centre-address-location",
         "valley-park-community-centre-location"
       ]
+    },
+    {
+      "id": "abbeyhill-primary",
+      "name": "Abbeyhill Primary School",
+      "area": "Abbeyhill",
+      "address": "Brand Place, Edinburgh",
+      "latitude": 55.95615,
+      "longitude": -3.1699,
+      "sources": [
+        "merbabies-swimphony",
+        "abbeyhill-primary-location"
+      ]
+    },
+    {
+      "id": "braidburn-school",
+      "name": "Braidburn School",
+      "area": "Firrhill",
+      "address": "107 Oxgangs Road North, Edinburgh EH14 1ED",
+      "latitude": 55.914892,
+      "longitude": -3.234646,
+      "sources": [
+        "merbabies-swimphony",
+        "braidburn-school-location"
+      ]
+    },
+    {
+      "id": "delta-hotels-edinburgh",
+      "name": "Delta Hotels by Marriott Edinburgh",
+      "area": "Maybury",
+      "address": "111 Glasgow Road, Edinburgh EH12 8NF",
+      "latitude": 55.94009,
+      "longitude": -3.31144,
+      "sources": [
+        "merbabies-swimphony",
+        "delta-hotels-edinburgh-location"
+      ]
+    },
+    {
+      "id": "doubletree-edinburgh-airport",
+      "name": "DoubleTree by Hilton Edinburgh Airport",
+      "area": "Ingliston",
+      "address": "100 Eastfield Road, Edinburgh EH28 8LL",
+      "latitude": 55.9441,
+      "longitude": -3.3595,
+      "sources": [
+        "merbabies-swimphony",
+        "doubletree-edinburgh-airport-location"
+      ]
+    },
+    {
+      "id": "holiday-inn-edinburgh",
+      "name": "Holiday Inn Edinburgh",
+      "area": "Corstorphine",
+      "address": "132 Corstorphine Road, Edinburgh EH12 6UA",
+      "latitude": 55.94292,
+      "longitude": -3.26736,
+      "sources": [
+        "merbabies-swimphony",
+        "holiday-inn-edinburgh-location"
+      ]
+    },
+    {
+      "id": "sciennes-primary",
+      "name": "Sciennes Primary School",
+      "area": "Sciennes",
+      "address": "10 Sciennes Road, Edinburgh EH9 1LG",
+      "latitude": 55.93839,
+      "longitude": -3.1877,
+      "sources": [
+        "merbabies-swimphony",
+        "sciennes-primary-location"
+      ]
     }
   ],
   "activities": [
@@ -2485,24 +2605,478 @@
     },
     {
       "id": "merbabies",
-      "name": "Merbabies swimming lessons",
-      "venue_id": null,
+      "name": "Merbabies at Abbeyhill Primary School",
+      "venue_id": "abbeyhill-primary",
       "category": "swimming",
       "kind": "course",
       "setting": "indoor",
       "energy": "moderate",
       "booking": "term",
       "visit_status": "unknown",
-      "description": "Child-led swimming courses at multiple pools; check availability.",
+      "description": "Small swimmers learn through play in half-hour lessons for babies, toddlers and preschoolers. Use the rear pool entrance on Brand Place.",
       "sources": [
+        "merbabies-swimphony",
         "merbabies"
       ],
       "min_age_months": null,
       "max_age_months": null,
       "price_from_gbp": null,
       "status": "active",
-      "status_note": null,
-      "provider_id": "merbabies"
+      "status_note": "Book by level. Check term dates and spaces with Merbabies before travelling.",
+      "provider_id": "merbabies",
+      "programme_id": "merbabies-starfish-stanley",
+      "provider_age": {
+        "min_months": 3,
+        "source": "merbabies-swimphony"
+      },
+      "weekly": [
+        {
+          "weekday": 5,
+          "start": "08:30",
+          "end": "09:00",
+          "label": "Stanley Preschoolers (3+ years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 5,
+          "start": "09:00",
+          "end": "09:30",
+          "label": "Stanley Preschoolers (3+ years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 5,
+          "start": "09:30",
+          "end": "10:00",
+          "label": "Starfish Toddlers (1–2 years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 5,
+          "start": "10:00",
+          "end": "10:30",
+          "label": "Stanley Toddlers (2–3 years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 5,
+          "start": "10:30",
+          "end": "11:00",
+          "label": "Starfish Babies (3–12 months)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 5,
+          "start": "11:00",
+          "end": "11:30",
+          "label": "Stanley Preschoolers (3+ years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 5,
+          "start": "11:30",
+          "end": "12:00",
+          "label": "Stanley Preschoolers (3+ years)",
+          "source": "merbabies-swimphony"
+        }
+      ]
+    },
+    {
+      "id": "merbabies-braidburn-school",
+      "name": "Merbabies at Braidburn School",
+      "venue_id": "braidburn-school",
+      "category": "swimming",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Small swimmers learn through play in half-hour lessons for babies, toddlers and preschoolers. Enter through the school’s main reception.",
+      "sources": [
+        "merbabies-swimphony",
+        "merbabies"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": "Book by level. Check term dates and spaces with Merbabies before travelling.",
+      "provider_id": "merbabies",
+      "programme_id": "merbabies-starfish-stanley",
+      "provider_age": {
+        "min_months": 3,
+        "source": "merbabies-swimphony"
+      },
+      "weekly": [
+        {
+          "weekday": 5,
+          "start": "08:30",
+          "end": "09:00",
+          "label": "Starfish Babies (3–12 months)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 5,
+          "start": "09:00",
+          "end": "09:30",
+          "label": "Stanley Preschoolers (3+ years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 5,
+          "start": "09:30",
+          "end": "10:00",
+          "label": "Stanley Toddlers (2–3 years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 5,
+          "start": "10:00",
+          "end": "10:30",
+          "label": "Stanley Preschoolers (3+ years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 5,
+          "start": "10:30",
+          "end": "11:00",
+          "label": "Stanley Toddlers (2–3 years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 5,
+          "start": "11:00",
+          "end": "11:30",
+          "label": "Stanley Preschoolers (3+ years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 5,
+          "start": "11:30",
+          "end": "12:00",
+          "label": "Starfish Toddlers (1–2 years)",
+          "source": "merbabies-swimphony"
+        }
+      ]
+    },
+    {
+      "id": "merbabies-delta-hotels-edinburgh",
+      "name": "Merbabies at Delta Hotels by Marriott Edinburgh",
+      "venue_id": "delta-hotels-edinburgh",
+      "category": "swimming",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Small swimmers learn through play in half-hour lessons for babies, toddlers and preschoolers.",
+      "sources": [
+        "merbabies-swimphony",
+        "merbabies"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": "Book by level. Check term dates and spaces with Merbabies before travelling.",
+      "provider_id": "merbabies",
+      "programme_id": "merbabies-starfish-stanley",
+      "provider_age": {
+        "min_months": 3,
+        "source": "merbabies-swimphony"
+      },
+      "weekly": [
+        {
+          "weekday": 1,
+          "start": "10:00",
+          "end": "10:30",
+          "label": "Stanley Toddlers (2–3 years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 1,
+          "start": "10:30",
+          "end": "11:00",
+          "label": "Starfish Toddlers (1–2 years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 1,
+          "start": "11:00",
+          "end": "11:30",
+          "label": "Stanley Preschoolers (3+ years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 1,
+          "start": "11:30",
+          "end": "12:00",
+          "label": "Starfish Babies (3–12 months)",
+          "source": "merbabies-swimphony"
+        }
+      ]
+    },
+    {
+      "id": "merbabies-doubletree-edinburgh-airport",
+      "name": "Merbabies at DoubleTree by Hilton Edinburgh Airport",
+      "venue_id": "doubletree-edinburgh-airport",
+      "category": "swimming",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Small swimmers learn through play in half-hour lessons for babies, toddlers and preschoolers.",
+      "sources": [
+        "merbabies-swimphony",
+        "merbabies"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": "Book by level. Check term dates and spaces with Merbabies before travelling.",
+      "provider_id": "merbabies",
+      "programme_id": "merbabies-starfish-stanley",
+      "provider_age": {
+        "min_months": 3,
+        "source": "merbabies-swimphony"
+      },
+      "weekly": [
+        {
+          "weekday": 0,
+          "start": "10:00",
+          "end": "10:30",
+          "label": "Starfish Babies (3–12 months)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 0,
+          "start": "10:30",
+          "end": "11:00",
+          "label": "Stanley Preschoolers (3+ years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 0,
+          "start": "11:00",
+          "end": "11:30",
+          "label": "Starfish Toddlers (1–2 years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 0,
+          "start": "11:30",
+          "end": "12:00",
+          "label": "Stanley Toddlers (2–3 years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 4,
+          "start": "09:30",
+          "end": "10:00",
+          "label": "Starfish Toddlers (1–2 years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "10:30",
+          "label": "Stanley Preschoolers (3+ years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 4,
+          "start": "10:30",
+          "end": "11:00",
+          "label": "Starfish Babies (3–12 months)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 4,
+          "start": "11:00",
+          "end": "11:30",
+          "label": "Stanley Toddlers (2–3 years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 6,
+          "start": "09:00",
+          "end": "09:30",
+          "label": "Starfish Toddlers (1–2 years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 6,
+          "start": "09:30",
+          "end": "10:00",
+          "label": "Stanley Toddlers (2–3 years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 6,
+          "start": "10:00",
+          "end": "10:30",
+          "label": "Stanley Preschoolers (3+ years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 6,
+          "start": "10:30",
+          "end": "11:00",
+          "label": "Starfish Babies (3–12 months)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 6,
+          "start": "11:00",
+          "end": "11:30",
+          "label": "Stanley Preschoolers (3+ years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 6,
+          "start": "11:30",
+          "end": "12:00",
+          "label": "Starfish Toddlers (1–2 years)",
+          "source": "merbabies-swimphony"
+        }
+      ]
+    },
+    {
+      "id": "merbabies-holiday-inn-edinburgh",
+      "name": "Merbabies at Holiday Inn Edinburgh",
+      "venue_id": "holiday-inn-edinburgh",
+      "category": "swimming",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Small swimmers learn through play in half-hour lessons for babies, toddlers and preschoolers.",
+      "sources": [
+        "merbabies-swimphony",
+        "merbabies"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": "Book by level. Check term dates and spaces with Merbabies before travelling.",
+      "provider_id": "merbabies",
+      "programme_id": "merbabies-starfish-stanley",
+      "provider_age": {
+        "min_months": 3,
+        "source": "merbabies-swimphony"
+      },
+      "weekly": [
+        {
+          "weekday": 3,
+          "start": "10:00",
+          "end": "10:30",
+          "label": "Stanley Preschoolers (3+ years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 3,
+          "start": "10:30",
+          "end": "11:00",
+          "label": "Stanley Toddlers (2–3 years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 3,
+          "start": "11:00",
+          "end": "11:30",
+          "label": "Starfish Babies (3–12 months)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 3,
+          "start": "11:30",
+          "end": "12:00",
+          "label": "Starfish Toddlers (1–2 years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 5,
+          "start": "08:30",
+          "end": "09:00",
+          "label": "Stanley Preschoolers (3+ years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 5,
+          "start": "09:00",
+          "end": "09:30",
+          "label": "Stanley Toddlers (2–3 years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 5,
+          "start": "09:30",
+          "end": "10:00",
+          "label": "Starfish Toddlers (1–2 years)",
+          "source": "merbabies-swimphony"
+        }
+      ]
+    },
+    {
+      "id": "merbabies-sciennes-primary",
+      "name": "Merbabies at Sciennes Primary School",
+      "venue_id": "sciennes-primary",
+      "category": "swimming",
+      "kind": "course",
+      "setting": "indoor",
+      "energy": "moderate",
+      "booking": "term",
+      "visit_status": "unknown",
+      "description": "Small swimmers learn through play in half-hour lessons for babies, toddlers and preschoolers. Enter through the school’s main reception.",
+      "sources": [
+        "merbabies-swimphony",
+        "merbabies"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": null,
+      "status": "active",
+      "status_note": "Book by level. Check term dates and spaces with Merbabies before travelling.",
+      "provider_id": "merbabies",
+      "programme_id": "merbabies-starfish-stanley",
+      "provider_age": {
+        "min_months": 3,
+        "source": "merbabies-swimphony"
+      },
+      "weekly": [
+        {
+          "weekday": 5,
+          "start": "14:00",
+          "end": "14:30",
+          "label": "Stanley Toddlers (2–3 years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 5,
+          "start": "14:30",
+          "end": "15:00",
+          "label": "Stanley Preschoolers (3+ years)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 5,
+          "start": "15:00",
+          "end": "15:30",
+          "label": "Starfish Babies (3–12 months)",
+          "source": "merbabies-swimphony"
+        },
+        {
+          "weekday": 5,
+          "start": "15:30",
+          "end": "16:00",
+          "label": "Starfish Toddlers (1–2 years)",
+          "source": "merbabies-swimphony"
+        }
+      ]
     },
     {
       "id": "sing-and-sign",
@@ -4010,6 +4584,11 @@
     {
       "id": "jo-jingles-family-time",
       "name": "Jo Jingles Family Time",
+      "kind": "programme"
+    },
+    {
+      "id": "merbabies-starfish-stanley",
+      "name": "Merbabies Starfish and Stanley",
       "kind": "programme"
     }
   ]
