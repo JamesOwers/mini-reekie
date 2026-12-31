@@ -79,6 +79,79 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, text = '', className 
   return node;
 }
 
+const mapTypes = [
+  ['🌳', 'Parks and playgrounds'],
+  [symbols.swimming, 'Swimming'],
+  ['🧸', 'Soft play'],
+  ['📍', 'Other venues'],
+  ['🎓', 'Classes and courses'],
+  ['📅', 'Events and drop-ins'],
+] as const;
+
+function mapType(activity: Activity) {
+  if (activity.category === 'swimming') return mapTypes[1];
+  if (activity.kind === 'course') return mapTypes[4];
+  if (activity.kind !== 'place') return mapTypes[5];
+  const description = activity.name + ' ' + activity.description;
+  if (/soft[- ]play/i.test(description)) return mapTypes[2];
+  if (/playground|\\bpark\\b/i.test(description)) return mapTypes[0];
+  return mapTypes[3];
+}
+
+let mapItems: Activity[] = [];
+function drawMapMarkers() {
+  if (!map || !markers || !exploring) return;
+  markers.clearLayers();
+  const currentMap = map;
+  const groups: { lat: number; lon: number; point: L.Point; items: Activity[] }[] = [];
+  for (const activity of mapItems) {
+    const venue = venueFor(activity);
+    if (venue?.latitude == null || venue.longitude == null) continue;
+    const point = currentMap.project([venue.latitude, venue.longitude]);
+    const group = groups.find((candidate) => candidate.point.distanceTo(point) < 44);
+    if (group) group.items.push(activity);
+    else groups.push({ lat: venue.latitude, lon: venue.longitude, point, items: [activity] });
+  }
+  for (const group of groups) {
+    const types = [...new Set(group.items.map((activity) => mapType(activity)[0]))];
+    const text = group.items.length === 1 ? types[0] : String(group.items.length);
+    const title = group.items.length === 1 ? group.items[0].name : group.items.length + ' activities';
+    const popup = el('div');
+    for (const activity of group.items) {
+      const label = el('a', mapType(activity)[0] + ' ' + activity.name);
+      label.href = '#' + activity.id;
+      label.addEventListener('click', () => {
+        const card = document.getElementById(activity.id);
+        card?.querySelector<HTMLButtonElement>('.card-toggle[aria-expanded="false"]')?.click();
+      });
+      const line = el('div');
+      line.append(label);
+      popup.append(line);
+    }
+    if (group.items.length > 1 && currentMap.getZoom() < 18) {
+      const zoom = el('button', 'Zoom in', 'secondary');
+      zoom.type = 'button';
+      zoom.addEventListener('click', () => {
+        currentMap.setView([group.lat, group.lon], Math.min(18, currentMap.getZoom() + 2));
+      });
+      popup.append(zoom);
+    }
+    L.marker([group.lat, group.lon], {
+      title,
+      alt: title,
+      icon: L.divIcon({
+        className: 'activity-map-marker',
+        html: text,
+        iconSize: [36, 36],
+        iconAnchor: [18, 18],
+        popupAnchor: [0, -18],
+      }),
+    })
+      .bindPopup(popup)
+      .addTo(markers);
+  }
+}
+
 function venueFor(activity: Activity): Venue | undefined {
   return activity.venue_id ? venues.get(activity.venue_id) : undefined;
 }
@@ -412,39 +485,13 @@ function render() {
         maxZoom: 18,
       }).addTo(map);
       markers = L.layerGroup().addTo(map);
+      map.on('zoomend', drawMapMarkers);
+      const legend = el('div', '', 'activity-map-legend');
+      for (const [symbol, label] of mapTypes) legend.append(el('span', symbol + ' ' + label));
+      $('map').before(legend);
     }
-    markers?.clearLayers();
-    const sites = new Map<string, { lat: number; lon: number; popup: HTMLElement }>();
-    for (const a of items) {
-      const v = venueFor(a);
-      if (v?.latitude == null || v.longitude == null) continue;
-      const key = v.latitude + ',' + v.longitude;
-      let site = sites.get(key);
-      if (!site) {
-        site = { lat: v.latitude, lon: v.longitude, popup: el('div') };
-        sites.set(key, site);
-      }
-      const label = el('a', a.name);
-      label.href = '#' + a.id;
-      label.addEventListener('click', () => {
-        const card = document.getElementById(a.id);
-        card?.querySelector<HTMLButtonElement>('.card-toggle[aria-expanded="false"]')?.click();
-      });
-      const line = el('div');
-      line.append(label);
-      site.popup.append(line);
-    }
-    for (const site of sites.values()) {
-      if (!markers) continue;
-      L.circleMarker([site.lat, site.lon], {
-        radius: 8,
-        fillColor: '#e76b4b',
-        fillOpacity: 0.9,
-        color: '#fff',
-      })
-        .bindPopup(site.popup)
-        .addTo(markers);
-    }
+    mapItems = items;
+    drawMapMarkers();
     map.invalidateSize();
     if (mapPosition && centredPosition !== mapPosition) {
       locationMarker?.remove();
