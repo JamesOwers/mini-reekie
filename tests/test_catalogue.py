@@ -152,3 +152,14 @@ def test_course_review_cycle() -> None:
         for slot in activity.weekly:
             slot.valid_until = date(2027, 5, 1)
     assert not course_reminders(catalogue, {}, date(2027, 4, 1))
+
+
+def test_programme_overviews() -> None:
+    """Keep unresolved programmes monitored and separate from scheduled performances."""
+    catalogue = load_catalogue(Path("data/catalogue.json"))
+    monitored = {source.id for source in catalogue.sources if source.monitor}
+    for activity in catalogue.activities:
+        if activity.kind == "event" and not activity.venue_id:
+            assert activity.programme_id
+            assert not activity.occurrences
+            assert monitored.intersection(activity.sources)
