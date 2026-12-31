@@ -569,7 +569,8 @@ function render() {
   }
   if (exploring) {
     if (!map) {
-      map = L.map('map').setView([55.953, -3.16], 12);
+      map = L.map('map', { inertia: true, zoomSnap: 0.25 }).setView([55.953, -3.16], 12);
+      enableMobileMapGestures(map);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© OpenStreetMap contributors',
         maxZoom: 18,
@@ -615,6 +616,119 @@ function render() {
   $('near').classList.toggle('selected', nearRequested);
   $('near').setAttribute('aria-pressed', String(nearRequested));
 }
+
+// Keep Leaflet's native pan, pinch and desktop double-click handlers. Only
+// intercept the second touch of a nearby, quick double tap.
+function enableMobileMapGestures(target: L.Map): void {
+  const container = target.getContainer();
+  const tapDelay = 300;
+  const tapSlop = 24;
+  const pixelsPerZoom = 100;
+  let first: { point: L.Point; time: number } | null = null;
+  let start: L.Point | null = null;
+  let moved = false;
+  let second: { point: L.Point; zoom: number; anchor: L.LatLng } | null = null;
+  let pair: { points: L.Point[]; time: number } | null = null;
+  const point = (touch: Touch) =>
+    L.point(
+      touch.clientX - container.getBoundingClientRect().left - container.clientLeft,
+      touch.clientY - container.getBoundingClientRect().top - container.clientTop,
+    );
+  const interactive = (event: TouchEvent) =>
+    event.target instanceof Element &&
+    Boolean(event.target.closest('.leaflet-control, .leaflet-marker-icon, .leaflet-popup'));
+  const consume = (event: TouchEvent) => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  };
+  container.addEventListener(
+    'touchstart',
+    (event) => {
+      if (interactive(event)) {
+        first = null;
+        return;
+      }
+      if (event.touches.length === 2 && !second) {
+        pair = { points: Array.from(event.touches, point), time: performance.now() };
+        first = null;
+        start = null;
+        return;
+      }
+      if (event.touches.length !== 1) {
+        pair = null;
+        return;
+      }
+      start = point(event.touches[0]);
+      moved = false;
+      if (first && performance.now() - first.time <= tapDelay && start.distanceTo(first.point) <= tapSlop) {
+        second = { point: start, zoom: target.getZoom(), anchor: target.containerPointToLatLng(start) };
+        first = null;
+        consume(event);
+      } else {
+        first = null;
+      }
+    },
+    { capture: true, passive: false },
+  );
+  container.addEventListener(
+    'touchmove',
+    (event) => {
+      if (
+        pair &&
+        (event.touches.length !== 2 ||
+          Array.from(event.touches, point).some((p, i) => p.distanceTo(pair!.points[i]) > 10))
+      ) {
+        pair = null;
+      }
+      if (!start || event.touches.length !== 1) return;
+      const current = point(event.touches[0]);
+      if (current.distanceTo(start) > 8) moved = true;
+      if (!second) return;
+      consume(event);
+      if (moved) {
+        const zoom = second.zoom + (current.y - second.point.y) / pixelsPerZoom;
+        target.setZoomAround(second.anchor, zoom, { animate: false });
+      }
+    },
+    { capture: true, passive: false },
+  );
+  container.addEventListener(
+    'touchend',
+    (event) => {
+      if (second) {
+        consume(event);
+        if (event.touches.length === 0) {
+          if (!moved) target.setZoomAround(second.anchor, second.zoom + 1);
+          second = null;
+          start = null;
+        }
+        return;
+      }
+      if (pair) {
+        if (performance.now() - pair.time > tapDelay) pair = null;
+        if (event.touches.length === 0 && pair) {
+          const centre = pair.points[0].add(pair.points[1]).divideBy(2);
+          pair = null;
+          // Let Leaflet finish its native touch-zoom cleanup first.
+          queueMicrotask(() => target.setZoomAround(centre, target.getZoom() - 1));
+        }
+        return;
+      }
+      if (start && !moved && event.touches.length === 0) {
+        first = { point: start, time: performance.now() };
+      }
+      start = null;
+    },
+    { capture: true, passive: false },
+  );
+  container.addEventListener('touchcancel', () => {
+    first = null;
+    start = null;
+    second = null;
+    pair = null;
+  });
+}
+
 function view(mode: ViewMode) {
   currentView = mode;
   exploring = mode === 'explore';
