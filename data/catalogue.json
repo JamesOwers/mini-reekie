@@ -762,6 +762,19 @@
       "reviewed": "2026-12-31",
       "monitor": false,
       "evidence": "Venue address and access information."
+    },
+    {
+      "id": "fisherrow-playground",
+      "url": "https://visiteastlothian.org/things-to-see-do/beaches/fisherrow-west-beach/",
+      "reviewed": "2026-12-31",
+      "evidence": "Harbour has a children's play area and public toilets; Musselburgh is served by buses from Edinburgh."
+    },
+    {
+      "id": "fisherrow-playground-listing",
+      "url": "https://www.kiddycompass.com/venue/children-play-area",
+      "reviewed": "2026-12-31",
+      "evidence": "Lists the New Street harbour play area as free entry and describes sand in visitor reviews.",
+      "monitor": false
     }
   ],
   "venues": [
@@ -1938,6 +1951,18 @@
         "sing-and-sign-booking",
         "stockbridge-church-location",
         "stockbridge-church-site-location"
+      ]
+    },
+    {
+      "id": "fisherrow-playground-venue",
+      "name": "Fisherrow Harbour playground",
+      "area": "Musselburgh",
+      "address": "New Street, Fisherrow Harbour, Musselburgh EH21 6DH",
+      "latitude": null,
+      "longitude": null,
+      "sources": [
+        "fisherrow-playground",
+        "fisherrow-playground-listing"
       ]
     }
   ],
@@ -5241,6 +5266,31 @@
       ],
       "provider_id": "national-library-of-scotland",
       "programme_id": "bookbug"
+    },
+    {
+      "id": "fisherrow-playground",
+      "name": "Fisherrow Harbour playground",
+      "venue_id": "fisherrow-playground-venue",
+      "category": "active",
+      "kind": "place",
+      "setting": "outdoor",
+      "energy": "high",
+      "booking": "unknown",
+      "visit_status": "visited",
+      "description": "Harbour-side playground with little sand diggers, as observed by the curator. Public toilets nearby and bus connections from Edinburgh.",
+      "sources": [
+        "fisherrow-playground",
+        "fisherrow-playground-listing"
+      ],
+      "min_age_months": null,
+      "max_age_months": null,
+      "price_from_gbp": 0,
+      "status": "active",
+      "status_note": null,
+      "review": {
+        "comment": "Awesome playground, particularly because of the little sand diggers.",
+        "stars": null
+      }
     }
   ],
   "festival_editions": [],
