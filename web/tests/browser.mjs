@@ -388,6 +388,7 @@ try {
       assert.equal(await page.locator('#category').inputValue(), 'swimming');
       const swimmingIds = await resultIds();
       assert(swimmingIds.length > 0);
+      if (mobile) await activate(page.locator('#filter-panel summary'));
       await page.locator('#category').selectOption('music');
       await page.goBack();
       assert.deepEqual(await resultIds(), swimmingIds);
