@@ -4,6 +4,20 @@
       "additionalProperties": false,
       "description": "An activity or standing attraction with claim-level sources.",
       "properties": {
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "opening_hours": {
+          "items": {
+            "$ref": "#/$defs/OpeningRule"
+          },
+          "title": "Opening Hours",
+          "type": "array"
+        },
         "id": {
           "title": "Id",
           "type": "string"
@@ -120,6 +134,18 @@
           "default": null,
           "title": "Max Age Months"
         },
+        "hours_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hours Label"
+        },
         "practical_age": {
           "anyOf": [
             {
@@ -191,13 +217,6 @@
           "title": "Description",
           "type": "string"
         },
-        "sources": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Sources",
-          "type": "array"
-        },
         "weekly": {
           "items": {
             "$ref": "#/$defs/WeeklySlot"
@@ -247,13 +266,13 @@
         }
       },
       "required": [
+        "sources",
         "id",
         "name",
         "category",
         "kind",
         "visit_status",
-        "description",
-        "sources"
+        "description"
       ],
       "title": "Activity",
       "type": "object"
@@ -369,6 +388,84 @@
         "source"
       ],
       "title": "Occurrence",
+      "type": "object"
+    },
+    "OpeningRule": {
+      "additionalProperties": false,
+      "description": "Local hours for selected weekdays. Dated rules override regular hours.",
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "days": {
+          "items": {
+            "enum": [
+              "Mon",
+              "Tue",
+              "Wed",
+              "Thu",
+              "Fri",
+              "Sat",
+              "Sun"
+            ],
+            "type": "string"
+          },
+          "maxItems": 7,
+          "minItems": 1,
+          "title": "Days",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "closed",
+            "appointment",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "intervals": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Intervals",
+          "type": "array"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid Until"
+        }
+      },
+      "required": [
+        "source",
+        "days",
+        "status"
+      ],
+      "title": "OpeningRule",
       "type": "object"
     },
     "PracticalAge": {
@@ -564,6 +661,20 @@
       "additionalProperties": false,
       "description": "A physical location, with unknown coordinates kept explicit.",
       "properties": {
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "opening_hours": {
+          "items": {
+            "$ref": "#/$defs/OpeningRule"
+          },
+          "title": "Opening Hours",
+          "type": "array"
+        },
         "id": {
           "title": "Id",
           "type": "string"
@@ -615,20 +726,13 @@
           ],
           "default": null,
           "title": "Longitude"
-        },
-        "sources": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Sources",
-          "type": "array"
         }
       },
       "required": [
+        "sources",
         "id",
         "name",
-        "area",
-        "sources"
+        "area"
       ],
       "title": "Venue",
       "type": "object"

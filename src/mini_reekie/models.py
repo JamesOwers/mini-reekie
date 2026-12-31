@@ -1,5 +1,6 @@
 """Canonical public catalogue contract and cross-record validation."""
 
+import re
 from datetime import date, datetime, time
 from typing import Literal
 
@@ -28,7 +29,71 @@ class Source(Record):
     monitor: bool = True
 
 
-class Venue(Record):
+Weekday = Literal["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+
+
+class OpeningRule(Record):
+    """Local hours for selected weekdays. Dated rules override regular hours."""
+
+    source: str
+    days: list[Weekday] = Field(min_length=1, max_length=7)
+    status: Literal["open", "closed", "appointment", "unknown"]
+    intervals: list[str] = Field(default_factory=list)
+    valid_from: date | None = None
+    valid_until: date | None = None
+
+    @model_validator(mode="after")
+    def validate_rule(self) -> "OpeningRule":
+        """Reject ambiguous dates, invalid clock times and overlapping intervals."""
+        if len(set(self.days)) != len(self.days):
+            raise ValueError("Duplicate weekday")
+        if (self.valid_from is None) != (self.valid_until is None) or (
+            self.valid_from and self.valid_until and self.valid_from > self.valid_until
+        ):
+            raise ValueError("Invalid opening dates")
+        if bool(self.intervals) != (self.status == "open"):
+            raise ValueError("Only open days require time intervals")
+        previous = "00:00"
+        for interval in self.intervals:
+            if not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d-(?:[01]\d|2[0-3]):[0-5]\d", interval):
+                raise ValueError("Use HH:MM-HH:MM for opening hours")
+            start, end = interval.split("-")
+            if start < previous or start >= end:
+                raise ValueError("Invalid or overlapping opening intervals")
+            previous = end
+        return self
+
+
+class WithHours(Record):
+    """Optional venue or activity hours, separate from booked sessions."""
+
+    sources: list[str]
+    opening_hours: list[OpeningRule] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def validate_hours(self) -> "WithHours":
+        """Require local evidence and one applicable rule per weekday at each level."""
+        for index, rule in enumerate(self.opening_hours):
+            if rule.source not in self.sources:
+                raise ValueError("Missing opening hours source")
+            for other in self.opening_hours[:index]:
+                if not set(rule.days).intersection(other.days):
+                    continue
+                if rule.valid_from is None and other.valid_from is None:
+                    raise ValueError("Duplicate regular opening hours")
+                if (
+                    rule.valid_from
+                    and other.valid_from
+                    and rule.valid_until
+                    and other.valid_until
+                    and rule.valid_from <= other.valid_until
+                    and other.valid_from <= rule.valid_until
+                ):
+                    raise ValueError("Overlapping opening exceptions")
+        return self
+
+
+class Venue(WithHours):
     """A physical location, with unknown coordinates kept explicit."""
 
     id: str
@@ -37,7 +102,6 @@ class Venue(Record):
     address: str | None = None
     latitude: float | None = Field(default=None, ge=-90, le=90)
     longitude: float | None = Field(default=None, ge=-180, le=180)
-    sources: list[str]
 
 
 class Review(Record):
@@ -125,7 +189,7 @@ class PracticalAge(AgeRange):
     note: str = Field(min_length=1)
 
 
-class Activity(Record):
+class Activity(WithHours):
     """An activity or standing attraction with claim-level sources."""
 
     id: str
@@ -139,6 +203,7 @@ class Activity(Record):
     booking: Booking = "unknown"
     min_age_months: int | None = Field(default=None, ge=0)
     max_age_months: int | None = Field(default=None, ge=0)
+    hours_label: str | None = None
     practical_age: PracticalAge | None = None
     provider_age: ProviderAge | None = None
     admission_age: ProviderAge | None = None
@@ -146,7 +211,6 @@ class Activity(Record):
     visit_status: VisitStatus
     review: Review | None = None
     description: str
-    sources: list[str]
     weekly: list[WeeklySlot] = Field(default_factory=list)
     occurrences: list[Occurrence] = Field(default_factory=list)
     schedule_coverage: ScheduleCoverage | None = None

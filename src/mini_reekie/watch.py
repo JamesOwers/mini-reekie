@@ -3,9 +3,11 @@
 import hashlib
 import json
 import re
+from datetime import date, datetime, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 from mini_reekie.models import Catalogue
 
@@ -50,6 +52,33 @@ def fingerprint(body: str) -> str:
     return hashlib.sha256(normalized.encode()).hexdigest()
 
 
+def hours_reminders(catalogue: Catalogue, state: dict[str, str], today: date) -> list[str]:
+    """Prompt once per verification for ageing hours or an ending seasonal calendar."""
+    messages = []
+    sources = {source.id: source for source in catalogue.sources}
+    for item in [*catalogue.venues, *catalogue.activities]:
+        rules = item.opening_hours
+        if not rules:
+            continue
+        last = max((r.valid_until for r in rules if r.valid_until), default=None)
+        ending = last and last <= today + timedelta(days=7) and all(r.valid_until for r in rules)
+        for key in sorted({r.source for r in rules if not r.valid_until or r.valid_until >= today}):
+            source = sources[key]
+            if today - source.reviewed >= timedelta(days=90):
+                token = f"hours-review:{key}"
+                if state.get(token) != source.reviewed.isoformat():
+                    messages.append(
+                        f"- **Recheck hours** [{item.name}]({source.url}) · {source.reviewed}"
+                    )
+                    state[token] = source.reviewed.isoformat()
+        if ending and last:
+            token = f"hours-end:{item.id}"
+            if state.get(token) != last.isoformat():
+                messages.append(f"- **Hours end {last}** · {item.name}. Verify the next season.")
+                state[token] = last.isoformat()
+    return messages
+
+
 def refresh_sources(catalogue: Catalogue, state_path: Path) -> list[str]:
     """Check all enabled sources; preserve their last successful fingerprints.
 
@@ -61,7 +90,7 @@ def refresh_sources(catalogue: Catalogue, state_path: Path) -> list[str]:
         Review messages for new or changed sources and failed fetches.
     """
     state = json.loads(state_path.read_text()) if state_path.exists() else {}
-    messages = []
+    messages = hours_reminders(catalogue, state, datetime.now(ZoneInfo("Europe/London")).date())
     for source in catalogue.sources:
         if not source.monitor:
             continue

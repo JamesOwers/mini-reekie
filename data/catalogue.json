@@ -3,8 +3,8 @@
     {
       "id": "tumbles",
       "url": "https://www.edinburghleisure.co.uk/venues/tumbles-at-portobello/",
-      "reviewed": "2026-12-30",
-      "evidence": "Soft play with separate age zones and gymnastics coaching."
+      "reviewed": "2026-12-31",
+      "evidence": "The centre and soft play have different hours, both with a Wednesday break."
     },
     {
       "id": "weehailes",
@@ -86,9 +86,9 @@
     },
     {
       "id": "botanics",
-      "url": "https://www.rbge.org.uk/edinburgh/",
-      "reviewed": "2026-12-30",
-      "evidence": "Extensive garden with plants, walking routes and seasonal events."
+      "url": "https://www.rbge.org.uk/visit/royal-botanic-garden-edinburgh/",
+      "reviewed": "2026-12-31",
+      "evidence": "Garden hours vary by season and extreme weather can force closure."
     },
     {
       "id": "figgate",
@@ -256,8 +256,8 @@
     {
       "id": "piershill-library-address",
       "url": "https://www.edinburgh.gov.uk/directory-record/1812922/piershill-library",
-      "reviewed": "2026-12-30",
-      "evidence": "Council library directory confirms street address and postcode."
+      "reviewed": "2026-12-31",
+      "evidence": "Council directory confirms the address and library opening hours."
     },
     {
       "id": "tumbles-venue-location",
@@ -402,6 +402,43 @@
       "url": "https://www.doogal.co.uk/ShowMap?postcode=EH8+7BQ",
       "reviewed": "2026-12-30",
       "evidence": "Postcode-level coordinates for recorded library address."
+    },
+    {
+      "id": "national-museum-hours",
+      "url": "https://www.nms.ac.uk/national-museum-of-scotland/plan-your-visit",
+      "reviewed": "2026-12-31",
+      "evidence": "Museum opening hours include later starts on Boxing Day and New Year’s Day."
+    },
+    {
+      "id": "leisure-festive-2026",
+      "url": "https://www.edinburghleisure.co.uk/wp-content/uploads/2026/11/26_078-Festive-Opening-Hours.pdf",
+      "reviewed": "2026-12-31",
+      "evidence": "Edinburgh Leisure publishes festive exceptions for individual facilities.",
+      "monitor": false
+    },
+    {
+      "id": "library-festive-2026",
+      "url": "https://www.edinburgh.gov.uk/council-democracy/council-services-christmas-new-year",
+      "reviewed": "2026-12-31",
+      "evidence": "Council holiday closures apply to both libraries."
+    },
+    {
+      "id": "portobello-library-hours",
+      "url": "https://www.edinburgh.gov.uk/directory-record/1812923/portobello-library",
+      "reviewed": "2026-12-31",
+      "evidence": "Council directory lists the library’s regular opening hours."
+    },
+    {
+      "id": "portobello-centre-hours",
+      "url": "https://www.edinburghleisure.co.uk/venues/portobello-swim-centre/",
+      "reviewed": "2026-12-31",
+      "evidence": "Centre hours differ from the Small Pool timetable."
+    },
+    {
+      "id": "clambers-hours",
+      "url": "https://www.edinburghleisure.co.uk/venues/royal-commonwealth-pool/",
+      "reviewed": "2026-12-31",
+      "evidence": "Clambers closes to general visitors at 15:30 on Tuesdays before its additional support needs session."
     }
   ],
   "venues": [
@@ -414,7 +451,85 @@
       "longitude": -3.11735,
       "sources": [
         "tumbles",
-        "tumbles-venue-location"
+        "tumbles-venue-location",
+        "leisure-festive-2026"
+      ],
+      "opening_hours": [
+        {
+          "source": "tumbles",
+          "days": [
+            "Mon",
+            "Fri"
+          ],
+          "status": "open",
+          "intervals": [
+            "09:00-20:30"
+          ]
+        },
+        {
+          "source": "tumbles",
+          "days": [
+            "Tue",
+            "Thu"
+          ],
+          "status": "open",
+          "intervals": [
+            "09:00-21:00"
+          ]
+        },
+        {
+          "source": "tumbles",
+          "days": [
+            "Wed"
+          ],
+          "status": "open",
+          "intervals": [
+            "09:00-14:15",
+            "15:30-20:30"
+          ]
+        },
+        {
+          "source": "tumbles",
+          "days": [
+            "Sat"
+          ],
+          "status": "open",
+          "intervals": [
+            "09:00-18:45"
+          ]
+        },
+        {
+          "source": "tumbles",
+          "days": [
+            "Sun"
+          ],
+          "status": "open",
+          "intervals": [
+            "09:00-17:45"
+          ]
+        },
+        {
+          "source": "leisure-festive-2026",
+          "days": [
+            "Thu"
+          ],
+          "status": "open",
+          "intervals": [
+            "09:15-15:00"
+          ],
+          "valid_from": "2026-12-31",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "source": "leisure-festive-2026",
+          "days": [
+            "Fri",
+            "Sat"
+          ],
+          "status": "closed",
+          "valid_from": "2027-01-01",
+          "valid_until": "2027-01-02"
+        }
       ]
     },
     {
@@ -450,7 +565,61 @@
       "longitude": -3.1728,
       "sources": [
         "clambers",
-        "commonwealth-swim-venue-location"
+        "commonwealth-swim-venue-location",
+        "clambers-hours",
+        "leisure-festive-2026"
+      ],
+      "opening_hours": [
+        {
+          "source": "clambers-hours",
+          "days": [
+            "Mon",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun"
+          ],
+          "status": "open",
+          "intervals": [
+            "09:00-17:00"
+          ]
+        },
+        {
+          "source": "clambers-hours",
+          "days": [
+            "Tue"
+          ],
+          "status": "open",
+          "intervals": [
+            "09:00-15:30"
+          ]
+        },
+        {
+          "source": "leisure-festive-2026",
+          "days": [
+            "Thu"
+          ],
+          "status": "open",
+          "intervals": [
+            "09:00-14:30"
+          ],
+          "valid_from": "2026-12-31",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "source": "leisure-festive-2026",
+          "days": [
+            "Fri",
+            "Sat"
+          ],
+          "status": "open",
+          "intervals": [
+            "09:00-15:30"
+          ],
+          "valid_from": "2027-01-01",
+          "valid_until": "2027-01-02"
+        }
       ]
     },
     {
@@ -522,7 +691,59 @@
       "longitude": -3.18953,
       "sources": [
         "national-museum",
-        "national-museum-venue-location"
+        "national-museum-venue-location",
+        "national-museum-hours"
+      ],
+      "opening_hours": [
+        {
+          "source": "national-museum-hours",
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun"
+          ],
+          "status": "open",
+          "intervals": [
+            "10:00-17:00"
+          ]
+        },
+        {
+          "source": "national-museum-hours",
+          "days": [
+            "Fri"
+          ],
+          "status": "open",
+          "intervals": [
+            "12:00-17:00"
+          ],
+          "valid_from": "2027-01-01",
+          "valid_until": "2027-01-01"
+        },
+        {
+          "source": "national-museum-hours",
+          "days": [
+            "Sat"
+          ],
+          "status": "closed",
+          "valid_from": "2027-12-25",
+          "valid_until": "2027-12-25"
+        },
+        {
+          "source": "national-museum-hours",
+          "days": [
+            "Sun"
+          ],
+          "status": "open",
+          "intervals": [
+            "12:00-17:00"
+          ],
+          "valid_from": "2027-12-26",
+          "valid_until": "2027-12-26"
+        }
       ]
     },
     {
@@ -583,6 +804,65 @@
       "sources": [
         "botanics",
         "botanics-venue-location"
+      ],
+      "opening_hours": [
+        {
+          "source": "botanics",
+          "days": [
+            "Thu"
+          ],
+          "status": "open",
+          "intervals": [
+            "10:00-15:30"
+          ],
+          "valid_from": "2026-12-31",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "source": "botanics",
+          "days": [
+            "Fri"
+          ],
+          "status": "closed",
+          "valid_from": "2027-01-01",
+          "valid_until": "2027-01-01"
+        },
+        {
+          "source": "botanics",
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun"
+          ],
+          "status": "open",
+          "intervals": [
+            "10:00-16:00"
+          ],
+          "valid_from": "2027-01-02",
+          "valid_until": "2027-01-31"
+        },
+        {
+          "source": "botanics",
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun"
+          ],
+          "status": "open",
+          "intervals": [
+            "10:00-17:00"
+          ],
+          "valid_from": "2027-02-01",
+          "valid_until": "2027-10-31"
+        }
       ]
     },
     {
@@ -653,7 +933,56 @@
       "longitude": -3.10692,
       "sources": [
         "portobello-swim",
-        "portobello-swim-venue-location"
+        "portobello-swim-venue-location",
+        "portobello-centre-hours",
+        "leisure-festive-2026"
+      ],
+      "opening_hours": [
+        {
+          "source": "portobello-centre-hours",
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "status": "open",
+          "intervals": [
+            "06:40-21:00"
+          ]
+        },
+        {
+          "source": "portobello-centre-hours",
+          "days": [
+            "Sat"
+          ],
+          "status": "open",
+          "intervals": [
+            "08:00-16:00"
+          ]
+        },
+        {
+          "source": "portobello-centre-hours",
+          "days": [
+            "Sun"
+          ],
+          "status": "open",
+          "intervals": [
+            "09:00-17:00"
+          ]
+        },
+        {
+          "source": "leisure-festive-2026",
+          "days": [
+            "Thu",
+            "Fri",
+            "Sat"
+          ],
+          "status": "closed",
+          "valid_from": "2026-12-31",
+          "valid_until": "2027-01-02"
+        }
       ]
     },
     {
@@ -794,11 +1123,66 @@
       "area": "Portobello",
       "sources": [
         "bookbug",
-        "bookbug-venue-location"
+        "bookbug-venue-location",
+        "portobello-library-hours",
+        "library-festive-2026"
       ],
       "latitude": 55.95337,
       "longitude": -3.11676,
-      "address": "14 Rosefield Avenue, Edinburgh EH15 1AU"
+      "address": "14 Rosefield Avenue, Edinburgh EH15 1AU",
+      "opening_hours": [
+        {
+          "source": "portobello-library-hours",
+          "days": [
+            "Mon",
+            "Wed"
+          ],
+          "status": "open",
+          "intervals": [
+            "10:00-19:00"
+          ]
+        },
+        {
+          "source": "portobello-library-hours",
+          "days": [
+            "Tue",
+            "Thu",
+            "Fri"
+          ],
+          "status": "open",
+          "intervals": [
+            "10:00-17:00"
+          ]
+        },
+        {
+          "source": "portobello-library-hours",
+          "days": [
+            "Sat"
+          ],
+          "status": "open",
+          "intervals": [
+            "10:00-16:00"
+          ]
+        },
+        {
+          "source": "portobello-library-hours",
+          "days": [
+            "Sun"
+          ],
+          "status": "closed"
+        },
+        {
+          "source": "library-festive-2026",
+          "days": [
+            "Fri",
+            "Sat",
+            "Mon"
+          ],
+          "status": "closed",
+          "valid_from": "2027-01-01",
+          "valid_until": "2027-01-04"
+        }
+      ]
     },
     {
       "id": "bookbug-piershill-venue",
@@ -807,17 +1191,72 @@
       "sources": [
         "bookbug",
         "piershill-library-address",
-        "bookbug-piershill-venue-location"
+        "bookbug-piershill-venue-location",
+        "library-festive-2026"
       ],
       "address": "30 Piersfield Terrace, Edinburgh EH8 7BQ",
       "latitude": 55.955074,
-      "longitude": -3.142555
+      "longitude": -3.142555,
+      "opening_hours": [
+        {
+          "source": "piershill-library-address",
+          "days": [
+            "Mon",
+            "Wed"
+          ],
+          "status": "open",
+          "intervals": [
+            "10:00-19:00"
+          ]
+        },
+        {
+          "source": "piershill-library-address",
+          "days": [
+            "Tue",
+            "Thu",
+            "Fri"
+          ],
+          "status": "open",
+          "intervals": [
+            "10:00-17:00"
+          ]
+        },
+        {
+          "source": "piershill-library-address",
+          "days": [
+            "Sat"
+          ],
+          "status": "open",
+          "intervals": [
+            "10:00-16:00"
+          ]
+        },
+        {
+          "source": "piershill-library-address",
+          "days": [
+            "Sun"
+          ],
+          "status": "closed"
+        },
+        {
+          "source": "library-festive-2026",
+          "days": [
+            "Fri",
+            "Sat",
+            "Mon"
+          ],
+          "status": "closed",
+          "valid_from": "2027-01-01",
+          "valid_until": "2027-01-04"
+        }
+      ]
     }
   ],
   "activities": [
     {
       "id": "tumbles",
       "name": "Tumbles at Portobello",
+      "hours_label": "Soft play hours",
       "venue_id": "tumbles-venue",
       "organiser": null,
       "category": "active",
@@ -828,13 +1267,64 @@
       "visit_status": "visited",
       "description": "Soft play with separate age zones and gymnastics coaching.",
       "sources": [
-        "tumbles"
+        "tumbles",
+        "leisure-festive-2026"
       ],
       "min_age_months": 0,
       "max_age_months": 120,
       "price_from_gbp": null,
       "status": "active",
-      "status_note": null
+      "status_note": null,
+      "opening_hours": [
+        {
+          "source": "tumbles",
+          "days": [
+            "Mon",
+            "Tue",
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun"
+          ],
+          "status": "open",
+          "intervals": [
+            "09:15-17:00"
+          ]
+        },
+        {
+          "source": "tumbles",
+          "days": [
+            "Wed"
+          ],
+          "status": "open",
+          "intervals": [
+            "09:15-14:15",
+            "15:30-17:00"
+          ]
+        },
+        {
+          "source": "leisure-festive-2026",
+          "days": [
+            "Thu"
+          ],
+          "status": "open",
+          "intervals": [
+            "09:15-15:00"
+          ],
+          "valid_from": "2026-12-31",
+          "valid_until": "2026-12-31"
+        },
+        {
+          "source": "leisure-festive-2026",
+          "days": [
+            "Fri",
+            "Sat"
+          ],
+          "status": "closed",
+          "valid_from": "2027-01-01",
+          "valid_until": "2027-01-02"
+        }
+      ]
     },
     {
       "id": "weehailes",
