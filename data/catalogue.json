@@ -778,9 +778,9 @@
     },
     {
       "id": "fisherrow-playground-curator-map",
-      "url": "https://maps.app.goo.gl/UipxvdvpN6uiAchC6?g_st=ic",
+      "url": "https://www.google.com/maps/place/Children+Play+Area,+137%2F2+New+St,+Musselburgh+EH21+6DH/@55.9451435,-3.0696635,16z/data=!4m6!3m5!1s0x4887b983b4942c09:0x2473fa0c8dfc9499!8m2!3d55.9451435!4d-3.0696635!16s%2Fg%2F11g9qfmm0r",
       "reviewed": "2026-12-31",
-      "evidence": "Curator supplied the exact playground map link; coordinates not yet extracted.",
+      "evidence": "Curator-confirmed Google Maps place; coordinates extracted from the place-specific !3d and !4d fields.",
       "monitor": false
     }
   ],
@@ -1964,9 +1964,9 @@
       "id": "fisherrow-playground-venue",
       "name": "Fisherrow Harbour playground",
       "area": "Musselburgh",
-      "address": "New Street, Fisherrow Harbour, Musselburgh EH21 6DH",
-      "latitude": null,
-      "longitude": null,
+      "address": "137/2 New Street, Musselburgh EH21 6DH",
+      "latitude": 55.9451435,
+      "longitude": -3.0696635,
       "sources": [
         "fisherrow-playground",
         "fisherrow-playground-listing",
