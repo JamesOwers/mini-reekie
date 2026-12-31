@@ -186,13 +186,21 @@ async function copyLink(url: URL, button: HTMLButtonElement) {
 
 function restoreUrl() {
   const params = new URLSearchParams(window.location.search);
-  const explicit = params.has('view') || params.has('activity') || fields.some((field) => params.has(field)) || params.has('q') || params.has('visited');
+  const explicit =
+    params.has('view') ||
+    params.has('activity') ||
+    fields.some((field) => params.has(field)) ||
+    params.has('q') ||
+    params.has('visited');
   const activityId = params.get('activity');
-  if (explicit) {
+  if (explicit || window.location.search) {
     filters = { ...defaults };
     for (const field of fields) {
       const value = params.get(field);
-      if (value !== null && Array.from($<HTMLSelectElement>(field).options).some((option) => option.value === value)) {
+      if (
+        value !== null &&
+        Array.from($<HTMLSelectElement>(field).options).some((option) => option.value === value)
+      ) {
         filters[field] = value;
       }
     }
