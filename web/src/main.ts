@@ -120,9 +120,11 @@ function drawMapMarkers() {
     for (const activity of group.items) {
       const label = el('a', mapType(activity)[0] + ' ' + activity.name);
       label.href = '#' + activity.id;
-      label.addEventListener('click', () => {
+      label.addEventListener('click', (event) => {
+        event.preventDefault();
         const card = document.getElementById(activity.id);
         card?.querySelector<HTMLButtonElement>('.card-toggle[aria-expanded="false"]')?.click();
+        card?.scrollIntoView({ block: 'start' });
       });
       const line = el('div');
       line.append(label);
