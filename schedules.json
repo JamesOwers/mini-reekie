@@ -159,45 +159,18 @@
           "location": "Main Pool",
           "source": "commonwealth-swim",
           "start": "2027-01-08T13:00:00Z"
+        },
+        {
+          "cancelled": false,
+          "end": "2027-01-09T16:00:00Z",
+          "festival_edition_id": null,
+          "id": "commonwealth-casual-swim-2027-01-09-95d7526c1ca5",
+          "location": "Main Pool",
+          "source": "commonwealth-swim",
+          "start": "2027-01-09T13:30:00Z"
         }
       ],
       "commonwealth-family-swim": [
-        {
-          "cancelled": false,
-          "end": "2027-01-02T09:54:00Z",
-          "festival_edition_id": null,
-          "id": "commonwealth-family-swim-2027-01-02-042f49154190",
-          "location": "Teaching Pool - Area 1",
-          "source": "commonwealth-swim",
-          "start": "2027-01-02T09:00:00Z"
-        },
-        {
-          "cancelled": false,
-          "end": "2027-01-02T10:54:00Z",
-          "festival_edition_id": null,
-          "id": "commonwealth-family-swim-2027-01-02-77c34c5417aa",
-          "location": "Teaching Pool - Area 1",
-          "source": "commonwealth-swim",
-          "start": "2027-01-02T10:00:00Z"
-        },
-        {
-          "cancelled": false,
-          "end": "2027-01-02T11:54:00Z",
-          "festival_edition_id": null,
-          "id": "commonwealth-family-swim-2027-01-02-f2f568a25631",
-          "location": "Teaching Pool - Area 1",
-          "source": "commonwealth-swim",
-          "start": "2027-01-02T11:00:00Z"
-        },
-        {
-          "cancelled": false,
-          "end": "2027-01-02T12:54:00Z",
-          "festival_edition_id": null,
-          "id": "commonwealth-family-swim-2027-01-02-68f2afe6be93",
-          "location": "Teaching Pool - Area 1",
-          "source": "commonwealth-swim",
-          "start": "2027-01-02T12:00:00Z"
-        },
         {
           "cancelled": false,
           "end": "2027-01-02T13:54:00Z",
@@ -467,14 +440,59 @@
           "location": "Teaching Pool - Area 1",
           "source": "commonwealth-swim",
           "start": "2027-01-08T16:00:00Z"
+        },
+        {
+          "cancelled": false,
+          "end": "2027-01-09T12:54:00Z",
+          "festival_edition_id": null,
+          "id": "commonwealth-family-swim-2027-01-09-267a508fc4a4",
+          "location": "Teaching Pool - Area 1",
+          "source": "commonwealth-swim",
+          "start": "2027-01-09T12:00:00Z"
+        },
+        {
+          "cancelled": false,
+          "end": "2027-01-09T13:54:00Z",
+          "festival_edition_id": null,
+          "id": "commonwealth-family-swim-2027-01-09-3a28d51d8fe7",
+          "location": "Teaching Pool - Area 1",
+          "source": "commonwealth-swim",
+          "start": "2027-01-09T13:00:00Z"
+        },
+        {
+          "cancelled": false,
+          "end": "2027-01-09T14:54:00Z",
+          "festival_edition_id": null,
+          "id": "commonwealth-family-swim-2027-01-09-679308b70275",
+          "location": "Teaching Pool - Area 1",
+          "source": "commonwealth-swim",
+          "start": "2027-01-09T14:00:00Z"
+        },
+        {
+          "cancelled": false,
+          "end": "2027-01-09T15:54:00Z",
+          "festival_edition_id": null,
+          "id": "commonwealth-family-swim-2027-01-09-03f58ada644a",
+          "location": "Teaching Pool - Area 1",
+          "source": "commonwealth-swim",
+          "start": "2027-01-09T15:00:00Z"
+        },
+        {
+          "cancelled": false,
+          "end": "2027-01-09T16:54:00Z",
+          "festival_edition_id": null,
+          "id": "commonwealth-family-swim-2027-01-09-9aa668f12c53",
+          "location": "Teaching Pool - Area 1",
+          "source": "commonwealth-swim",
+          "start": "2027-01-09T16:00:00Z"
         }
       ]
     },
-    "valid_from": "2027-01-01",
-    "valid_until": "2027-01-08"
+    "valid_from": "2027-01-02",
+    "valid_until": "2027-01-09"
   },
   "failed_pools": [],
-  "pool_report_digest": "de8b1fe37338c5c6c727e62839c89f4e05287c40b9beeb344491a6cec3ce72cf",
+  "pool_report_digest": "299b47524630433693c8c32ee5cfeb6d028436e13268ac2bd84dbd288d5036ac",
   "portobello-swim": {
     "activities": {
       "family-swim": [
@@ -513,6 +531,24 @@
           "location": "Small Pool - Area 1",
           "source": "portobello-swim",
           "start": "2027-01-08T16:30:00Z"
+        },
+        {
+          "cancelled": false,
+          "end": "2027-01-09T13:54:00Z",
+          "festival_edition_id": null,
+          "id": "family-swim-2027-01-09-68ec8c0f516d",
+          "location": "Small Pool - Area 1",
+          "source": "portobello-swim",
+          "start": "2027-01-09T13:00:00Z"
+        },
+        {
+          "cancelled": false,
+          "end": "2027-01-09T14:54:00Z",
+          "festival_edition_id": null,
+          "id": "family-swim-2027-01-09-553bb1ad2133",
+          "location": "Small Pool - Area 1",
+          "source": "portobello-swim",
+          "start": "2027-01-09T14:00:00Z"
         }
       ],
       "portobello-swim": [
@@ -605,10 +641,19 @@
           "location": "Small Pool",
           "source": "portobello-swim",
           "start": "2027-01-08T17:30:00Z"
+        },
+        {
+          "cancelled": false,
+          "end": "2027-01-09T15:45:00Z",
+          "festival_edition_id": null,
+          "id": "portobello-swim-2027-01-09-16bf158014ae",
+          "location": "Small Pool",
+          "source": "portobello-swim",
+          "start": "2027-01-09T15:00:00Z"
         }
       ]
     },
-    "valid_from": "2027-01-01",
-    "valid_until": "2027-01-08"
+    "valid_from": "2027-01-02",
+    "valid_until": "2027-01-09"
   }
 }
